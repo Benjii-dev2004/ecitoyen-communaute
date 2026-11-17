@@ -1,0 +1,37 @@
+# Secrets et données locales
+.env
+.env.*
+!.env.example
+local/
+private/
+*.dump
+*.bak
+*.pem
+*.key
+*.jks
+*.keystore
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Application
+node_modules/
+dist/
+.angular/
+www/
+coverage/
+playwright-report/
+test-results/
+# Stockage, artefacts et environnement
+media/
+staticfiles/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
