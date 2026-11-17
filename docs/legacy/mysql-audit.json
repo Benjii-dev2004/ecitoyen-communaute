@@ -1,0 +1,1119 @@
+{
+    "checked_at_utc": "2026-11-17T19:21:40+00:00",
+    "scope": "schema_and_aggregates_only",
+    "server": {
+        "version": "8.4.7",
+        "session_timezone": "SYSTEM",
+        "system_timezone": "Afr. centrale Ouest"
+    },
+    "columns": [
+        {
+            "table_name": "categories",
+            "column_name": "id_categorie",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": "auto_increment"
+        },
+        {
+            "table_name": "categories",
+            "column_name": "nom",
+            "column_type": "varchar(150)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "categories",
+            "column_name": "description",
+            "column_type": "text",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "categories",
+            "column_name": "type",
+            "column_type": "enum('doleance','projet','les_deux')",
+            "is_nullable": "NO",
+            "column_default": "doleance",
+            "extra": ""
+        },
+        {
+            "table_name": "categories",
+            "column_name": "id_service",
+            "column_type": "int unsigned",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "categories",
+            "column_name": "actif",
+            "column_type": "tinyint(1)",
+            "is_nullable": "NO",
+            "column_default": "1",
+            "extra": ""
+        },
+        {
+            "table_name": "categories",
+            "column_name": "created_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED"
+        },
+        {
+            "table_name": "categories",
+            "column_name": "updated_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        },
+        {
+            "table_name": "commentaires",
+            "column_name": "id_commentaire",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": "auto_increment"
+        },
+        {
+            "table_name": "commentaires",
+            "column_name": "id_soumission",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "commentaires",
+            "column_name": "id_user",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "commentaires",
+            "column_name": "contenu",
+            "column_type": "text",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "commentaires",
+            "column_name": "visible_public",
+            "column_type": "tinyint(1)",
+            "is_nullable": "NO",
+            "column_default": "1",
+            "extra": ""
+        },
+        {
+            "table_name": "commentaires",
+            "column_name": "created_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED"
+        },
+        {
+            "table_name": "commentaires",
+            "column_name": "updated_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        },
+        {
+            "table_name": "doleances",
+            "column_name": "id_doleance",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": "auto_increment"
+        },
+        {
+            "table_name": "doleances",
+            "column_name": "id_soumission",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "doleances",
+            "column_name": "urgence",
+            "column_type": "enum('faible','moyenne','haute','critique')",
+            "is_nullable": "NO",
+            "column_default": "moyenne",
+            "extra": ""
+        },
+        {
+            "table_name": "historique_statuts",
+            "column_name": "id_historique",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": "auto_increment"
+        },
+        {
+            "table_name": "historique_statuts",
+            "column_name": "id_soumission",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "historique_statuts",
+            "column_name": "ancien_statut",
+            "column_type": "varchar(50)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "historique_statuts",
+            "column_name": "nouveau_statut",
+            "column_type": "varchar(50)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "historique_statuts",
+            "column_name": "id_user_modificateur",
+            "column_type": "int unsigned",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "historique_statuts",
+            "column_name": "commentaire",
+            "column_type": "text",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "historique_statuts",
+            "column_name": "created_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED"
+        },
+        {
+            "table_name": "notifications",
+            "column_name": "id_notification",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": "auto_increment"
+        },
+        {
+            "table_name": "notifications",
+            "column_name": "id_user",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "notifications",
+            "column_name": "id_soumission",
+            "column_type": "int unsigned",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "notifications",
+            "column_name": "titre",
+            "column_type": "varchar(255)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "notifications",
+            "column_name": "message",
+            "column_type": "text",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "notifications",
+            "column_name": "lu",
+            "column_type": "tinyint(1)",
+            "is_nullable": "NO",
+            "column_default": "0",
+            "extra": ""
+        },
+        {
+            "table_name": "notifications",
+            "column_name": "created_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED"
+        },
+        {
+            "table_name": "pieces_jointes",
+            "column_name": "id_piece_jointe",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": "auto_increment"
+        },
+        {
+            "table_name": "pieces_jointes",
+            "column_name": "id_soumission",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "pieces_jointes",
+            "column_name": "nom_fichier",
+            "column_type": "varchar(255)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "pieces_jointes",
+            "column_name": "chemin",
+            "column_type": "varchar(500)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "pieces_jointes",
+            "column_name": "type_mime",
+            "column_type": "varchar(100)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "pieces_jointes",
+            "column_name": "taille_octets",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "pieces_jointes",
+            "column_name": "created_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED"
+        },
+        {
+            "table_name": "projets",
+            "column_name": "id_projet",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": "auto_increment"
+        },
+        {
+            "table_name": "projets",
+            "column_name": "id_soumission",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "projets",
+            "column_name": "organisation_porteuse",
+            "column_type": "varchar(200)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "projets",
+            "column_name": "budget_estime",
+            "column_type": "decimal(12,2)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "projets",
+            "column_name": "duree_mois",
+            "column_type": "int unsigned",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "projets",
+            "column_name": "beneficiaires_estimes",
+            "column_type": "int unsigned",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "projets",
+            "column_name": "impact_attendu",
+            "column_type": "text",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "projets",
+            "column_name": "plan_mise_en_oeuvre",
+            "column_type": "text",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "services",
+            "column_name": "id_service",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": "auto_increment"
+        },
+        {
+            "table_name": "services",
+            "column_name": "nom",
+            "column_type": "varchar(150)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "services",
+            "column_name": "description",
+            "column_type": "text",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "services",
+            "column_name": "contact_email",
+            "column_type": "varchar(150)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "services",
+            "column_name": "contact_telephone",
+            "column_type": "varchar(20)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "services",
+            "column_name": "created_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED"
+        },
+        {
+            "table_name": "services",
+            "column_name": "updated_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "id_soumission",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": "auto_increment"
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "reference",
+            "column_type": "varchar(20)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "type",
+            "column_type": "enum('doleance','projet')",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "id_user",
+            "column_type": "int unsigned",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "contact_nom",
+            "column_type": "varchar(150)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "contact_telephone",
+            "column_type": "varchar(20)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "contact_email",
+            "column_type": "varchar(150)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "titre",
+            "column_type": "varchar(255)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "description",
+            "column_type": "text",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "id_categorie",
+            "column_type": "int unsigned",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "region",
+            "column_type": "varchar(100)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "commune",
+            "column_type": "varchar(100)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "quartier",
+            "column_type": "varchar(150)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "latitude",
+            "column_type": "decimal(10,8)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "longitude",
+            "column_type": "decimal(11,8)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "statut",
+            "column_type": "enum('soumis','en_instruction','affecte','valide','rejete','en_cours','termine')",
+            "is_nullable": "NO",
+            "column_default": "soumis",
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "id_service_affecte",
+            "column_type": "int unsigned",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "id_agent_instructeur",
+            "column_type": "int unsigned",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "resume_ia",
+            "column_type": "text",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "id_categorie_suggeree_ia",
+            "column_type": "int unsigned",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "created_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED"
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "updated_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        },
+        {
+            "table_name": "soutiens",
+            "column_name": "id_soutien",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": "auto_increment"
+        },
+        {
+            "table_name": "soutiens",
+            "column_name": "id_soumission",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soutiens",
+            "column_name": "id_user",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "soutiens",
+            "column_name": "date_soutien",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED"
+        },
+        {
+            "table_name": "users",
+            "column_name": "id_user",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": "auto_increment"
+        },
+        {
+            "table_name": "users",
+            "column_name": "nom",
+            "column_type": "varchar(100)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "users",
+            "column_name": "prenom",
+            "column_type": "varchar(100)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "users",
+            "column_name": "email",
+            "column_type": "varchar(150)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "users",
+            "column_name": "telephone",
+            "column_type": "varchar(20)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "users",
+            "column_name": "mot_de_passe",
+            "column_type": "varchar(255)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "users",
+            "column_name": "role",
+            "column_type": "enum('porteur_projet','agent','responsable','admin')",
+            "is_nullable": "NO",
+            "column_default": "porteur_projet",
+            "extra": ""
+        },
+        {
+            "table_name": "users",
+            "column_name": "id_service",
+            "column_type": "int unsigned",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "users",
+            "column_name": "email_verifie_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "users",
+            "column_name": "actif",
+            "column_type": "tinyint(1)",
+            "is_nullable": "NO",
+            "column_default": "1",
+            "extra": ""
+        },
+        {
+            "table_name": "users",
+            "column_name": "doit_changer_mdp",
+            "column_type": "tinyint(1)",
+            "is_nullable": "NO",
+            "column_default": "0",
+            "extra": ""
+        },
+        {
+            "table_name": "users",
+            "column_name": "created_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED"
+        },
+        {
+            "table_name": "users",
+            "column_name": "updated_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "id_verification",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": "auto_increment"
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "id_user",
+            "column_type": "int unsigned",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "type_piece",
+            "column_type": "enum('cni','passeport','permis_conduire')",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "numero_piece",
+            "column_type": "varchar(50)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "piece_identite_recto",
+            "column_type": "varchar(255)",
+            "is_nullable": "NO",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "piece_identite_verso",
+            "column_type": "varchar(255)",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "statut",
+            "column_type": "enum('en_attente','en_cours_verification','verifie','rejete')",
+            "is_nullable": "NO",
+            "column_default": "en_attente",
+            "extra": ""
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "id_user_verificateur",
+            "column_type": "int unsigned",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "verifie_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "motif_rejet",
+            "column_type": "text",
+            "is_nullable": "YES",
+            "column_default": null,
+            "extra": ""
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "created_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED"
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "updated_at",
+            "column_type": "timestamp",
+            "is_nullable": "YES",
+            "column_default": "CURRENT_TIMESTAMP",
+            "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+        }
+    ],
+    "counts": [
+        {
+            "table_name": "services",
+            "row_count": 5
+        },
+        {
+            "table_name": "categories",
+            "row_count": 21
+        },
+        {
+            "table_name": "users",
+            "row_count": 12
+        },
+        {
+            "table_name": "verifications_kyc",
+            "row_count": 4
+        },
+        {
+            "table_name": "soumissions",
+            "row_count": 16
+        },
+        {
+            "table_name": "doleances",
+            "row_count": 15
+        },
+        {
+            "table_name": "projets",
+            "row_count": 1
+        },
+        {
+            "table_name": "pieces_jointes",
+            "row_count": 9
+        },
+        {
+            "table_name": "soutiens",
+            "row_count": 6
+        },
+        {
+            "table_name": "commentaires",
+            "row_count": 5
+        },
+        {
+            "table_name": "historique_statuts",
+            "row_count": 17
+        },
+        {
+            "table_name": "notifications",
+            "row_count": 0
+        }
+    ],
+    "foreign_keys": [
+        {
+            "table_name": "categories",
+            "column_name": "id_service",
+            "target_table": "services",
+            "target_column": "id_service"
+        },
+        {
+            "table_name": "commentaires",
+            "column_name": "id_soumission",
+            "target_table": "soumissions",
+            "target_column": "id_soumission"
+        },
+        {
+            "table_name": "commentaires",
+            "column_name": "id_user",
+            "target_table": "users",
+            "target_column": "id_user"
+        },
+        {
+            "table_name": "doleances",
+            "column_name": "id_soumission",
+            "target_table": "soumissions",
+            "target_column": "id_soumission"
+        },
+        {
+            "table_name": "historique_statuts",
+            "column_name": "id_soumission",
+            "target_table": "soumissions",
+            "target_column": "id_soumission"
+        },
+        {
+            "table_name": "historique_statuts",
+            "column_name": "id_user_modificateur",
+            "target_table": "users",
+            "target_column": "id_user"
+        },
+        {
+            "table_name": "notifications",
+            "column_name": "id_soumission",
+            "target_table": "soumissions",
+            "target_column": "id_soumission"
+        },
+        {
+            "table_name": "notifications",
+            "column_name": "id_user",
+            "target_table": "users",
+            "target_column": "id_user"
+        },
+        {
+            "table_name": "pieces_jointes",
+            "column_name": "id_soumission",
+            "target_table": "soumissions",
+            "target_column": "id_soumission"
+        },
+        {
+            "table_name": "projets",
+            "column_name": "id_soumission",
+            "target_table": "soumissions",
+            "target_column": "id_soumission"
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "id_agent_instructeur",
+            "target_table": "users",
+            "target_column": "id_user"
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "id_categorie",
+            "target_table": "categories",
+            "target_column": "id_categorie"
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "id_categorie_suggeree_ia",
+            "target_table": "categories",
+            "target_column": "id_categorie"
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "id_service_affecte",
+            "target_table": "services",
+            "target_column": "id_service"
+        },
+        {
+            "table_name": "soumissions",
+            "column_name": "id_user",
+            "target_table": "users",
+            "target_column": "id_user"
+        },
+        {
+            "table_name": "soutiens",
+            "column_name": "id_soumission",
+            "target_table": "soumissions",
+            "target_column": "id_soumission"
+        },
+        {
+            "table_name": "soutiens",
+            "column_name": "id_user",
+            "target_table": "users",
+            "target_column": "id_user"
+        },
+        {
+            "table_name": "users",
+            "column_name": "id_service",
+            "target_table": "services",
+            "target_column": "id_service"
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "id_user",
+            "target_table": "users",
+            "target_column": "id_user"
+        },
+        {
+            "table_name": "verifications_kyc",
+            "column_name": "id_user_verificateur",
+            "target_table": "users",
+            "target_column": "id_user"
+        }
+    ],
+    "submission_statuses": [
+        {
+            "type": "doleance",
+            "status": "soumis",
+            "row_count": 7
+        },
+        {
+            "type": "doleance",
+            "status": "en_instruction",
+            "row_count": 1
+        },
+        {
+            "type": "doleance",
+            "status": "affecte",
+            "row_count": 5
+        },
+        {
+            "type": "doleance",
+            "status": "rejete",
+            "row_count": 1
+        },
+        {
+            "type": "doleance",
+            "status": "termine",
+            "row_count": 1
+        },
+        {
+            "type": "projet",
+            "status": "soumis",
+            "row_count": 1
+        }
+    ],
+    "user_roles": [
+        {
+            "role": "porteur_projet",
+            "active": 1,
+            "row_count": 6
+        },
+        {
+            "role": "agent",
+            "active": 1,
+            "row_count": 4
+        },
+        {
+            "role": "responsable",
+            "active": 1,
+            "row_count": 1
+        },
+        {
+            "role": "admin",
+            "active": 1,
+            "row_count": 1
+        }
+    ],
+    "submission_quality": {
+        "total": 16,
+        "without_author": "15",
+        "without_coordinates": "11",
+        "invalid_coordinates": "0",
+        "without_commune": "0",
+        "without_quartier": "0",
+        "titles_over_140": "0",
+        "reports_description_over_280": "0"
+    },
+    "submissions_without_attachment": 11,
+    "project_quality": {
+        "total": 1,
+        "without_positive_budget": "0",
+        "non_integer_budget": "0"
+    },
+    "names_over_120": 0,
+    "orphans": [
+        {
+            "relation_name": "soumissions.users",
+            "row_count": 0
+        },
+        {
+            "relation_name": "doleances.soumissions",
+            "row_count": 0
+        },
+        {
+            "relation_name": "projets.soumissions",
+            "row_count": 0
+        },
+        {
+            "relation_name": "pieces_jointes.soumissions",
+            "row_count": 0
+        }
+    ],
+    "phone_syntax_screening": {
+        "total": 12,
+        "plausible_format": 10,
+        "invalid_format": 2,
+        "normalization_collisions": 0
+    },
+    "phone_screening_limit": "Syntactic screening only; phonenumbers validation and OTP ownership verification remain required."
+}

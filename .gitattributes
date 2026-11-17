@@ -1,0 +1,6 @@
+* text=auto
+/docs/SPEC.md -text
+*.py text eol=lf
+*.php text eol=lf
+*.sql text eol=lf
+*.json text eol=lf
