@@ -1,0 +1,195 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "eCitoyen Niger",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "paths": {
+    "/api/v1/health/live": {
+      "get": {
+        "operationId": "getLiveness",
+        "summary": "Liveness",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "B17 — disponibilité du processus, sans accès aux données personnelles.",
+        "tags": [
+          "Socle"
+        ]
+      }
+    },
+    "/api/v1/health/ready": {
+      "get": {
+        "operationId": "getReadiness",
+        "summary": "Readiness",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "B17 — base, cache, stockage et worker ; aucun détail interne public.",
+        "tags": [
+          "Socle"
+        ]
+      }
+    },
+    "/api/v1/config": {
+      "get": {
+        "operationId": "getPublicConfig",
+        "summary": "Public Config",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicConfig"
+                }
+              }
+            }
+          }
+        },
+        "description": "B10/B15 — configuration publique sans secret ni numéro de téléphone.",
+        "tags": [
+          "Socle"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "const": "ok",
+            "default": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "title": "Details",
+            "type": "array"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "details"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "code"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "PublicConfig": {
+        "properties": {
+          "appName": {
+            "default": "eCitoyen Niger",
+            "title": "Appname",
+            "type": "string"
+          },
+          "defaultLocale": {
+            "default": "fr",
+            "title": "Defaultlocale",
+            "type": "string"
+          },
+          "supportedLocales": {
+            "default": [
+              "fr",
+              "ha",
+              "dje"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Supportedlocales",
+            "type": "array"
+          },
+          "currency": {
+            "default": "XOF",
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "title": "PublicConfig",
+        "type": "object"
+      }
+    }
+  },
+  "servers": []
+}

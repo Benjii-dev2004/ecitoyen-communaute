@@ -35,3 +35,10 @@ staticfiles/
 Thumbs.db
 .idea/
 .vscode/
+
+.coverage
+htmlcov/
+playwright-report/
+test-results/
+local-*.json
+celerybeat-schedule*

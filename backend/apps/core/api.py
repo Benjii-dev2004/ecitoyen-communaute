@@ -1,0 +1,36 @@
+from django.http import HttpRequest, JsonResponse
+from django.utils.translation import gettext as _
+from ninja import Router
+
+from . import services
+from .errors import error_response
+from .schemas import ErrorResponse, HealthResponse, PublicConfig
+
+router = Router(tags=["Socle"])
+
+
+@router.get("/health/live", response=HealthResponse, operation_id="getLiveness", auth=None)
+def liveness(request: HttpRequest) -> HealthResponse:
+    """B17 — disponibilité du processus, sans accès aux données personnelles."""
+    return HealthResponse()
+
+
+@router.get(
+    "/health/ready",
+    response={200: HealthResponse, 503: ErrorResponse},
+    operation_id="getReadiness",
+    auth=None,
+)
+def readiness(request: HttpRequest) -> HealthResponse | JsonResponse:
+    """B17 — base, cache, stockage et worker ; aucun détail interne public."""
+    if not services.is_ready():
+        return error_response("SERVICE_UNAVAILABLE", _("Service temporairement indisponible."), 503)
+    return HealthResponse()
+
+
+@router.get(
+    "/config", response=PublicConfig, by_alias=True, operation_id="getPublicConfig", auth=None
+)
+def public_config(request: HttpRequest) -> PublicConfig:
+    """B10/B15 — configuration publique sans secret ni numéro de téléphone."""
+    return PublicConfig()

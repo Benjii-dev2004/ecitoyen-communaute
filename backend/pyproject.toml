@@ -1,0 +1,44 @@
+[project]
+name = "ecitoyen-backend"
+version = "0.1.0"
+description = "Socle communautaire eCitoyen Niger"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "django>=6.1,<6.2", "django-ninja>=1.8,<1.9", "psycopg[binary]>=3.2,<4",
+  "celery[redis]>=5.5,<6", "django-celery-beat", "django-environ>=0.12,<1",
+  "django-unfold>=0.70,<1", "django-storages[s3]>=1.14,<2", "pillow>=12,<14",
+  "imagehash>=4.3,<5", "pyjwt>=2.10,<3", "django-otp>=1.6,<2",
+  "phonenumbers>=9,<10", "gunicorn>=23,<26", "argon2-cffi>=25,<26",
+]
+[dependency-groups]
+dev = ["ruff>=0.14", "mypy>=1.18", "django-stubs[compatible-mypy]>=5.2",
+  "pytest>=8", "pytest-django>=4.11", "pytest-cov>=7", "factory-boy>=3.3",
+  "pip-audit>=2.9", "types-redis>=4.6", "boto3-stubs[s3]>=1.40", "types-PyYAML>=6"]
+[tool.uv]
+package = false
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+[tool.mypy]
+plugins = ["mypy_django_plugin.main"]
+strict = true
+exclude = ["migrations/"]
+[[tool.mypy.overrides]]
+module = ["celery.*", "django_celery_beat.*", "environ.*", "unfold.*", "django_otp.*"]
+ignore_missing_imports = true
+[tool.django-stubs]
+django_settings_module = "config.settings"
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]
+addopts = "--strict-markers --cov=apps --cov=config --cov-report=term-missing --cov-fail-under=75"
+[tool.coverage.run]
+omit = ["*/migrations/*", "*/apps.py", "*/management/*", "config/asgi.py", "config/wsgi.py"]
+
+[tool.uv.sources]
+django-celery-beat = { git = "https://github.com/celery/django-celery-beat.git", rev = "2383048cc99de40bdeb109935cf1d920f61728bf" }
+
+[tool.ruff.lint.per-file-ignores]
+"*/migrations/*.py" = ["E501"]

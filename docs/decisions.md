@@ -39,3 +39,24 @@ Ces points ne sont pas des changements décidés à la place du porteur. Le socl
 ## Dépôt distant
 
 La spec demande une PR par étape. Aucun dépôt distant n’a été indiqué ou créé. Une description de revue est préparée dans `docs/revue-etape-0.md`. La publication du dépôt et la création de la PR pourront être faites une fois la destination définie ; aucune publication n’a été supposée.
+
+
+## Socle — décisions du 18 novembre 2026
+
+| ID | Sujet | Choix et raison |
+| --- | --- | --- |
+| DEC-006 | Exécution Windows | Ubuntu WSL fournit Docker et les bibliothèques GeoDjango. Le code reste dans le nouveau dossier Windows ; un environnement Python dans le cache Linux accélère les imports. Les scripts PowerShell donnent accès aux commandes. |
+| DEC-007 | Versions | Python 3.13, Django 6.1.3, Ninja 1.8, Angular 22.2, Ionic 8.8, Node 24.22.3. Les fichiers uv.lock et package-lock.json verrouillent les installations. |
+| DEC-008 | Celery Beat | La publication 2.9.0 impose Django < 6.1. La révision officielle 2383048cc99de40bdeb109935cf1d920f61728bf, testée en amont sur Django 6.1, est verrouillée dans uv. Aucun --no-deps, aucune modification des contraintes publiée, aucun changement de framework. Revenir à une publication compatible dès sa disponibilité. Source : https://github.com/celery/django-celery-beat/issues/1079. |
+| DEC-009 | Premier utilisateur | Modèle User minimal dans users.0001_initial avant les migrations admin. Évite une migration initiale auth.User incompatible avec B4. Les autres entités, points et références Media restent en étape 2. Les citoyens n'ont jamais de mot de passe utilisable. |
+| DEC-010 | MinIO local | Les images officielles sont inaccessibles. Construction de la publication officielle RELEASE.2025-10-15T17-29-55Z, sans image tierce. Ports limités à 127.0.0.1, volume dédié et utilisateur non root. Le dépôt amont est archivé : maintien ou remplacement en production à arbitrer avant l'étape 15, aucun remplacement de stack décidé. Source : https://github.com/minio/minio. |
+| DEC-011 | Traductions | Infrastructure Transloco et choix persistant fr/ha/dje livrés. Le français sert de repli dans les catalogues ha/dje, explicitement annoncé dans Moi. Ne pas présenter ces textes comme des traductions natives ; A20.8 reste à réaliser. |
+| DEC-012 | Santé et journaux | Santé publique limitée à ok ou une erreur générique, sans détail de connexion. Les journaux JSON n'acceptent que des événements connus, l'identifiant de requête UUID, le statut et la durée. Aucun corps, argument libre ou traceback susceptible d'exposer un secret. |
+| DEC-013 | Back-office provisoire | Admin activé seulement en DEBUG tant que la double authentification obligatoire n'est pas implémentée en étape 3. Aucun déploiement distant ni compte administrateur automatiquement créé. |
+| DEC-014 | Périmètre des écrans | Accueil et navigation opérationnels, autres onglets avec états de préparation honnêtes. Aucun quartier, score, don ou solde fictif présenté comme réel. Pas de collecte financière avant les étapes 5–6. |
+
+## Points techniques ouverts du socle
+
+- GDAL système Ubuntu 24.04 est en 3.8.4. Django émet gis.W001 ; installer GDAL >= 3.9 avant d'accepter des géométries utilisateur à l'étape 4. Le socle n'expose aucune entrée géographique. L'avertissement n'est pas masqué.
+- L'audit npm complet détecte GHSA-fc5q-39xc-vjpf dans picomatch et ses dépendants de compilation (12 alertes, même cause). Aucun correctif publié au 18 novembre 2026. L'audit des dépendances de production ne détecte aucune vulnérabilité. Le contrôle complet demeure bloquant : aucune exception ni rétrogradation majeure automatique. Source : https://github.com/advisories/GHSA-fc5q-39xc-vjpf.
+- Aucun dépôt distant n'est configuré : les jobs GitHub Actions seront réellement exécutés après raccordement du dépôt, aucune CI distante verte n'est présumée.
