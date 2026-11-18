@@ -1,0 +1,58 @@
+.donate {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 18px;
+  padding: 24px 22px;
+  border-radius: var(--radius-xl);
+  color: #fff;
+  background-color: var(--orange-700);
+  background-image:
+    radial-gradient(110% 80% at 0% 0%, rgb(255 166 92 / 45%) 0%, rgb(255 166 92 / 0%) 60%),
+    var(--sahel-pattern),
+    linear-gradient(150deg, #c95d0c 0%, #8f3f06 100%);
+  box-shadow: var(--shadow-orange);
+}
+.donate h2 { color: #fff; margin: 12px 0 6px; font-size: clamp(28px, 7vw, 36px); }
+.donate p { color: var(--orange-50); }
+.donate-note { margin-top: 10px; font-weight: 700; }
+.heart {
+  position: absolute; top: 18px; right: 18px;
+  display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+  font-size: 30px; color: #fff; background: rgb(255 255 255 / 16%);
+  animation: beat 2.4s ease-in-out infinite;
+}
+@keyframes beat {
+  0%, 60%, 100% { transform: scale(1); }
+  10% { transform: scale(1.14); }
+  20% { transform: scale(0.98); }
+  30% { transform: scale(1.1); }
+}
+.donate-text { padding-right: 64px; }
+.gestures {
+  list-style: none; margin: 0; padding: 14px; display: grid; gap: 10px;
+  border-radius: var(--radius-m); background: rgb(0 0 0 / 14%);
+}
+.gestures li { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.gestures .num {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  background: #fff; color: var(--orange-700); font-size: 16px;
+}
+
+.tiles { display: grid; gap: 12px; }
+.tile { display: flex; gap: 14px; align-items: flex-start; padding: 18px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+.tile-text { flex: 1; min-width: 0; }
+.tile-text p { color: var(--ink-2); margin-top: 4px; }
+.tile-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+@media (min-width: 760px) {
+  .donate { grid-template-columns: auto 1.2fr 1fr; align-items: center; gap: 28px; padding: 34px; }
+  .heart { position: static; align-self: start; width: 72px; height: 72px; font-size: 36px; }
+  .donate-text { padding-right: 0; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .tiles { grid-template-columns: repeat(3, 1fr); }
+}

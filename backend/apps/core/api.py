@@ -29,7 +29,11 @@ def readiness(request: HttpRequest) -> HealthResponse | JsonResponse:
 
 
 @router.get(
-    "/config", response=PublicConfig, by_alias=True, operation_id="getPublicConfig", auth=None
+    "/config/public",
+    response=PublicConfig,
+    by_alias=True,
+    operation_id="getPublicConfig",
+    auth=None,
 )
 def public_config(request: HttpRequest) -> PublicConfig:
     """B10/B15 — configuration publique sans secret ni numéro de téléphone."""

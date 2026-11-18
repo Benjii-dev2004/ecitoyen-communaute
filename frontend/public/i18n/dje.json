@@ -1,0 +1,187 @@
+{
+  "brand": {
+    "name": "eCitoyen",
+    "country": "NIGER",
+    "home": "eCitoyen Niger — Accueil",
+    "slogan": "Notre quartier, notre affaire."
+  },
+  "navigation": {
+    "label": "Navigation principale",
+    "home": "Accueil",
+    "map": "Carte",
+    "act": "Agir",
+    "ranking": "Classement",
+    "me": "Moi"
+  },
+  "language": {
+    "label": "Langue",
+    "fr": "Français",
+    "ha": "Hausa",
+    "dje": "Zarma",
+    "saved": "Votre choix est conservé sur cet appareil.",
+    "reviewNote": "Les versions haoussa et zarma sont en préparation. Les textes restent en français jusqu’à leur relecture par des locuteurs natifs."
+  },
+  "common": {
+    "neutral": "Plateforme apolitique et non confessionnelle.",
+    "preview": "Version de préparation"
+  },
+  "home": {
+    "pilot": "Niamey · ville pilote",
+    "title": "Notre quartier,",
+    "titleAccent": "notre affaire.",
+    "description": "Un quartier plus propre, plus vert, plus agréable à vivre. Ensemble, finançons et organisons nous-mêmes son amélioration, en toute transparence.",
+    "cta": "Découvrir les quartiers",
+    "secondaryCta": "Comment agir ?",
+    "note": "D’ici ou de la diaspora, chacun a sa place.",
+    "illustration": "Un quartier au bord du fleuve Niger : maison haoussa décorée, girafes sous un acacia, pont Kennedy, habitants qui nettoient la rue et artisans avec croix d’Agadez, canaris, calebasses et chapeau peul.",
+    "caption": "De petites actions. Un grand changement.",
+    "captionDetail": "Le quartier avance quand ses habitants s’unissent.",
+    "stepsLabel": "Le pouvoir d’agir ensemble",
+    "stepsTitle": "Trois gestes pour faire grandir le quartier.",
+    "fundTitle": "Un coffre commun",
+    "fundText": "Des dons pour acheter des outils et financer les projets utiles à votre quartier.",
+    "actTitle": "Des mains qui agissent",
+    "actText": "Des séances de salubrité pour se retrouver et améliorer ensemble notre cadre de vie.",
+    "trustTitle": "Chaque franc est visible",
+    "trustText": "Des dépenses justifiées, des décisions partagées et des résultats que chacun peut voir.",
+    "guaranteesLabel": "Nos engagements",
+    "guaranteesTitle": "La confiance se prouve, elle ne se promet pas.",
+    "guarantees": {
+      "ledgerTitle": "Un registre public et définitif",
+      "ledgerText": "Chaque franc qui entre ou sort y est inscrit. Rien ne peut être effacé ni modifié.",
+      "approvalsTitle": "Deux validations par dépense",
+      "approvalsText": "Deux trésoriers différents du demandeur valident. Au-delà d’un seuil, les membres votent.",
+      "proofsTitle": "Une preuve pour chaque dépense",
+      "proofsText": "Facture et photo du résultat, visibles par tous.",
+      "votesTitle": "Des votes secrets",
+      "votesText": "Seuls les totaux sont publics. Personne ne sait qui a voté quoi."
+    },
+    "craftsLabel": "Fait au Niger",
+    "craftsTitle": "Le savoir-faire de nos artisans.",
+    "craftsText": "Ces trésors font notre fierté. Leurs couleurs et leurs motifs inspirent eCitoyen.",
+    "crafts": {
+      "croixTitle": "Croix d’Agadez",
+      "croixText": "Bijou touareg en argent",
+      "canariTitle": "Canari",
+      "canariText": "Jarre en terre qui garde l’eau fraîche",
+      "calebasseTitle": "Calebasse gravée",
+      "calebasseText": "Bol décoré à la main",
+      "chapeauTitle": "Chapeau peul",
+      "chapeauText": "Paille tressée et cuir",
+      "cuirTitle": "Cuir touareg",
+      "cuirText": "Sacs et coussins aux motifs géométriques",
+      "kaasaTitle": "Couverture kaasa",
+      "kaasaText": "Laine tissée à la main"
+    },
+    "fairLabel": "Une compétition équitable",
+    "fairTitle": "Le classement récompense l’engagement, jamais la richesse.",
+    "fairText": "Un quartier progresse grâce à ses séances, à sa participation et à ses résultats. Le montant des dons ne compte pas.",
+    "fairCta": "Voir le classement",
+    "startLabel": "Ça commence avec nous",
+    "startTitle": "Le prochain changement, c’est vous.",
+    "startText": "Donner du temps, proposer une idée ou soutenir une action : il y a mille façons de participer.",
+    "startCta": "Comment agir ?"
+  },
+  "map": {
+    "label": "Carte des quartiers",
+    "title": "Tout commence dans votre quartier.",
+    "intro": "Retrouvez les communautés de Niamey et les actions près de chez vous.",
+    "soon": "Bientôt, ensemble",
+    "emptyTitle": "Les premiers quartiers se préparent.",
+    "emptyText": "La carte accueillera les quartiers pilotes dès leur référencement. Aucun quartier n’est encore disponible dans cette version.",
+    "backHome": "Revenir à l’accueil",
+    "layersLabel": "Bientôt sur la carte",
+    "layersTitle": "Trois couches pour voir votre ville autrement.",
+    "layers": {
+      "quartiersTitle": "Les quartiers",
+      "quartiersText": "Colorés selon leur classement de la saison.",
+      "reportsTitle": "Les signalements",
+      "reportsText": "Dépôts d’ordures, caniveaux bouchés, lampadaires éteints.",
+      "eventsTitle": "Les séances à venir",
+      "eventsText": "Pour rejoindre une action près de chez vous."
+    },
+    "legendTitle": "Couleur des quartiers",
+    "legendLow": "Moins actif",
+    "legendHigh": "Très actif",
+    "principle": "Votre position ne sera utilisée qu’avec votre accord, pour vous aider à trouver votre quartier."
+  },
+  "act": {
+    "label": "Agir pour le quartier",
+    "title": "Un geste pour votre quartier.",
+    "intro": "Du temps, de l’énergie, une idée : chaque contribution compte.",
+    "soon": "Bientôt",
+    "donateTitle": "Donner",
+    "donateText": "Soutenez le coffre de votre quartier ou un projet, en moins d’une minute.",
+    "emptyText": "Aucun don n’est collecté dans cette version.",
+    "gesturesLabel": "Trois gestes pour donner",
+    "gestures": {
+      "amount": "Choisir le montant",
+      "operator": "Choisir l’opérateur",
+      "confirm": "Confirmer sur votre téléphone"
+    },
+    "otherActions": "Autres actions",
+    "actions": {
+      "reportTitle": "Signaler un problème",
+      "reportText": "Une photo et votre position suffisent.",
+      "checkinTitle": "Pointer ma présence",
+      "checkinText": "Scannez le code de la séance, sur place.",
+      "eventTitle": "Proposer une séance",
+      "eventText": "Salubrité, plantation ou réparation : réunissez les volontaires.",
+      "expenseTitle": "Demander une dépense",
+      "expenseText": "Outils ou matériel, validés par deux trésoriers.",
+      "projectTitle": "Créer un projet",
+      "projectText": "Un objectif, un budget ligne par ligne, une collecte dédiée."
+    },
+    "roles": {
+      "animator": "Animateurs",
+      "animatorTreasurer": "Animateurs et trésoriers"
+    },
+    "principle": "Les dons serviront au quartier choisi, avec des dépenses contrôlées par la communauté et des preuves publiques."
+  },
+  "ranking": {
+    "label": "Classement des quartiers",
+    "title": "Grandissons ensemble.",
+    "intro": "Un esprit de compétition qui fait progresser tous les quartiers.",
+    "seasonPill": "Saisons mensuelles",
+    "emptyTitle": "La première saison est à venir.",
+    "emptyText": "Le classement apparaîtra après le lancement des quartiers et la validation des premières actions. Aucun score n’a encore été attribué.",
+    "boards": {
+      "national": "National",
+      "commune": "Par commune",
+      "progression": "Meilleure progression"
+    },
+    "indicatorsLabel": "Comment sera calculé le score",
+    "indicatorsTitle": "Cinq indicateurs, tous liés à l’engagement.",
+    "indicators": {
+      "activityTitle": "Activité",
+      "activityText": "Les séances validées par un évaluateur d’un autre quartier.",
+      "participationTitle": "Participation",
+      "participationText": "La part des membres présents aux séances.",
+      "cleanlinessTitle": "Propreté",
+      "cleanlinessText": "La note de propreté donnée lors des revues.",
+      "resolutionTitle": "Résolution",
+      "resolutionText": "Les signalements résolus parmi ceux confirmés.",
+      "mobilizationTitle": "Mobilisation",
+      "mobilizationText": "Le nombre de donateurs, jamais le montant donné."
+    },
+    "fairTitle": "Le montant des dons ne compte jamais.",
+    "principle": "Le classement récompensera l’engagement et les résultats des habitants, indépendamment de la richesse du quartier."
+  },
+  "me": {
+    "label": "Mon espace",
+    "title": "Votre place dans la communauté.",
+    "intro": "Retrouvez ici votre profil, vos contributions et vos préférences.",
+    "guestTitle": "Bienvenue, futur voisin !",
+    "guestText": "L’inscription par téléphone arrive bientôt. Vous pouvez déjà choisir votre langue.",
+    "soon": "Bientôt, ensemble",
+    "aboutTitle": "Nos engagements envers vous",
+    "about": {
+      "privacyTitle": "Vie privée",
+      "privacyText": "Votre numéro de téléphone n’est jamais affiché publiquement.",
+      "neutralTitle": "Neutralité",
+      "neutralText": "Aucune campagne, aucun parti, aucune propagande.",
+      "versionTitle": "Version de préparation",
+      "versionText": "L’inscription, les quartiers et les dons arrivent étape par étape."
+    }
+  }
+}

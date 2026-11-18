@@ -61,6 +61,20 @@ Le test démarre automatiquement l'application si aucun serveur n'écoute sur 42
 Le client dans `frontend/src/app/api/` est généré par ng-openapi-gen ; ne pas le modifier à la main.
 Le contrat source est `docs/openapi.json`, exporté depuis Django Ninja.
 
+### Aperçu sur un téléphone du même Wi-Fi
+
+Le serveur de développement tourne dans WSL et n'est joignable que depuis le PC. Pour un aperçu
+sur téléphone, compiler puis servir la version compilée depuis Windows (Node pour Windows requis) :
+
+```powershell
+.\scripts\dev.ps1 test-frontend
+node frontend\scripts\preview-lan.mjs
+```
+
+Le script affiche les adresses à ouvrir sur le téléphone (par exemple `http://192.168.1.x:4300`).
+Si Windows demande l'autorisation du pare-feu pour Node, l'accepter pour le réseau utilisé.
+Après une modification, recompiler puis recharger la page du téléphone.
+
 Pour vérifier l'audit historique : `python scripts/migrate_legacy/verify_audit.py`.
 Les données de démonstration (`uv run python manage.py seed_demo`) ne sont pas encore disponibles :
 cette commande appartient à l'étape 2 et sera documentée après son implémentation.

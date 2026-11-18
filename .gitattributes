@@ -1,4 +1,4 @@
-* text=auto
+* text=auto eol=lf
 /docs/SPEC.md -text
 *.py text eol=lf
 *.php text eol=lf

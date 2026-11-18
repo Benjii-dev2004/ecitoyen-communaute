@@ -1,0 +1,71 @@
+// Charte A11.1. Les teintes « 700 » servent au texte et aux boutons : contraste AA (ENF-11).
+// #0F8A3C sur blanc = 4,45:1 et #E86A10 = 3,2:1 : réservés aux surfaces, icônes et grands textes.
+:root {
+  --green-50: #eef7f1;
+  --green-100: #d8eedf;
+  --green-200: #b2dcbf;
+  --green-300: #7cc394;
+  --green-500: #0f8a3c;
+  --green-600: #0d8037;
+  --green-700: #0b7a34;
+  --green-800: #08602a;
+  --green-900: #063d1c;
+  --orange-50: #fff5ec;
+  --orange-100: #ffe5cf;
+  --orange-300: #ffa65c;
+  --orange-500: #e86a10;
+  --orange-700: #b9530a;
+  --sand-50: #fbf8f2;
+  --sand-100: #f5ecdc;
+  --sand-300: #e2c48e;
+
+  --bg: #f5f7f5;
+  --surface: #ffffff;
+  --ink: #1f2933;
+  --ink-2: #5b6770;
+  --line: #e1e7e2;
+  --line-strong: #cfd9d0;
+  --success: #0f8a3c;
+  --warning: #d97706;
+  --danger: #c62828;
+  --info: #1565c0;
+  --score-1: #c62828;
+  --score-2: #e4572e;
+  --score-3: #d99a06;
+  --score-4: #6aa84f;
+  --score-5: #0f8a3c;
+
+  --radius-s: 12px;
+  --radius-m: 18px;
+  --radius-l: 24px;
+  --radius-xl: 30px;
+  --shadow-1: 0 1px 2px rgb(16 40 24 / 6%), 0 4px 14px rgb(16 40 24 / 6%);
+  --shadow-2: 0 2px 6px rgb(16 40 24 / 8%), 0 18px 44px rgb(16 40 24 / 12%);
+  --shadow-orange: 0 10px 24px rgb(185 83 10 / 32%);
+  --gutter: 16px;
+  --sahel-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.09' stroke-width='2'%3E%3Cpath d='M0 20 14 6l14 14L42 6l14 14M0 48l14-14 14 14 14-14 14 14'/%3E%3C/g%3E%3Cpath d='m28 27 4 4-4 4-4-4Z' fill='%23fff' fill-opacity='.08'/%3E%3C/svg%3E");
+
+  --ion-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ion-background-color: var(--bg);
+  --ion-text-color: var(--ink);
+  --ion-color-primary: #0b7a34;
+  --ion-color-primary-rgb: 11, 122, 52;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0a6b2e;
+  --ion-color-primary-tint: #23874a;
+  --ion-color-secondary: #b9530a;
+  --ion-color-secondary-rgb: 185, 83, 10;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #a34909;
+  --ion-color-secondary-tint: #c06423;
+}
+
+@media (min-width: 600px) {
+  :root { --gutter: 24px; }
+}
+
+@media (min-width: 1024px) {
+  :root { --gutter: 32px; }
+}

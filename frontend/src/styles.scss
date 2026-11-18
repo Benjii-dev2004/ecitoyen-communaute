@@ -1,0 +1,12 @@
+@use '@ionic/angular/css/core.css';
+@use '@ionic/angular/css/normalize.css';
+@use '@ionic/angular/css/structure.css';
+@use '@ionic/angular/css/typography.css';
+@use '@fontsource/inter/400.css' as inter400;
+@use '@fontsource/inter/600.css' as inter600;
+@use '@fontsource/inter/700.css' as inter700;
+@use '@fontsource/inter/800.css' as inter800;
+@use 'styles/tokens';
+@use 'styles/base';
+@use 'styles/components';
+@use 'styles/tab-bar';

@@ -60,3 +60,30 @@ La spec demande une PR par étape. Aucun dépôt distant n’a été indiqué ou
 - GDAL système Ubuntu 24.04 est en 3.8.4. Django émet gis.W001 ; installer GDAL >= 3.9 avant d'accepter des géométries utilisateur à l'étape 4. Le socle n'expose aucune entrée géographique. L'avertissement n'est pas masqué.
 - L'audit npm complet détecte GHSA-fc5q-39xc-vjpf dans picomatch et ses dépendants de compilation (12 alertes, même cause). Aucun correctif publié au 18 novembre 2026. L'audit des dépendances de production ne détecte aucune vulnérabilité. Le contrôle complet demeure bloquant : aucune exception ni rétrogradation majeure automatique. Source : https://github.com/advisories/GHSA-fc5q-39xc-vjpf.
 - Aucun dépôt distant n'est configuré : les jobs GitHub Actions seront réellement exécutés après raccordement du dépôt, aucune CI distante verte n'est présumée.
+
+## Interface du socle — décisions du 18 novembre 2026 (reprise par Claude)
+
+| ID | Sujet | Choix et raison |
+| --- | --- | --- |
+| DEC-015 | Éléments d'interface gratuits | Aucune bibliothèque d'interface ajoutée (B1 fixe Ionic, Ionicons, Inter). Deux formes CSS d'Uiverse.io, publiées sous licence MIT, sont réécrites aux couleurs de la charte : sélecteur segmenté (langue) et bouton pilule à pastille d'icône. Mentions dans `frontend/THIRD_PARTY_NOTICES.md`. Illustrations (quartier au bord du fleuve, plan, podium, logo maison + feuille) dessinées pour le projet en SVG, sans symbole religieux ni politique (A3.6). |
+| DEC-016 | Animations | Uniquement CSS et SVG (opacité, transformations), sans JavaScript ni bibliothèque : apparition des blocs, soulignement dessiné, soleil, fleuve, pirogue, balai, épingles de la carte, podium. L'apparition au défilement utilise `animation-timeline: view()` quand le navigateur la connaît ; sinon le contenu reste simplement visible. Tout est coupé par la préférence système « réduire les animations ». Les sections hors écran utilisent `content-visibility: auto`. |
+| DEC-017 | Contrastes AA | #0F8A3C sur blanc (4,45:1) et #E86A10 (3,2:1) n'atteignent pas 4,5:1 pour du texte courant (ENF-11). Ils restent les couleurs de marque pour surfaces, icônes et grands titres ; le texte et les boutons utilisent #0B7A34 (5,5:1) et #B9530A (4,9:1). |
+| DEC-018 | Route de configuration | B10 nomme `GET /config/public` ; le socle exposait `/config`. Route, tests, contrat OpenAPI et client généré alignés sur la spécification. |
+| DEC-019 | Structure de l'application | Dossiers `core/`, `shared/`, `features/` conformes à B3 (les anciens `pages/` et `shell/` sont remplacés). Chaque onglet reste chargé à la demande. |
+
+## Points ouverts de l'interface
+
+- ENF-11 demande une police de 16 px minimum. Le texte courant respecte 16 px. Les libellés d'onglets (12,5 px), pastilles et surtitres (13 px) et quelques mentions secondaires (14–15 px) sont plus petits, comme dans les barres d'onglets Android. À valider par le porteur ; sinon les passer à 16 px (onglets plus hauts ou libellés abrégés).
+- Les noms affichés « Hausa » et « Zarma » et toutes les traductions ha/dje restent à fournir et relire par des locuteurs natifs (A20.8, DEC-011).
+
+## Logo, écran de chargement et illustrations — 18 novembre 2026
+
+| ID | Sujet | Choix et raison |
+| --- | --- | --- |
+| DEC-020 | Logo officiel | Le porteur a fourni le logo « eCitoyen » (« i » en bonhomme, soulignement orange et vert). Il remplace la proposition « maison + feuille » de A11.1. Vectorisé fidèlement (`public/logo.svg`) pour rester net à toutes les tailles ; couleurs du logo conservées telles quelles. Icône d'onglet (`public/brand.svg`) : le bonhomme seul. |
+| DEC-021 | Écran de chargement | Logo animé en CSS seul, placé en ligne dans `index.html` pour s'afficher avant Angular : lettres, saut du bonhomme, tête qui rebondit, bras levés qui saluent, soulignement dessiné. Retiré quand la première page et ses textes sont prêts, au plus tôt après 2,1 s (0,5 s si « réduire les animations »), au plus tard après 8 s. Aucun texte dans l'écran : pas de phrase hors traductions. Coût : environ 9 Ko compressés. |
+| DEC-022 | Illustration de l'accueil | Scène du Niger dessinée pour le projet : fleuve et pinasse, pont Kennedy, girafes de Kouré sous un acacia, maison décorée de style haoussa (cornes *zanko*, nœud *dagi*), habitants qui balaient, ramassent et plantent, hangar d'artisans (cuir touareg, couverture kaasa, croix d'Agadez, canaris, calebasses, chapeau peul). Aucun édifice religieux, conformément au principe de neutralité (A3.6), même pour les monuments célèbres comme la mosquée d'Agadez. |
+| DEC-023 | Section « Fait au Niger » | Six objets d'artisanat illustrés sur l'accueil (`public/crafts.svg`, 1,3 Ko compressé), décoratifs et sans donnée. |
+| DEC-024 | Tests de bout en bout | `E2E_PORT` permet de lancer Playwright sur un autre port quand un serveur occupe déjà 4200. |
+
+Points ouverts : faire valider par le porteur la représentation des monuments et de l'artisanat ; l'écran de démarrage natif d'Android (Capacitor) affichera le logo fixe, à configurer avec la production de l'APK.

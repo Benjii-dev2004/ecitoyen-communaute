@@ -29,7 +29,7 @@ from config.api import (
 
 
 def test_b10_public_contract_has_no_personal_data(client: Client) -> None:
-    response = client.get("/api/v1/config")
+    response = client.get("/api/v1/config/public")
     assert response.status_code == 200
     assert response.json() == {
         "appName": "eCitoyen Niger",
@@ -192,7 +192,7 @@ def test_b4_admin_bootstrap_requires_staff_and_password() -> None:
 
 
 @pytest.mark.parametrize(
-    "method,path,status", [("get", "/api/v1/unknown", 404), ("post", "/api/v1/config", 405)]
+    "method,path,status", [("get", "/api/v1/unknown", 404), ("post", "/api/v1/config/public", 405)]
 )
 def test_b10_routing_errors_use_json_envelope(
     client: Client, method: str, path: str, status: int

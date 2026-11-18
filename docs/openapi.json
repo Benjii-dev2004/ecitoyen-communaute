@@ -62,7 +62,7 @@
         ]
       }
     },
-    "/api/v1/config": {
+    "/api/v1/config/public": {
       "get": {
         "operationId": "getPublicConfig",
         "summary": "Public Config",

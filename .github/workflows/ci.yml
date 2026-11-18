@@ -1,0 +1,79 @@
+name: Socle eCitoyen
+on:
+  pull_request:
+  push:
+    branches: [main, 'codex/**']
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_DB: ecitoyen
+          POSTGRES_USER: ecitoyen
+          POSTGRES_PASSWORD: ci-only
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U ecitoyen -d ecitoyen"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgis://ecitoyen:ci-only@127.0.0.1:5433/ecitoyen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.13.9'
+          python-version: '3.13'
+          enable-cache: true
+      - run: sudo apt-get update && sudo apt-get install -y libgdal-dev gettext
+      - run: python scripts/setup_local.py
+      - run: uv sync --project backend --locked
+      - run: bash scripts/dev.sh test-backend
+      - run: uv run --project backend pip-audit
+      - run: python scripts/migrate_legacy/verify_audit.py
+      - run: uv run --project backend python backend/manage.py export_openapi --output docs/openapi.json
+      - run: git diff --exit-code -- docs/openapi.json
+  frontend:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run api:generate
+      - run: git diff --exit-code -- src/app/api
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: frontend/test-results/
+  dependency-audit:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Audit des dépendances livrées
+        run: npm audit --omit=dev
+      - name: Audit complet (alerte picomatch connue, sans exception silencieuse)
+        run: npm audit

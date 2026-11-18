@@ -1,0 +1,73 @@
+// Barre d'onglets A11.3 : indicateur en pilule, bouton central « Agir » surélevé.
+ion-tab-bar {
+  --background: rgb(255 255 255 / 97%);
+  --border: 0;
+  contain: none;
+  overflow: visible;
+  height: auto;
+  min-height: 74px;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  box-shadow: 0 -1px 0 var(--line), 0 -10px 30px rgb(16 40 24 / 6%);
+}
+ion-tab-button {
+  max-width: 132px;
+  min-width: 0;
+  overflow: visible;
+  --padding-start: 0;
+  --padding-end: 0;
+  --color: var(--ink-2);
+  --color-selected: var(--green-700);
+  --background-focused: transparent;
+  --ripple-color: var(--green-300);
+}
+ion-tab-button::part(native) { overflow: visible; }
+ion-tab-button ion-icon {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+  padding: 4px 17px;
+  margin-bottom: 4px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+ion-tab-button.tab-selected ion-icon {
+  background: var(--green-100);
+  color: var(--green-800);
+  animation: tab-pill 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes tab-pill {
+  from { background-color: transparent; transform: scaleX(0.55); }
+  to { transform: none; }
+}
+@keyframes tab-bounce {
+  0% { transform: none; }
+  40% { transform: translateY(-5px) scale(1.06); }
+  100% { transform: none; }
+}
+ion-tab-button ion-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+ion-tab-button.tab-selected ion-label { font-weight: 700; }
+
+ion-tab-button.action-tab ion-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+  padding: 14px;
+  margin: -30px 0 4px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(150deg, #f07a24 0%, var(--orange-700) 85%);
+  box-shadow: 0 0 0 5px var(--surface), var(--shadow-orange);
+}
+ion-tab-button.action-tab.tab-selected ion-icon {
+  background: linear-gradient(150deg, #f07a24 0%, #9e4608 85%);
+  color: #fff;
+  animation: tab-bounce 0.45s ease;
+}
+ion-tab-button.action-tab ion-label { color: var(--orange-700); font-weight: 800; }
