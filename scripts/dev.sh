@@ -23,6 +23,8 @@ case "${1:-help}" in
     uv run --locked python manage.py migrate --noinput
     uv run --locked python manage.py init_storage
     ;;
+  seed) cd backend; exec uv run --locked python manage.py seed_demo ;;
+  admin) cd backend; exec uv run --locked python manage.py createsuperuser ;;
   backend) cd backend; exec uv run --locked python manage.py runserver 127.0.0.1:8000 --noreload ;;
   worker) cd backend; exec uv run --locked celery -A config worker --loglevel=INFO --concurrency=2 ;;
   beat) cd backend; exec uv run --locked celery -A config beat --loglevel=INFO ;;
@@ -44,5 +46,5 @@ case "${1:-help}" in
   test-frontend) cd frontend; npm test; npm run build ;;
   e2e) cd frontend; exec npm run test:e2e ;;
   *) printf '%s
-' 'Actions : setup infra init backend worker beat frontend contract test-backend test-frontend e2e stop-infra'; exit 2 ;;
+' 'Actions : setup infra init seed admin backend worker beat frontend contract test-backend test-frontend e2e stop-infra'; exit 2 ;;
 esac

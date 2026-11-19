@@ -1,8 +1,9 @@
 # eCitoyen Niger — communauté
 
 Notre quartier, notre affaire. Nouveau projet indépendant de l'application PHP/MySQL.
-La [spécification v2.0](docs/SPEC.md) fait foi. L'étape 0 a été validée ; l'étape 1 est en cours
-sur `codex/etape-1-socle`. Les fonctions métier arrivent selon B22, après validation de chaque étape.
+La [spécification v2.0](docs/SPEC.md) fait foi. Étapes 0 et 1 livrées ; l'étape 2 (modèle de
+données) est sur `claude/etape-2-modele-donnees`. Les fonctions métier arrivent selon B22, après
+validation de chaque étape.
 
 ## Préparer le poste
 
@@ -76,14 +77,39 @@ Si Windows demande l'autorisation du pare-feu pour Node, l'accepter pour le rés
 Après une modification, recompiler puis recharger la page du téléphone.
 
 Pour vérifier l'audit historique : `python scripts/migrate_legacy/verify_audit.py`.
-Les données de démonstration (`uv run python manage.py seed_demo`) ne sont pas encore disponibles :
-cette commande appartient à l'étape 2 et sera documentée après son implémentation.
+
+## Données de démonstration et back-office
+
+Après `init` (qui applique les migrations), charger le jeu de démonstration puis créer un compte
+d'administration local :
+
+```powershell
+.\scripts\dev.ps1 seed
+.\scripts\dev.ps1 admin
+```
+
+`seed` crée 20 quartiers fictifs autour de Niamey, 200 habitants fictifs (numéros en +227 00, non
+attribués), des rôles, des dons simulés passés par le registre, des projets, des dépenses à tous
+les statuts, des séances, des signalements, des votes et deux saisons classées. La commande refuse
+de s'exécuter si `DEBUG` est faux et ne recrée rien si les données sont déjà là. Le registre étant
+en ajout seul, recharger la démonstration demande une base vide (supprimer le volume PostgreSQL de
+développement, puis `infra`, `init` et `seed`).
+
+`admin` demande un numéro au format international et un mot de passe : ils restent dans la base
+locale. Le back-office est ensuite sur <http://localhost:8000/admin/> pendant que `backend` tourne.
+Registre, dons, dépenses, votes, journal d'audit et scores y sont consultables, jamais modifiables.
+
+Sous Windows, si la base ne répond plus (« Connection refused » sur le port 5433) après une mise en
+veille, relancer `.\scripts\dev.ps1 infra` : Ubuntu WSL s'arrête quand il est inactif et Docker
+doit republier les ports.
 
 ## Ce que contient le socle
 
 - Django 6.1, Ninja, Celery et Beat, PostgreSQL 17/PostGIS 3.5, Redis 7 et MinIO local.
-- 17 modules métier préparés. Seul le compte utilisateur minimal est migré dès maintenant,
-  car Django exige le modèle personnalisé dans sa première migration.
+- 17 modules métier et toutes les entités MVP du § B4 (étape 2) ; registre et journal d'audit
+  protégés par des déclencheurs SQL (ajout seul, transactions équilibrées), vue des soldes,
+  comptes système, paramètres, badges, Niamey et ses communes, tâches planifiées (désactivées
+  jusqu'à leur étape).
 - Erreurs JSON homogènes, vérifications de santé et journaux à champs autorisés.
 - Ionic 8 / Angular standalone : Accueil, Carte, Agir, Classement, Moi ; thème A11.1 et langue mémorisée.
 - Catalogues Transloco fr/ha/dje. **Haoussa et zarma : textes français de repli**, traduction native à fournir et relire.
