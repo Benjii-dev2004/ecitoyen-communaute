@@ -1,9 +1,9 @@
 # eCitoyen Niger — communauté
 
 Notre quartier, notre affaire. Nouveau projet indépendant de l'application PHP/MySQL.
-La [spécification v2.0](docs/SPEC.md) fait foi. Étapes 0 et 1 livrées ; l'étape 2 (modèle de
-données) est sur `claude/etape-2-modele-donnees`. Les fonctions métier arrivent selon B22, après
-validation de chaque étape.
+La [spécification v2.0](docs/SPEC.md) fait foi. Étapes 0 à 2 livrées ; l'étape 3
+(authentification) est sur `claude/etape-3-authentification`. Les fonctions métier arrivent selon
+B22, après validation de chaque étape.
 
 ## Préparer le poste
 
@@ -74,9 +74,22 @@ node frontend\scripts\preview-lan.mjs
 
 Le script affiche les adresses à ouvrir sur le téléphone (par exemple `http://192.168.1.x:4300`).
 Si Windows demande l'autorisation du pare-feu pour Node, l'accepter pour le réseau utilisé.
+Les appels `/api/` sont relayés vers Django (`backend` et `worker` lancés) : la connexion par code
+fonctionne aussi depuis le téléphone, en mode démonstration.
 Après une modification, recompiler puis recharger la page du téléphone.
 
 Pour vérifier l'audit historique : `python scripts/migrate_legacy/verify_audit.py`.
+
+## Se connecter à l'application
+
+La connexion se fait par numéro de téléphone et code reçu par SMS (P1). En développement, les SMS
+sont **simulés** : rien n'est envoyé. Le code est préparé par le **worker**, qui doit donc tourner
+(`.\scripts\dev.ps1 worker`). Sur l'écran du code, l'encadré « Mode démonstration » propose
+« Utiliser le code reçu » : il lit les derniers SMS simulés (route `/api/v1/dev/sms-outbox`, active
+seulement si `DEBUG` est vrai). Les numéros de démonstration (+227 00…) fonctionnent aussi.
+
+Au premier lancement, l'application montre le choix de la langue et trois écrans de présentation.
+Pour les revoir, effacer les données du site dans le navigateur.
 
 ## Données de démonstration et back-office
 
@@ -95,8 +108,12 @@ de s'exécuter si `DEBUG` est faux et ne recrée rien si les données sont déj�
 en ajout seul, recharger la démonstration demande une base vide (supprimer le volume PostgreSQL de
 développement, puis `infra`, `init` et `seed`).
 
-`admin` demande un numéro au format international et un mot de passe : ils restent dans la base
-locale. Le back-office est ensuite sur <http://localhost:8000/admin/> pendant que `backend` tourne.
+`admin` demande un numéro au format international et un mot de passe, puis associe une
+application d'authentification (Aegis, Google Authenticator…) : saisir dans l'application la clé
+affichée, puis le code à 6 chiffres qu'elle produit. La clé n'apparaît qu'une fois, dans ce terminal.
+Le back-office est ensuite sur <http://localhost:8000/admin/> pendant que `backend` tourne. On s'y
+connecte avec le numéro, le mot de passe **et** le code de l'application, y compris en
+développement. Pour changer de téléphone : `.\scripts\dev.ps1 totp`.
 Registre, dons, dépenses, votes, journal d'audit et scores y sont consultables, jamais modifiables.
 
 Sous Windows, si la base ne répond plus (« Connection refused » sur le port 5433) après une mise en
@@ -111,10 +128,13 @@ doit republier les ports.
   comptes système, paramètres, badges, Niamey et ses communes, tâches planifiées (désactivées
   jusqu'à leur étape).
 - Erreurs JSON homogènes, vérifications de santé et journaux à champs autorisés.
-- Ionic 8 / Angular standalone : Accueil, Carte, Agir, Classement, Moi ; thème A11.1 et langue mémorisée.
+- Authentification (étape 3) : code par SMS simulé, sessions avec rotation, jetons d'action,
+  profil, double authentification du staff au back-office, journal d'audit chaîné.
+- Ionic 8 / Angular standalone : premier lancement (P1), Accueil, Carte, Agir, Classement, Moi ;
+  thème A11.1 et langue mémorisée.
 - Catalogues Transloco fr/ha/dje. **Haoussa et zarma : textes français de repli**, traduction native à fournir et relire.
 
 Les pages métiers sont des états de préparation, sans chiffres fictifs ni collecte d'argent.
-Le back-office est uniquement activé en développement ; la double authentification arrive à l'étape 3.
+Le back-office exige la double authentification ; `ADMIN_ENABLED=false` le retire.
 Le socle n'est pas un déploiement de production. Voir [les décisions](docs/decisions.md)
-et [la revue de l'étape](docs/revue-etape-1.md) pour les limites et résultats de vérification.
+et [la revue de l'étape 3](docs/revue-etape-3.md) pour les limites et résultats de vérification.

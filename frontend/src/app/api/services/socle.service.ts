@@ -103,6 +103,8 @@ export class SocleService extends BaseService {
    *
    * B10/B15 — configuration publique sans secret ni numéro de téléphone.
    *
+   * `simulatedSms` signale un serveur de développement aux SMS simulés (DEC-044).
+   *
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
    * To access only the response body, use `getPublicConfig()` instead.
    *
@@ -117,6 +119,8 @@ export class SocleService extends BaseService {
    * Public Config.
    *
    * B10/B15 — configuration publique sans secret ni numéro de téléphone.
+   *
+   * `simulatedSms` signale un serveur de développement aux SMS simulés (DEC-044).
    *
    * This method provides access only to the response body.
    * To access the full response (for headers, for example), `getPublicConfig$Response()` instead.

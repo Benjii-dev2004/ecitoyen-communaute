@@ -5,5 +5,6 @@ export interface PublicConfig {
   appName?: string;
   currency?: string;
   defaultLocale?: string;
+  simulatedSms?: boolean;
   supportedLocales?: Array<string>;
 }

@@ -79,9 +79,441 @@
             }
           }
         },
-        "description": "B10/B15 — configuration publique sans secret ni numéro de téléphone.",
+        "description": "B10/B15 — configuration publique sans secret ni numéro de téléphone.\n\n`simulatedSms` signale un serveur de développement aux SMS simulés (DEC-044).",
         "tags": [
           "Socle"
+        ]
+      }
+    },
+    "/api/v1/auth/otp/request": {
+      "post": {
+        "operationId": "requestOtp",
+        "summary": "Request Otp",
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeSentOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "AUTH-01/02, RG-AUTH-03 — envoie un code par SMS (numéro inscrit ou non).",
+        "tags": [
+          "Authentification"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OtpRequestIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/auth/otp/verify": {
+      "post": {
+        "operationId": "verifyOtp",
+        "summary": "Verify Otp",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "RG-AUTH-02 et B7 — vérifie le code, crée le compte si besoin, ouvre la session.",
+        "tags": [
+          "Authentification"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OtpVerifyIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "refreshSession",
+        "summary": "Refresh",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "RG-AUTH-05 — remplace la session ; un jeton déjà utilisé déconnecte tous les appareils.",
+        "tags": [
+          "Authentification"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "summary": "Logout",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "description": "Ferme la session de cet appareil ; sans effet si elle l'est déjà.",
+        "tags": [
+          "Authentification"
+        ]
+      }
+    },
+    "/api/v1/auth/action-otp/request": {
+      "post": {
+        "operationId": "requestActionOtp",
+        "summary": "Request Action Otp",
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeSentOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "RG-AUTH-08 — code de confirmation lié à une action précise.",
+        "tags": [
+          "Authentification"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionOtpRequestIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/action-otp/verify": {
+      "post": {
+        "operationId": "verifyActionOtp",
+        "summary": "Verify Action Otp",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionTokenOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "B7 — jeton d'action valable 5 minutes, pour cette seule action.",
+        "tags": [
+          "Authentification"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionOtpVerifyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "getMe",
+        "summary": "Get Me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "AUTH-03 — mon profil (le numéro n'est renvoyé qu'à son titulaire).",
+        "tags": [
+          "Moi"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateMe",
+        "summary": "Update Me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "AUTH-03 — nom et langue ; refusé à un compte suspendu (RG-AUTH-06).",
+        "tags": [
+          "Moi"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeUpdateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/dev/sms-outbox": {
+      "get": {
+        "operationId": "getDevSmsOutbox",
+        "summary": "Sms Outbox",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SimulatedSms"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "Derniers SMS simulés (10 min). Introuvable hors développement ou avec un vrai fournisseur.",
+        "tags": [
+          "Développement"
         ]
       }
     }
@@ -184,10 +616,468 @@
             "default": "XOF",
             "title": "Currency",
             "type": "string"
+          },
+          "simulatedSms": {
+            "default": false,
+            "title": "Simulatedsms",
+            "type": "boolean"
           }
         },
         "title": "PublicConfig",
         "type": "object"
+      },
+      "CodeSentOut": {
+        "properties": {
+          "phoneMasked": {
+            "title": "Phonemasked",
+            "type": "string"
+          },
+          "expiresIn": {
+            "description": "Durée de validité du code, en secondes.",
+            "title": "Expiresin",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "phoneMasked",
+          "expiresIn"
+        ],
+        "title": "CodeSentOut",
+        "type": "object"
+      },
+      "OtpRequestIn": {
+        "properties": {
+          "phone": {
+            "description": "Numéro du Niger ou international (+…).",
+            "maxLength": 24,
+            "minLength": 8,
+            "title": "Phone",
+            "type": "string"
+          },
+          "locale": {
+            "anyOf": [
+              {
+                "enum": [
+                  "fr",
+                  "ha",
+                  "dje"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Langue du SMS pour un nouveau numéro.",
+            "title": "Locale"
+          }
+        },
+        "required": [
+          "phone"
+        ],
+        "title": "OtpRequestIn",
+        "type": "object"
+      },
+      "BadgeOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "awardedAt": {
+            "format": "date-time",
+            "title": "Awardedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "icon",
+          "awardedAt"
+        ],
+        "title": "BadgeOut",
+        "type": "object"
+      },
+      "LoginOut": {
+        "properties": {
+          "accessToken": {
+            "title": "Accesstoken",
+            "type": "string"
+          },
+          "expiresIn": {
+            "description": "Durée de validité du jeton d'accès, en secondes.",
+            "title": "Expiresin",
+            "type": "integer"
+          },
+          "user": {
+            "$ref": "#/components/schemas/MeOut"
+          },
+          "isNewUser": {
+            "title": "Isnewuser",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accessToken",
+          "expiresIn",
+          "user",
+          "isNewUser"
+        ],
+        "title": "LoginOut",
+        "type": "object"
+      },
+      "MeOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "fullName": {
+            "title": "Fullname",
+            "type": "string"
+          },
+          "locale": {
+            "enum": [
+              "fr",
+              "ha",
+              "dje"
+            ],
+            "title": "Locale",
+            "type": "string"
+          },
+          "avatarUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avatarurl"
+          },
+          "platformRole": {
+            "enum": [
+              "CITIZEN",
+              "MODERATOR",
+              "ADMIN",
+              "PARTNER"
+            ],
+            "title": "Platformrole",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ACTIVE",
+              "SUSPENDED",
+              "DELETED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "points": {
+            "title": "Points",
+            "type": "integer"
+          },
+          "badges": {
+            "items": {
+              "$ref": "#/components/schemas/BadgeOut"
+            },
+            "title": "Badges",
+            "type": "array"
+          },
+          "quartier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuartierRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "localRole": {
+            "anyOf": [
+              {
+                "enum": [
+                  "MEMBER",
+                  "ANIMATOR",
+                  "TREASURER"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Localrole"
+          },
+          "isProfileComplete": {
+            "title": "Isprofilecomplete",
+            "type": "boolean"
+          },
+          "dateJoined": {
+            "format": "date-time",
+            "title": "Datejoined",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "phone",
+          "fullName",
+          "locale",
+          "avatarUrl",
+          "platformRole",
+          "status",
+          "points",
+          "badges",
+          "quartier",
+          "localRole",
+          "isProfileComplete",
+          "dateJoined"
+        ],
+        "title": "MeOut",
+        "type": "object"
+      },
+      "QuartierRef": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name"
+        ],
+        "title": "QuartierRef",
+        "type": "object"
+      },
+      "OtpVerifyIn": {
+        "properties": {
+          "phone": {
+            "description": "Numéro du Niger ou international (+…).",
+            "maxLength": 24,
+            "minLength": 8,
+            "title": "Phone",
+            "type": "string"
+          },
+          "code": {
+            "description": "Code à 6 chiffres reçu par SMS.",
+            "pattern": "^[0-9]{6}$",
+            "title": "Code",
+            "type": "string"
+          },
+          "locale": {
+            "anyOf": [
+              {
+                "enum": [
+                  "fr",
+                  "ha",
+                  "dje"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Langue du compte s'il est créé.",
+            "title": "Locale"
+          }
+        },
+        "required": [
+          "phone",
+          "code"
+        ],
+        "title": "OtpVerifyIn",
+        "type": "object"
+      },
+      "SessionOut": {
+        "properties": {
+          "accessToken": {
+            "title": "Accesstoken",
+            "type": "string"
+          },
+          "expiresIn": {
+            "description": "Durée de validité du jeton d'accès, en secondes.",
+            "title": "Expiresin",
+            "type": "integer"
+          },
+          "user": {
+            "$ref": "#/components/schemas/MeOut"
+          }
+        },
+        "required": [
+          "accessToken",
+          "expiresIn",
+          "user"
+        ],
+        "title": "SessionOut",
+        "type": "object"
+      },
+      "ActionOtpRequestIn": {
+        "properties": {
+          "action": {
+            "enum": [
+              "EXPENSE_DECISION",
+              "ALLOCATION_DECISION",
+              "ROLE_CHANGE"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "targetId": {
+            "format": "uuid",
+            "title": "Targetid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "targetId"
+        ],
+        "title": "ActionOtpRequestIn",
+        "type": "object"
+      },
+      "ActionTokenOut": {
+        "properties": {
+          "actionToken": {
+            "title": "Actiontoken",
+            "type": "string"
+          },
+          "expiresIn": {
+            "title": "Expiresin",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "actionToken",
+          "expiresIn"
+        ],
+        "title": "ActionTokenOut",
+        "type": "object"
+      },
+      "ActionOtpVerifyIn": {
+        "properties": {
+          "action": {
+            "enum": [
+              "EXPENSE_DECISION",
+              "ALLOCATION_DECISION",
+              "ROLE_CHANGE"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "targetId": {
+            "format": "uuid",
+            "title": "Targetid",
+            "type": "string"
+          },
+          "code": {
+            "description": "Code à 6 chiffres reçu par SMS.",
+            "pattern": "^[0-9]{6}$",
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "targetId",
+          "code"
+        ],
+        "title": "ActionOtpVerifyIn",
+        "type": "object"
+      },
+      "MeUpdateIn": {
+        "properties": {
+          "fullName": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fullname"
+          },
+          "locale": {
+            "anyOf": [
+              {
+                "enum": [
+                  "fr",
+                  "ha",
+                  "dje"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locale"
+          }
+        },
+        "title": "MeUpdateIn",
+        "type": "object"
+      },
+      "SimulatedSms": {
+        "properties": {
+          "toMasked": {
+            "title": "Tomasked",
+            "type": "string"
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "sentAt": {
+            "format": "date-time",
+            "title": "Sentat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "toMasked",
+          "body",
+          "sentAt"
+        ],
+        "title": "SimulatedSms",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "AccessTokenAuth": {
+        "type": "http",
+        "scheme": "bearer"
       }
     }
   },

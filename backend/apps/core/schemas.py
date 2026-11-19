@@ -33,3 +33,4 @@ class PublicConfig(ApiSchema):
     default_locale: str = "fr"
     supported_locales: list[str] = ["fr", "ha", "dje"]
     currency: str = "XOF"
+    simulated_sms: bool = False

@@ -36,6 +36,7 @@ def test_b10_public_contract_has_no_personal_data(client: Client) -> None:
         "defaultLocale": "fr",
         "supportedLocales": ["fr", "ha", "dje"],
         "currency": "XOF",
+        "simulatedSms": False,
     }
 
 
@@ -164,7 +165,20 @@ def test_b10_all_foundation_routes_have_named_operations() -> None:
     schema = api.get_openapi_schema()
     assert {
         operation["operationId"] for path in schema["paths"].values() for operation in path.values()
-    } == {"getPublicConfig", "getLiveness", "getReadiness"}
+    } == {
+        "getPublicConfig",
+        "getLiveness",
+        "getReadiness",
+        "requestOtp",
+        "verifyOtp",
+        "refreshSession",
+        "logout",
+        "requestActionOtp",
+        "verifyActionOtp",
+        "getMe",
+        "updateMe",
+        "getDevSmsOutbox",
+    }
 
 
 @pytest.mark.django_db

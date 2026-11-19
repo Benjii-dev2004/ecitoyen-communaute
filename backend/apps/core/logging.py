@@ -3,16 +3,28 @@ import logging
 from contextlib import suppress
 from datetime import UTC, datetime
 
+# Événements autorisés : des noms fixes, jamais de numéro, de code ni de jeton (B13, B17).
+KNOWN_EVENTS = frozenset(
+    {
+        "request.completed",
+        "request.failed",
+        "health.failed",
+        "auth.otp.sent",
+        "auth.otp.failed",
+        "auth.login",
+        "auth.session.reuse_detected",
+        "sms.sent",
+        "sms.failed",
+        "staff.login",
+    }
+)
+
 
 class SafeJsonFormatter(logging.Formatter):
     """Liste blanche : aucun message libre, argument ou traceback sensible ne sort."""
 
     def format(self, record: logging.LogRecord) -> str:
-        event = (
-            record.msg
-            if record.msg in ("request.completed", "request.failed", "health.failed")
-            else "application.event"
-        )
+        event = record.msg if record.msg in KNOWN_EVENTS else "application.event"
         payload: dict[str, object] = {
             "timestamp": datetime.fromtimestamp(record.created, UTC).isoformat(),
             "level": record.levelname,

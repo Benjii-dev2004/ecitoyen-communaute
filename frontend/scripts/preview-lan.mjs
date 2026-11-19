@@ -1,7 +1,8 @@
 // Aperçu sur téléphone : sert la version compilée (dist/) sur le réseau local, sans dépendance.
 // Usage (PowerShell, depuis frontend/) : node scripts/preview-lan.mjs [port]
-// Toute adresse sans fichier renvoie index.html (navigation Angular). Lecture seule, développement uniquement.
-import { createServer } from 'node:http';
+// Toute adresse sans fichier renvoie index.html (navigation Angular). Développement uniquement.
+// Les appels /api/ sont relayés vers le serveur Django local (127.0.0.1:8000), comme `npm start`.
+import { createServer, request } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { networkInterfaces } from 'node:os';
 import { extname, join, normalize, sep } from 'node:path';
@@ -25,7 +26,25 @@ async function resolve(urlPath) {
   return extname(clean) ? null : join(root, 'index.html');
 }
 
+const API = { host: '127.0.0.1', port: 8000 };
+
+function proxy(req, res) {
+  const upstream = request(
+    { ...API, path: req.url, method: req.method, headers: { ...req.headers, host: `${API.host}:${API.port}` } },
+    (answer) => {
+      res.writeHead(answer.statusCode ?? 502, answer.headers);
+      answer.pipe(res);
+    },
+  );
+  upstream.on('error', () => {
+    res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: { code: 'SERVICE_UNAVAILABLE', message: 'Serveur Django injoignable.', details: [] } }));
+  });
+  req.pipe(upstream);
+}
+
 createServer(async (req, res) => {
+  if ((req.url ?? '').startsWith('/api/')) { proxy(req, res); return; }
   const file = await resolve(req.url ?? '/');
   if (!file) { res.writeHead(404).end(); return; }
   const body = await readFile(file);

@@ -1,6 +1,8 @@
 .profile { display: flex; gap: 20px; align-items: center; padding: 22px; }
-.profile h2 { font-size: 22px; }
-.profile p { color: var(--ink-2); margin: 6px 0 12px; }
+.profile h2 { font-size: 22px; overflow-wrap: anywhere; }
+.profile p { color: var(--ink-2); margin: 6px 0 14px; }
+.profile .phone { margin: 2px 0 8px; font-variant-numeric: tabular-nums; }
+.who { min-width: 0; }
 .avatar {
   position: relative; display: grid; place-items: center; flex-shrink: 0;
   width: 84px; height: 84px; border-radius: 50%; overflow: hidden;
@@ -14,6 +16,26 @@
   position: relative; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%;
   background: var(--green-50); color: var(--green-700); font-size: 38px; border: 3px solid var(--surface);
 }
+.avatar .initials { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+
+.suspended { margin-bottom: 16px; background: #fdf3e1; border-color: #f3d9a4; }
+.suspended ion-icon { color: #a85c04; }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.stat { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; }
+.stat .icon-tile { margin-bottom: 6px; }
+.stat strong { font-size: 32px; line-height: 1.1; }
+.stat span:last-child { color: var(--ink-2); font-size: 15px; }
+
+.rows-card { margin-top: 12px; padding: 6px 18px; }
+.row.action {
+  width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit;
+  color: inherit; text-align: start; cursor: pointer;
+}
+.row.action:last-child { border-bottom: 0; }
+.row.action:disabled { opacity: 0.6; }
+.row .go { color: var(--ink-2); font-size: 20px; }
+.row .pill { flex-shrink: 0; }
 
 .language, .about { margin-top: 16px; padding: 22px; }
 .language-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }

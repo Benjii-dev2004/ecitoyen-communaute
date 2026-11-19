@@ -1,0 +1,85 @@
+// Parcours P1 : une seule action par écran, un gros bouton, tenu d'une main (A11.2).
+.auth {
+  display: flex; flex-direction: column; min-height: 100%;
+  max-width: 520px; margin: 0 auto; padding: 8px var(--gutter) calc(28px + env(safe-area-inset-bottom));
+  animation: page-in 0.35s ease-out both;
+}
+.back {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px;
+  padding: 0 4px; color: var(--green-700); font-weight: 700; background: none; border: 0; font: inherit;
+  cursor: pointer;
+}
+.back ion-icon { font-size: 20px; }
+.head { margin: 10px 0 24px; }
+.head .icon-tile { margin-bottom: 18px; animation: pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.head h1 { font-size: clamp(28px, 7vw, 36px); }
+.head p { margin-top: 10px; color: var(--ink-2); font-size: 17px; }
+.head strong { color: var(--ink); white-space: nowrap; }
+
+.field { display: block; }
+.field-label { display: block; font-weight: 700; margin-bottom: 8px; }
+.input-box {
+  display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 16px;
+  background: var(--surface); border: 2px solid var(--line-strong); border-radius: var(--radius-m);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-box:focus-within { border-color: var(--green-700); box-shadow: 0 0 0 4px rgb(11 122 52 / 14%); }
+.input-box.invalid { border-color: var(--danger); }
+.input-box input {
+  flex: 1; min-width: 0; height: 56px; border: 0; outline: 0; background: transparent;
+  font: inherit; font-size: 21px; font-weight: 600; color: var(--ink); letter-spacing: 0.02em;
+}
+.input-box input::placeholder { color: #9aa5ad; font-weight: 500; }
+.prefix {
+  display: inline-flex; align-items: center; gap: 6px; padding-right: 10px;
+  border-right: 1.5px solid var(--line); font-weight: 700; color: var(--ink-2);
+}
+.hint { margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+
+.alert {
+  display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px 14px;
+  border-radius: var(--radius-s); background: #fdecec; color: #8e1c1c; font-weight: 600; font-size: 15px;
+  animation: shake 0.4s ease both;
+}
+.alert ion-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+
+.spacer { flex: 1; min-height: 24px; }
+.actions { display: flex; flex-direction: column; gap: 12px; }
+.btn-block { justify-content: center; min-height: 58px; font-size: 18px; }
+.btn[disabled] { opacity: 0.55; pointer-events: none; }
+.btn .spinner {
+  width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgb(255 255 255 / 35%);
+  border-top-color: #fff; animation: spin 0.8s linear infinite;
+}
+.link {
+  min-height: 44px; background: none; border: 0; font: inherit; font-weight: 700;
+  color: var(--green-700); cursor: pointer;
+}
+.link:disabled { color: var(--ink-2); font-weight: 600; cursor: default; }
+.privacy { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 14px; color: var(--ink-2); }
+.privacy ion-icon { color: var(--green-700); font-size: 18px; }
+
+// Six cases pour le code ; un vrai champ transparent au-dessus garde clavier et remplissage auto.
+.code { position: relative; display: block; }
+.code input {
+  position: absolute; inset: 0; width: 100%; opacity: 0.01; font-size: 16px; border: 0;
+  caret-color: transparent; z-index: 1;
+}
+.slots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.slot {
+  display: grid; place-items: center; height: 64px; border-radius: 14px;
+  background: var(--surface); border: 2px solid var(--line-strong);
+  font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.slot.filled { border-color: var(--green-300); animation: pop 0.22s ease-out both; }
+.code:focus-within .slot.active { border-color: var(--green-700); box-shadow: 0 0 0 4px rgb(11 122 52 / 14%); }
+.code.invalid .slot { border-color: var(--danger); }
+
+.demo {
+  margin-top: 18px; padding: 14px 16px; border-radius: var(--radius-m);
+  background: var(--orange-50); border: 1px dashed var(--orange-300);
+}
+.demo strong { display: block; color: var(--orange-700); }
+.demo p { font-size: 15px; color: var(--ink-2); margin: 2px 0 8px; }

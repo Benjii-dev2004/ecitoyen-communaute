@@ -1,4 +1,11 @@
 import { expect, test } from '@playwright/test';
+import { mockApi } from './api-mock';
+
+// Présentation déjà vue et API absente : ces tests portent sur les onglets du socle.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ecitoyen.onboarded', '1'));
+  await mockApi(page, {});
+});
 
 const tab = (page: import('@playwright/test').Page, name: string) =>
   page.getByRole('tab', { name, exact: true });

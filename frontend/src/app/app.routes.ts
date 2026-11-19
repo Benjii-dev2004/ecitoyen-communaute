@@ -1,9 +1,33 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
+import { appEntryGuard, guestOnlyGuard, signedInGuard } from './core/entry';
+import { AuthFlow } from './features/auth/auth-flow';
 
-/** A11.3 — cinq onglets, chacun chargé à la demande (B14). */
+/** A11.3 — premier lancement (P1), puis cinq onglets ; chaque écran est chargé à la demande (B14). */
 export const routes: Routes = [
   {
+    path: 'welcome',
+    canActivate: [guestOnlyGuard],
+    loadComponent: () => import('./features/welcome/welcome.page').then((m) => m.WelcomePage),
+  },
+  {
+    path: 'auth/phone',
+    canActivate: [guestOnlyGuard],
+    loadComponent: () => import('./features/auth/phone.page').then((m) => m.PhonePage),
+  },
+  {
+    path: 'auth/code',
+    canActivate: [guestOnlyGuard, () => !!inject(AuthFlow).phoneMasked() || inject(Router).parseUrl('/auth/phone')],
+    loadComponent: () => import('./features/auth/code.page').then((m) => m.CodePage),
+  },
+  {
+    path: 'auth/name',
+    canActivate: [signedInGuard],
+    loadComponent: () => import('./features/auth/name.page').then((m) => m.NamePage),
+  },
+  {
     path: '',
+    canActivate: [appEntryGuard],
     loadComponent: () => import('./features/tabs/tabs.page').then((m) => m.TabsPage),
     children: [
       { path: 'home', loadComponent: () => import('./features/home/home.page').then((m) => m.HomePage) },

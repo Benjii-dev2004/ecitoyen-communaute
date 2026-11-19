@@ -47,6 +47,7 @@ from apps.payments.models import Donation
 from apps.polls.models import PollParticipation, PollVote
 from apps.ranking.models import Badge, PointEvent, QuartierScore, Season
 from apps.users.models import User
+from tests.helpers import login_with_totp
 
 pytestmark = pytest.mark.django_db
 
@@ -98,7 +99,9 @@ def test_b21_system_accounts_settings_and_reference_data() -> None:
 def test_b11_scheduled_tasks_exist_but_wait_for_their_step() -> None:
     tasks = PeriodicTask.objects.exclude(name__startswith="celery.")
     assert tasks.count() == 14
-    assert not tasks.filter(enabled=True).exists()
+    # Seul le nettoyage (étape 3) est livré ; les autres attendent leur étape.
+    enabled = list(tasks.filter(enabled=True).values_list("task", flat=True))
+    assert enabled == ["apps.core.tasks.cleanup"]
     nightly = tasks.get(name="Contrôle d'intégrité et empreinte du jour")
     assert nightly.crontab is not None
     assert (nightly.crontab.minute, nightly.crontab.hour) == ("5", "0")
@@ -320,7 +323,7 @@ def test_a11_back_office_lists_every_entity_and_ledger_stays_read_only(client: C
     staff = User.objects.create_superuser(
         phone="+22700999999", full_name="Admin", password="x" * 20
     )
-    client.force_login(staff)
+    login_with_totp(client, staff)
     for model in admin.site._registry:
         if not model.__module__.startswith("apps."):
             continue

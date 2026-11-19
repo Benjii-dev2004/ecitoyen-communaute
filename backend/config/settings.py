@@ -11,7 +11,8 @@ DEBUG = env.bool("DEBUG", default=False)
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 INSTALLED_APPS = [
-    "unfold",
+    # Unfold, avec un site d'administration à double authentification obligatoire (AUTH-08).
+    "apps.core.admin_config.StaffUnfoldConfig",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -157,8 +158,12 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
 CSRF_FAILURE_VIEW = "apps.core.errors.csrf_failure"
 UNFOLD = {"SITE_TITLE": "eCitoyen Niger", "SITE_HEADER": "eCitoyen Niger"}
-# L'admin reste local tant que la 2FA obligatoire (étape 3) n'est pas livrée.
-ADMIN_ENABLED = DEBUG
+# B7 : back-office avec mot de passe + code TOTP ; session fermée après 2 h d'inactivité.
+# Le sous-domaine dédié (B13) est réglé au déploiement (étape 15) ; ADMIN_ENABLED=false le retire.
+ADMIN_ENABLED = env.bool("ADMIN_ENABLED", default=True)
+SESSION_COOKIE_AGE = 2 * 60 * 60
+SESSION_SAVE_EVERY_REQUEST = True
+OTP_TOTP_ISSUER = "eCitoyen Niger"
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,

@@ -1,4 +1,4 @@
-"""URL de test : le back-office monté quel que soit DEBUG (il ne l'est qu'en développement)."""
+"""URL de test : le back-office monté quel que soit le réglage ADMIN_ENABLED."""
 
 from django.contrib import admin
 from django.urls import path

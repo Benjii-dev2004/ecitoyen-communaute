@@ -2,6 +2,8 @@ from django.http import HttpRequest, JsonResponse
 from django.utils.translation import gettext as _
 from ninja import Router
 
+from apps.notifications.sms import outbox_available
+
 from . import services
 from .errors import error_response
 from .schemas import ErrorResponse, HealthResponse, PublicConfig
@@ -36,5 +38,8 @@ def readiness(request: HttpRequest) -> HealthResponse | JsonResponse:
     auth=None,
 )
 def public_config(request: HttpRequest) -> PublicConfig:
-    """B10/B15 — configuration publique sans secret ni numéro de téléphone."""
-    return PublicConfig()
+    """B10/B15 — configuration publique sans secret ni numéro de téléphone.
+
+    `simulatedSms` signale un serveur de développement aux SMS simulés (DEC-044).
+    """
+    return PublicConfig(simulated_sms=outbox_available())

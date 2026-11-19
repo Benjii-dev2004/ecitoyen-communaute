@@ -20,7 +20,8 @@
     "dje": "Zarma",
     "saved": "Votre choix est conservé sur cet appareil.",
     "reviewNote": "Les versions haoussa et zarma sont en préparation. Les textes restent en français jusqu’à leur relecture par des locuteurs natifs.",
-    "savedToast": "Langue enregistrée : {{ name }}."
+    "savedToast": "Langue enregistrée : {{ name }}.",
+    "savedAccount": "Votre choix est aussi enregistré dans votre compte : vos SMS arrivent dans cette langue."
   },
   "common": {
     "neutral": "Plateforme apolitique et non confessionnelle.",
@@ -175,8 +176,8 @@
     "title": "Votre place dans la communauté.",
     "intro": "Retrouvez ici votre profil, vos contributions et vos préférences.",
     "guestTitle": "Bienvenue, futur voisin !",
-    "guestText": "L’inscription par téléphone arrive bientôt. Vous pouvez déjà choisir votre langue.",
-    "soon": "Bientôt, ensemble",
+    "guestText": "Créez votre compte avec votre numéro de téléphone : un code reçu par SMS suffit, sans mot de passe.",
+    "soon": "Bientôt",
     "aboutTitle": "Nos engagements envers vous",
     "about": {
       "privacyTitle": "Vie privée",
@@ -184,7 +185,88 @@
       "neutralTitle": "Neutralité",
       "neutralText": "Aucune campagne, aucun parti, aucune propagande.",
       "versionTitle": "Version de préparation",
-      "versionText": "L’inscription, les quartiers et les dons arrivent étape par étape."
+      "versionText": "Les quartiers, les dons et les séances arrivent étape par étape."
+    },
+    "signIn": "Créer mon compte ou me connecter",
+    "suspended": "Votre compte est suspendu : vous pouvez consulter l’application, mais pas agir.",
+    "pointsLabel": "points gagnés",
+    "badgesLabel": "badges obtenus",
+    "quartierLabel": "Mon quartier",
+    "quartierNone": "Pas encore choisi",
+    "editName": "Modifier mon nom",
+    "editNameText": "Privé, sauf si vous devenez animateur ou trésorier.",
+    "signOut": "Se déconnecter",
+    "signOutText": "Sur cet appareil uniquement.",
+    "signedOut": "Vous êtes déconnecté.",
+    "roles": {
+      "MODERATOR": "Modérateur",
+      "ADMIN": "Administrateur",
+      "PARTNER": "Partenaire"
+    }
+  },
+  "welcome": {
+    "skip": "Passer",
+    "next": "Suivant",
+    "continue": "Continuer",
+    "progress": "Écran {{ current }} sur {{ total }}",
+    "languageTitle": "Bienvenue sur eCitoyen",
+    "languageText": "Choisissez votre langue. Vous pourrez la changer à tout moment.",
+    "slides": {
+      "fundTitle": "Votre quartier a un coffre",
+      "fundText": "Les dons des habitants, d’ici ou de la diaspora, financent les outils et les projets du quartier.",
+      "trustTitle": "Chaque franc est visible",
+      "trustText": "Chaque entrée et chaque dépense est inscrite dans un registre public que personne ne peut effacer.",
+      "actTitle": "Agissez et faites gagner votre quartier",
+      "actText": "Séances de salubrité, signalements, votes : chaque action fait progresser votre quartier au classement."
+    },
+    "signup": "Créer mon compte",
+    "explore": "Découvrir d’abord",
+    "signupNote": "Un numéro de téléphone suffit : pas de mot de passe."
+  },
+  "auth": {
+    "back": "Retour",
+    "phone": {
+      "eyebrow": "Connexion",
+      "title": "Votre numéro de téléphone",
+      "text": "Nous vous envoyons un code par SMS pour vous connecter ou créer votre compte.",
+      "label": "Numéro de téléphone",
+      "placeholder": "90 12 34 56",
+      "diaspora": "Hors du Niger ? Saisissez votre numéro avec l’indicatif du pays, par exemple +33 6 12 34 56 78.",
+      "invalidNiger": "Un numéro du Niger compte 8 chiffres.",
+      "submit": "Recevoir le code",
+      "privacy": "Votre numéro n’est jamais affiché publiquement."
+    },
+    "code": {
+      "eyebrow": "Vérification",
+      "title": "Saisissez le code",
+      "text": "Nous avons envoyé un code à 6 chiffres au {{ phone }}.",
+      "label": "Code à 6 chiffres",
+      "validity": "Le code est valable 5 minutes. Ne le donnez à personne.",
+      "submit": "Valider",
+      "resend": "Renvoyer le code",
+      "resendIn": "Renvoyer le code dans {{ seconds }} s",
+      "resent": "Nouveau code envoyé.",
+      "changeNumber": "Changer de numéro",
+      "welcomeBack": "Bon retour, {{ name }} !",
+      "simulatedTitle": "Mode démonstration",
+      "simulatedText": "Sur ce serveur de développement, les SMS sont simulés.",
+      "simulatedShow": "Utiliser le code reçu",
+      "simulatedEmpty": "Aucun SMS simulé pour l’instant. Le worker est-il lancé ?"
+    },
+    "name": {
+      "eyebrow": "Votre profil",
+      "title": "Comment vous appelez-vous ?",
+      "text": "Votre nom reste privé. Il n’est affiché que si vous devenez animateur ou trésorier de votre quartier.",
+      "label": "Nom complet",
+      "placeholder": "Ex. : Aïcha Moussa",
+      "tooShort": "Indiquez votre prénom et votre nom.",
+      "submit": "Continuer",
+      "privacy": "Vous pourrez le modifier à tout moment dans « Moi ».",
+      "welcome": "Bienvenue, {{ name }} !"
+    },
+    "errors": {
+      "offline": "Pas de réseau. Vérifiez votre connexion, puis réessayez.",
+      "generic": "Une erreur est survenue. Réessayez dans un instant."
     }
   }
 }

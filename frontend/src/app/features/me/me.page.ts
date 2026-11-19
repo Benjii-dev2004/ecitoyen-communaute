@@ -1,18 +1,22 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { IonContent, IonHeader, IonIcon } from '@ionic/angular/standalone';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
 import {
-  informationCircleOutline, languageOutline, lockClosedOutline, person, shieldCheckmarkOutline,
+  arrowForward, createOutline, homeOutline, informationCircleOutline, languageOutline, lockClosedOutline,
+  logOutOutline, person, ribbonOutline, shieldCheckmarkOutline, sparklesOutline, warningOutline,
 } from 'ionicons/icons';
+import { SessionStore } from '../../core/session';
+import { Toaster } from '../../core/toaster';
 import { PageChrome } from '../../shared/page-chrome';
 import { TopBar } from '../../shared/top-bar';
 import { LanguagePicker } from '../../shared/language-picker';
 
-/** Moi (A11.3) : invité tant que l'inscription OTP (étape 3) n'existe pas. Langue mémorisée (B15). */
+/** Moi (A11.3, AUTH-03) : profil, points, badges et langue ; invitation à s'inscrire sinon. */
 @Component({
   selector: 'app-me',
-  imports: [IonHeader, IonContent, IonIcon, TranslocoDirective, TopBar, PageChrome, LanguagePicker],
+  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, LanguagePicker],
   styleUrl: './me.page.scss',
   template: `
     <ion-header class="ion-no-border"><app-top-bar /></ion-header>
@@ -24,25 +28,78 @@ import { LanguagePicker } from '../../shared/language-picker';
           <p class="reveal" style="--d: 120ms">{{ t('intro') }}</p>
         </header>
 
-        <section class="profile card reveal" style="--d: 160ms">
-          <span class="avatar" aria-hidden="true"><span><ion-icon name="person" /></span></span>
-          <div>
-            <h2>{{ t('guestTitle') }}</h2>
-            <p>{{ t('guestText') }}</p>
-            <span class="pill pill-soon">{{ t('soon') }}</span>
-          </div>
-        </section>
+        @if (session.user(); as user) {
+          @if (user.status === 'SUSPENDED') {
+            <p class="info-strip suspended reveal" role="status">
+              <ion-icon name="warning-outline" aria-hidden="true" />{{ t('suspended') }}
+            </p>
+          }
+          <section class="profile card reveal" style="--d: 160ms">
+            <span class="avatar" aria-hidden="true"><span class="initials">{{ initials() }}</span></span>
+            <div class="who">
+              <h2>{{ user.fullName }}</h2>
+              <p class="phone">{{ phone() }}</p>
+              @if (user.platformRole !== 'CITIZEN') {
+                <span class="pill pill-green">{{ t('roles.' + user.platformRole) }}</span>
+              }
+            </div>
+          </section>
+          <section class="stats reveal" style="--d: 200ms">
+            <div class="stat card">
+              <span class="icon-tile sm orange"><ion-icon name="sparkles-outline" aria-hidden="true" /></span>
+              <strong class="num">{{ user.points }}</strong>
+              <span>{{ t('pointsLabel') }}</span>
+            </div>
+            <div class="stat card">
+              <span class="icon-tile sm amber"><ion-icon name="ribbon-outline" aria-hidden="true" /></span>
+              <strong class="num">{{ user.badges.length }}</strong>
+              <span>{{ t('badgesLabel') }}</span>
+            </div>
+          </section>
+          <section class="card rows-card reveal" style="--d: 240ms">
+            <div class="row">
+              <span class="icon-tile sm"><ion-icon name="home-outline" aria-hidden="true" /></span>
+              <div class="row-text">
+                <strong>{{ t('quartierLabel') }}</strong>
+                <span>{{ user.quartier?.name ?? t('quartierNone') }}</span>
+              </div>
+              @if (!user.quartier) {
+                <span class="pill pill-soon">{{ t('soon') }}</span>
+              }
+            </div>
+            <a class="row action" routerLink="/auth/name">
+              <span class="icon-tile sm blue"><ion-icon name="create-outline" aria-hidden="true" /></span>
+              <div class="row-text"><strong>{{ t('editName') }}</strong><span>{{ t('editNameText') }}</span></div>
+              <ion-icon name="arrow-forward" class="go" aria-hidden="true" />
+            </a>
+            <button type="button" class="row action" (click)="signOut()" [disabled]="leaving()">
+              <span class="icon-tile sm ink"><ion-icon name="log-out-outline" aria-hidden="true" /></span>
+              <div class="row-text"><strong>{{ t('signOut') }}</strong><span>{{ t('signOutText') }}</span></div>
+            </button>
+          </section>
+        } @else {
+          <section class="profile guest card reveal" style="--d: 160ms">
+            <span class="avatar" aria-hidden="true"><span><ion-icon name="person" /></span></span>
+            <div>
+              <h2>{{ t('guestTitle') }}</h2>
+              <p>{{ t('guestText') }}</p>
+              <a class="btn btn-primary" routerLink="/auth/phone">
+                {{ t('signIn') }}<span class="chip-icon"><ion-icon name="arrow-forward" aria-hidden="true" /></span>
+              </a>
+            </div>
+          </section>
+        }
 
-        <section class="card language reveal" style="--d: 220ms" *transloco="let g; read: 'language'">
+        <section class="card language reveal" style="--d: 280ms" *transloco="let g; read: 'language'">
           <div class="language-head">
             <span class="icon-tile"><ion-icon name="language-outline" aria-hidden="true" /></span>
-            <div><h2>{{ g('label') }}</h2><p>{{ g('saved') }}</p></div>
+            <div><h2>{{ g('label') }}</h2><p>{{ session.user() ? g('savedAccount') : g('saved') }}</p></div>
           </div>
           <app-language-picker />
           <p class="note">{{ g('reviewNote') }}</p>
         </section>
 
-        <section class="card about reveal" style="--d: 280ms">
+        <section class="card about reveal" style="--d: 320ms">
           <h2>{{ t('aboutTitle') }}</h2>
           <div class="rows">
             @for (row of rows; track row.key) {
@@ -58,12 +115,45 @@ import { LanguagePicker } from '../../shared/language-picker';
   `,
 })
 export class MePage {
+  readonly session = inject(SessionStore);
+  private readonly router = inject(Router);
+  private readonly toaster = inject(Toaster);
+  private readonly transloco = inject(TranslocoService);
+  readonly leaving = signal(false);
+  readonly initials = computed(() =>
+    (this.session.user()?.fullName ?? '')
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase())
+      .join(''),
+  );
+  /** « +227 90 12 34 56 » : plus lisible ; les autres pays restent au format international. */
+  readonly phone = computed(() => {
+    const phone = this.session.user()?.phone ?? '';
+    return /^\+227\d{8}$/.test(phone) ? phone.replace(/^\+227(\d{2})(\d{2})(\d{2})(\d{2})$/, '+227 $1 $2 $3 $4') : phone;
+  });
   readonly rows = [
     { key: 'privacy', icon: 'lock-closed-outline', tone: 'green' },
     { key: 'neutral', icon: 'shield-checkmark-outline', tone: 'blue' },
     { key: 'version', icon: 'information-circle-outline', tone: 'ink' },
   ];
+
   constructor() {
-    addIcons({ informationCircleOutline, languageOutline, lockClosedOutline, person, shieldCheckmarkOutline });
+    addIcons({
+      arrowForward, createOutline, homeOutline, informationCircleOutline, languageOutline, lockClosedOutline,
+      logOutOutline, person, ribbonOutline, shieldCheckmarkOutline, sparklesOutline, warningOutline,
+    });
+  }
+
+  signOut(): void {
+    this.leaving.set(true);
+    this.session.signOut().subscribe({
+      complete: () => {
+        this.leaving.set(false);
+        this.toaster.show(this.transloco.translate('me.signedOut'));
+        void this.router.navigateByUrl('/me');
+      },
+    });
   }
 }
