@@ -178,6 +178,18 @@ def test_b10_all_foundation_routes_have_named_operations() -> None:
         "getMe",
         "updateMe",
         "getDevSmsOutbox",
+        "listRegions",
+        "listCommunes",
+        "listQuartiers",
+        "locateQuartier",
+        "getQuartiersMap",
+        "getQuartier",
+        "getQuartierTeam",
+        "joinQuartier",
+        "verifyResidenceByGps",
+        "vouchNeighbour",
+        "followQuartier",
+        "unfollowQuartier",
     }
 
 

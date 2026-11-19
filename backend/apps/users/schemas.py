@@ -4,7 +4,9 @@ from uuid import UUID
 
 from pydantic import Field
 
+from apps.communities.schemas import MembershipOut
 from apps.core.schemas import ApiSchema
+from apps.geo.schemas import QuartierRef
 from apps.users.services import Profile
 
 LocaleCode = Literal["fr", "ha", "dje"]
@@ -42,12 +44,6 @@ class BadgeOut(ApiSchema):
     awarded_at: datetime
 
 
-class QuartierRef(ApiSchema):
-    id: UUID
-    slug: str
-    name: str
-
-
 class MeOut(ApiSchema):
     id: UUID
     phone: str
@@ -60,6 +56,8 @@ class MeOut(ApiSchema):
     badges: list[BadgeOut]
     quartier: QuartierRef | None
     local_role: Literal["MEMBER", "ANIMATOR", "TREASURER"] | None
+    membership: MembershipOut | None
+    followed_quartiers: list[QuartierRef]
     is_profile_complete: bool
     date_joined: datetime
 
@@ -88,6 +86,10 @@ class MeOut(ApiSchema):
             ],
             quartier=quartier,
             local_role=membership.role if membership else None,  # type: ignore[arg-type]
+            membership=MembershipOut.of(membership) if membership else None,
+            followed_quartiers=[
+                QuartierRef(id=q.id, slug=q.slug, name=q.name) for q in profile.followed
+            ],
             is_profile_complete=bool(user.full_name.strip()),
             date_joined=user.date_joined,
         )

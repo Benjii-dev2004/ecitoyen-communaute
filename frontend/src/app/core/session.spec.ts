@@ -13,6 +13,7 @@ import { SessionStore } from './session';
 const user = (overrides: Partial<MeOut> = {}): MeOut => ({
   id: 'u1', phone: '+22790123456', fullName: 'Aïcha Moussa', locale: 'fr', avatarUrl: null,
   platformRole: 'CITIZEN', status: 'ACTIVE', points: 0, badges: [], quartier: null, localRole: null,
+  membership: null, followedQuartiers: [],
   isProfileComplete: true, dateJoined: '2026-11-19T00:00:00Z', ...overrides,
 });
 const session = (token: string, overrides: Partial<MeOut> = {}) => ({ accessToken: token, expiresIn: 900, user: user(overrides) });

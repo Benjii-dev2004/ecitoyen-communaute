@@ -20,6 +20,7 @@ from apps.communities.models import Membership
 from apps.core.errors import ApiError
 from apps.core.models import Locale
 from apps.core.ratelimit import hit
+from apps.geo.models import Quartier
 from apps.notifications.services import queue_otp_sms
 from apps.users import otp as otp_codes
 from apps.users import tokens
@@ -64,6 +65,7 @@ class Profile:
     user: User
     membership: Membership | None
     badges: list[tuple[str, str, str, datetime]]
+    followed: list[Quartier]
 
 
 # --- Erreurs (B10) -----------------------------------------------------------------------------
@@ -374,11 +376,12 @@ def require_action_token(user: User, action: str, target_id: UUID, token: str) -
 
 def profile_of(user: User) -> Profile:
     membership = Membership.objects.select_related("quartier").filter(user=user).first()
+    followed = list(Quartier.objects.filter(followers__user=user, is_active=True).order_by("name"))
     badges = [
         (badge.badge.code, badge.badge.name, badge.badge.icon, badge.awarded_at)
         for badge in user.badges.select_related("badge").order_by("awarded_at")
     ]
-    return Profile(user, membership, badges)
+    return Profile(user, membership, badges, followed)
 
 
 def update_profile(user: User, *, full_name: str | None, locale: str | None) -> User:

@@ -10,16 +10,18 @@ import {
 import { PageChrome } from '../../shared/page-chrome';
 import { TopBar } from '../../shared/top-bar';
 import { CraftShowcase } from './craft-showcase';
+import { MyQuartier } from './my-quartier';
 
 /** Accueil du socle : présentation honnête, sans quartier, solde ni score fictif (DEC-014). */
 @Component({
   selector: 'app-home',
-  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, CraftShowcase],
+  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, CraftShowcase, MyQuartier],
   styleUrl: './home.page.scss',
   template: `
     <ion-header class="ion-no-border"><app-top-bar /></ion-header>
     <ion-content [fullscreen]="true">
       <main class="page" appPageChrome *transloco="let t; read: 'home'">
+        <app-my-quartier />
         <section class="hero sahel">
           <div class="hero-copy">
             <span class="pill pill-glass reveal"><span class="dot"></span>{{ t('pilot') }}</span>

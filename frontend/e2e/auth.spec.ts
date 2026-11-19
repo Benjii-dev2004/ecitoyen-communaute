@@ -46,9 +46,12 @@ test('P1 / CA-AUTH-01 — premier lancement jusqu’à l’accueil', async ({ pa
   await page.getByLabel('Nom complet').fill('  Aïcha   Moussa ');
   await page.getByLabel('Nom complet').press('Enter');
 
-  await expect(page).toHaveURL(/\/home$/);
+  // P1 : le choix du quartier suit le nom ; « Plus tard » mène à l'accueil.
+  await expect(page).toHaveURL(/\/quartier\/choose\?first=1$/);
   await expect(page.getByRole('status')).toContainText('Bienvenue, Aïcha !');
   expect(calls.find((c) => c.key === 'PATCH /me')?.body).toEqual({ fullName: 'Aïcha Moussa' });
+  await page.getByRole('button', { name: 'Plus tard' }).click();
+  await expect(page).toHaveURL(/\/home$/);
   expect(Date.now() - started).toBeLessThan(60_000);
 
   await page.getByRole('tab', { name: 'Moi', exact: true }).click();

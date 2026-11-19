@@ -1,6 +1,11 @@
 # Mentions des éléments d'interface tiers
 
-L'application n'embarque aucune bibliothèque d'interface supplémentaire. Deux formes CSS publiées
+La carte utilise [Leaflet](https://leafletjs.com) 1.9.4 (licence BSD à 2 clauses, © Volodymyr
+Agafonkin et les contributeurs de Leaflet) et les fonds de carte
+[OpenStreetMap](https://www.openstreetmap.org/copyright) (données sous licence ODbL, attribution
+affichée sur la carte), comme le prévoit la spécification (B1).
+
+L'application n'embarque aucune autre bibliothèque d'interface. Deux formes CSS publiées
 sur [Uiverse.io](https://uiverse.io) sous licence MIT ont servi de point de départ. Elles ont été
 réécrites aux couleurs de la charte (A11.1), avec des zones tactiles de 44 px et des contrastes AA.
 

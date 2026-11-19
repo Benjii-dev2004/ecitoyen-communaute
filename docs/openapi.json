@@ -480,6 +480,748 @@
         ]
       }
     },
+    "/api/v1/regions": {
+      "get": {
+        "operationId": "listRegions",
+        "summary": "List Regions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RegionOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "QRT-01 — régions.",
+        "tags": [
+          "Quartiers"
+        ]
+      }
+    },
+    "/api/v1/communes": {
+      "get": {
+        "operationId": "listCommunes",
+        "summary": "List Communes",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "regionId",
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Regionid"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CommuneOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "QRT-01 — communes, avec le nombre de quartiers visibles.",
+        "tags": [
+          "Quartiers"
+        ]
+      }
+    },
+    "/api/v1/quartiers": {
+      "get": {
+        "operationId": "listQuartiers",
+        "summary": "List Quartiers",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Nom du quartier ou de la commune.",
+              "title": "Q"
+            },
+            "required": false,
+            "description": "Nom du quartier ou de la commune."
+          },
+          {
+            "in": "query",
+            "name": "communeId",
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Communeid"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 400,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Limit"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuartierList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "QRT-02 — recherche par nom (sans accents) ou par commune, pagination par curseur.",
+        "tags": [
+          "Quartiers"
+        ]
+      }
+    },
+    "/api/v1/quartiers/locate": {
+      "get": {
+        "operationId": "locateQuartier",
+        "summary": "Locate",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "lng",
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lng",
+              "type": "number"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocateOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "QRT-03, RG-QRT-01 — quartier proposé pour une position (jamais enregistrée).",
+        "tags": [
+          "Quartiers"
+        ]
+      }
+    },
+    "/api/v1/quartiers/map": {
+      "get": {
+        "operationId": "getQuartiersMap",
+        "summary": "Quartiers Map",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MapQuartier"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "QRT-07 — quartiers de la carte, colorés selon leur score (cache 60 s).",
+        "tags": [
+          "Quartiers"
+        ]
+      }
+    },
+    "/api/v1/quartiers/{slug}": {
+      "get": {
+        "operationId": "getQuartier",
+        "summary": "Get Quartier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuartierDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "QRT-06 — page quartier : coffre, membres (nombre seulement), équipe, état, score.",
+        "tags": [
+          "Quartiers"
+        ]
+      }
+    },
+    "/api/v1/quartiers/{quartier_id}/team": {
+      "get": {
+        "operationId": "getQuartierTeam",
+        "summary": "Quartier Team",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quartier_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Quartier Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TeamMemberOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "RG-ROL-05 — animateurs et trésoriers ; les simples membres ne sont jamais nommés.",
+        "tags": [
+          "Quartiers"
+        ]
+      }
+    },
+    "/api/v1/quartiers/{quartier_id}/membership": {
+      "put": {
+        "operationId": "joinQuartier",
+        "summary": "Join Quartier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quartier_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Quartier Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MembershipOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "QRT-04, RG-QRT-02 — rejoindre ou changer de quartier (une fois par saison).",
+        "tags": [
+          "Adhésion"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/membership/verify-gps": {
+      "post": {
+        "operationId": "verifyResidenceByGps",
+        "summary": "Verify Gps",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MembershipOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "RG-QRT-03 — vérification par la position (jamais enregistrée).",
+        "tags": [
+          "Adhésion"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PositionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/membership/vouch": {
+      "post": {
+        "operationId": "vouchNeighbour",
+        "summary": "Vouch",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VouchOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "RG-QRT-03 — un membre vérifié parraine un voisin ; deux parrainages le vérifient.",
+        "tags": [
+          "Adhésion"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VouchIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/quartiers/{quartier_id}/follow": {
+      "post": {
+        "operationId": "followQuartier",
+        "summary": "Follow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quartier_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Quartier Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "QRT-05 — suivre un quartier, sans droit de vote.",
+        "tags": [
+          "Adhésion"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "unfollowQuartier",
+        "summary": "Unfollow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quartier_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Quartier Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "QRT-05 — ne plus suivre un quartier.",
+        "tags": [
+          "Adhésion"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/dev/sms-outbox": {
       "get": {
         "operationId": "getDevSmsOutbox",
@@ -826,6 +1568,23 @@
             ],
             "title": "Localrole"
           },
+          "membership": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MembershipOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "followedQuartiers": {
+            "items": {
+              "$ref": "#/components/schemas/QuartierRef"
+            },
+            "title": "Followedquartiers",
+            "type": "array"
+          },
           "isProfileComplete": {
             "title": "Isprofilecomplete",
             "type": "boolean"
@@ -848,10 +1607,70 @@
           "badges",
           "quartier",
           "localRole",
+          "membership",
+          "followedQuartiers",
           "isProfileComplete",
           "dateJoined"
         ],
         "title": "MeOut",
+        "type": "object"
+      },
+      "MembershipOut": {
+        "properties": {
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "role": {
+            "enum": [
+              "MEMBER",
+              "ANIMATOR",
+              "TREASURER"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "isVerified": {
+            "title": "Isverified",
+            "type": "boolean"
+          },
+          "verifiedBy": {
+            "enum": [
+              "NONE",
+              "GPS",
+              "VOUCHES",
+              "MODERATOR"
+            ],
+            "title": "Verifiedby",
+            "type": "string"
+          },
+          "joinedAt": {
+            "format": "date-time",
+            "title": "Joinedat",
+            "type": "string"
+          },
+          "nextChangeAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Rempli si un changement de quartier est déjà fait cette saison (RG-QRT-02).",
+            "title": "Nextchangeat"
+          }
+        },
+        "required": [
+          "quartier",
+          "role",
+          "isVerified",
+          "verifiedBy",
+          "joinedAt",
+          "nextChangeAt"
+        ],
+        "title": "MembershipOut",
         "type": "object"
       },
       "QuartierRef": {
@@ -1047,6 +1866,764 @@
           }
         },
         "title": "MeUpdateIn",
+        "type": "object"
+      },
+      "RegionOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "code"
+        ],
+        "title": "RegionOut",
+        "type": "object"
+      },
+      "CommuneQuery": {
+        "properties": {
+          "regionId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regionid"
+          }
+        },
+        "title": "CommuneQuery",
+        "type": "object"
+      },
+      "CommuneOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "regionId": {
+            "format": "uuid",
+            "title": "Regionid",
+            "type": "string"
+          },
+          "regionName": {
+            "title": "Regionname",
+            "type": "string"
+          },
+          "quartierCount": {
+            "title": "Quartiercount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "regionId",
+          "regionName",
+          "quartierCount"
+        ],
+        "title": "CommuneOut",
+        "type": "object"
+      },
+      "SearchQuery": {
+        "properties": {
+          "q": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Nom du quartier ou de la commune.",
+            "title": "Q"
+          },
+          "communeId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Communeid"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "maxLength": 400,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cursor"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          }
+        },
+        "title": "SearchQuery",
+        "type": "object"
+      },
+      "LatLng": {
+        "properties": {
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "title": "Lng",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "title": "LatLng",
+        "type": "object"
+      },
+      "QuartierList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/QuartierSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "title": "QuartierList",
+        "type": "object"
+      },
+      "QuartierSummary": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "communeId": {
+            "format": "uuid",
+            "title": "Communeid",
+            "type": "string"
+          },
+          "communeName": {
+            "title": "Communename",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "CONSTITUTION",
+              "OPEN"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "isFrozen": {
+            "title": "Isfrozen",
+            "type": "boolean"
+          },
+          "memberCount": {
+            "title": "Membercount",
+            "type": "integer"
+          },
+          "center": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LatLng"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "communeId",
+          "communeName",
+          "state",
+          "isFrozen",
+          "memberCount",
+          "center"
+        ],
+        "title": "QuartierSummary",
+        "type": "object"
+      },
+      "LocateQuery": {
+        "properties": {
+          "lat": {
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Lng",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "title": "LocateQuery",
+        "type": "object"
+      },
+      "LocateOut": {
+        "properties": {
+          "match": {
+            "description": "POLYGON : dans les limites ; NEAREST : centre à moins de 1,5 km ; COMMUNE : liste de la commune la plus proche ; NONE : aucun quartier à proximité.",
+            "enum": [
+              "POLYGON",
+              "NEAREST",
+              "COMMUNE",
+              "NONE"
+            ],
+            "title": "Match",
+            "type": "string"
+          },
+          "quartier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuartierSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "distanceM": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distancem"
+          },
+          "communeId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Communeid"
+          },
+          "communeName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Communename"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/QuartierSummary"
+            },
+            "title": "Candidates",
+            "type": "array"
+          }
+        },
+        "required": [
+          "match",
+          "quartier",
+          "distanceM",
+          "communeId",
+          "communeName",
+          "candidates"
+        ],
+        "title": "LocateOut",
+        "type": "object"
+      },
+      "MapQuartier": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "commune": {
+            "title": "Commune",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "CONSTITUTION",
+              "OPEN"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "isFrozen": {
+            "title": "Isfrozen",
+            "type": "boolean"
+          },
+          "memberCount": {
+            "title": "Membercount",
+            "type": "integer"
+          },
+          "center": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LatLng"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "polygons": {
+            "anyOf": [
+              {
+                "items": {
+                  "items": {
+                    "items": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "type": "array"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Limites simplifiées : polygones, anneaux, puis points [longitude, latitude].",
+            "title": "Polygons"
+          },
+          "scoreLevel": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scorelevel"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "commune",
+          "state",
+          "isFrozen",
+          "memberCount",
+          "center",
+          "polygons",
+          "scoreLevel"
+        ],
+        "title": "MapQuartier",
+        "type": "object"
+      },
+      "QuartierDetail": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "communeId": {
+            "format": "uuid",
+            "title": "Communeid",
+            "type": "string"
+          },
+          "communeName": {
+            "title": "Communename",
+            "type": "string"
+          },
+          "regionName": {
+            "title": "Regionname",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "CONSTITUTION",
+              "OPEN"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "acceptsDonations": {
+            "title": "Acceptsdonations",
+            "type": "boolean"
+          },
+          "isFrozen": {
+            "title": "Isfrozen",
+            "type": "boolean"
+          },
+          "frozenReason": {
+            "title": "Frozenreason",
+            "type": "string"
+          },
+          "frozenAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frozenat"
+          },
+          "center": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LatLng"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "populationEstimate": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Populationestimate"
+          },
+          "memberCount": {
+            "title": "Membercount",
+            "type": "integer"
+          },
+          "verifiedMemberCount": {
+            "title": "Verifiedmembercount",
+            "type": "integer"
+          },
+          "followerCount": {
+            "title": "Followercount",
+            "type": "integer"
+          },
+          "fundBalance": {
+            "description": "Solde du coffre en FCFA, calculé sur le registre.",
+            "title": "Fundbalance",
+            "type": "integer"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScoreOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "team": {
+            "items": {
+              "$ref": "#/components/schemas/TeamMemberOut"
+            },
+            "title": "Team",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "description",
+          "communeId",
+          "communeName",
+          "regionName",
+          "state",
+          "acceptsDonations",
+          "isFrozen",
+          "frozenReason",
+          "frozenAt",
+          "center",
+          "populationEstimate",
+          "memberCount",
+          "verifiedMemberCount",
+          "followerCount",
+          "fundBalance",
+          "score",
+          "team"
+        ],
+        "title": "QuartierDetail",
+        "type": "object"
+      },
+      "ScoreOut": {
+        "properties": {
+          "seasonName": {
+            "title": "Seasonname",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "number"
+          },
+          "eligible": {
+            "title": "Eligible",
+            "type": "boolean"
+          },
+          "rankNational": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ranknational"
+          },
+          "rankCommune": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rankcommune"
+          },
+          "isFinal": {
+            "title": "Isfinal",
+            "type": "boolean"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Palier de couleur de 1 (rouge) à 5 (vert).",
+            "title": "Level"
+          }
+        },
+        "required": [
+          "seasonName",
+          "total",
+          "eligible",
+          "rankNational",
+          "rankCommune",
+          "isFinal",
+          "level"
+        ],
+        "title": "ScoreOut",
+        "type": "object"
+      },
+      "TeamMemberOut": {
+        "properties": {
+          "fullName": {
+            "title": "Fullname",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "ANIMATOR",
+              "TREASURER"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "roleUntil": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roleuntil"
+          }
+        },
+        "required": [
+          "fullName",
+          "role",
+          "roleUntil"
+        ],
+        "title": "TeamMemberOut",
+        "type": "object"
+      },
+      "PositionIn": {
+        "properties": {
+          "lat": {
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Lng",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "title": "PositionIn",
+        "type": "object"
+      },
+      "VouchOut": {
+        "properties": {
+          "voucheeVerified": {
+            "title": "Voucheeverified",
+            "type": "boolean"
+          },
+          "vouches": {
+            "description": "Parrainages valables reçus par ce voisin (2 suffisent).",
+            "title": "Vouches",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "voucheeVerified",
+          "vouches"
+        ],
+        "title": "VouchOut",
+        "type": "object"
+      },
+      "VouchIn": {
+        "properties": {
+          "phone": {
+            "description": "Numéro du voisin à parrainer.",
+            "maxLength": 24,
+            "minLength": 8,
+            "title": "Phone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone"
+        ],
+        "title": "VouchIn",
+        "type": "object"
+      },
+      "FollowOut": {
+        "properties": {
+          "following": {
+            "title": "Following",
+            "type": "boolean"
+          },
+          "followerCount": {
+            "title": "Followercount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "following",
+          "followerCount"
+        ],
+        "title": "FollowOut",
         "type": "object"
       },
       "SimulatedSms": {

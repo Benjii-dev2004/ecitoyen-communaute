@@ -12,11 +12,12 @@ import { Toaster } from '../../core/toaster';
 import { PageChrome } from '../../shared/page-chrome';
 import { TopBar } from '../../shared/top-bar';
 import { LanguagePicker } from '../../shared/language-picker';
+import { Residence } from './residence';
 
 /** Moi (A11.3, AUTH-03) : profil, points, badges et langue ; invitation à s'inscrire sinon. */
 @Component({
   selector: 'app-me',
-  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, LanguagePicker],
+  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, LanguagePicker, Residence],
   styleUrl: './me.page.scss',
   template: `
     <ion-header class="ion-no-border"><app-top-bar /></ion-header>
@@ -56,17 +57,8 @@ import { LanguagePicker } from '../../shared/language-picker';
               <span>{{ t('badgesLabel') }}</span>
             </div>
           </section>
+          <app-residence class="reveal" style="--d: 220ms" />
           <section class="card rows-card reveal" style="--d: 240ms">
-            <div class="row">
-              <span class="icon-tile sm"><ion-icon name="home-outline" aria-hidden="true" /></span>
-              <div class="row-text">
-                <strong>{{ t('quartierLabel') }}</strong>
-                <span>{{ user.quartier?.name ?? t('quartierNone') }}</span>
-              </div>
-              @if (!user.quartier) {
-                <span class="pill pill-soon">{{ t('soon') }}</span>
-              }
-            </div>
             <a class="row action" routerLink="/auth/name">
               <span class="icon-tile sm blue"><ion-icon name="create-outline" aria-hidden="true" /></span>
               <div class="row-text"><strong>{{ t('editName') }}</strong><span>{{ t('editNameText') }}</span></div>

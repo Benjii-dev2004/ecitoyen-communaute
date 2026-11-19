@@ -9,8 +9,10 @@ from django.utils.translation import gettext as _
 from ninja import NinjaAPI
 from ninja.errors import HttpError, ValidationError
 
+from apps.communities.api import router as membership_router
 from apps.core.api import router
 from apps.core.errors import ApiError, api_error_response, error_response
+from apps.geo.api import router as geo_router
 from apps.notifications.api import router as dev_router
 from apps.users.api import me_router
 from apps.users.api import router as auth_router
@@ -75,4 +77,6 @@ def unexpected_error(request: HttpRequest, exc: Exception) -> JsonResponse:
 api.add_router("", router)
 api.add_router("", auth_router)
 api.add_router("", me_router)
+api.add_router("", geo_router)
+api.add_router("", membership_router)
 api.add_router("", dev_router)

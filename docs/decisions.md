@@ -145,3 +145,25 @@ Points ouverts de l'étape 3 :
 - Les routes `/me/donations`, `/me/events`, `/me/reports`, `/me/points`, `/me/badges` et `/me/notifications` arrivent avec leurs modules. La photo de profil arrive avec les médias (étape 7).
 - Adresse IP derrière le proxy de production (DEC-047) et stockage sécurisé Android (DEC-049) : étape 15.
 - Textes des SMS en haoussa et en zarma à traduire. Le serveur se replie sur le français, comme l'application.
+
+## Quartiers et adhésion — décisions du 19 novembre 2026 (étape 4)
+
+| ID | Sujet | Choix et raison |
+| --- | --- | --- |
+| DEC-056 | Recherche des quartiers | Recherche sans accents ni casse (extension PostgreSQL `unaccent`, installée par migration), sur le nom du quartier et celui de sa commune ; chaque mot doit être trouvé. Pagination par curseur sur (nom, identifiant) : stable quand des quartiers sont ajoutés. |
+| DEC-057 | Détection du quartier | RG-QRT-01 dans l'ordre : quartier dont le polygone contient la position ; sinon centre le plus proche à moins de 1,5 km ; sinon liste de la commune. B4.2 ne donne pas de limites aux communes : « la commune » est celle du quartier le plus proche. La position n'est jamais enregistrée. |
+| DEC-058 | Repli sur la commune | Limité à 20 km : au-delà (diaspora, voyage), aucune liste n'est proposée et l'application invite à chercher par nom. |
+| DEC-059 | Saison du changement de quartier | La saison en cours (`Season` active) ; à défaut, le mois civil en heure de Niamey (CLA-01). Le premier choix n'est pas un changement. Un changement remet le rôle à « membre », retire la vérification et repart d'une nouvelle date d'adhésion (l'ancienneté d'évaluateur se compte dans le quartier actuel). Message d'erreur avec la date du prochain changement possible. |
+| DEC-060 | Parrainage | Le parrain, membre vérifié, saisit le numéro de son voisin (la spécification ne dit pas comment désigner le parrainé ; les noms des membres ne sont jamais publics). Réponse identique si le numéro est inconnu ou d'un autre quartier ; 10 essais par jour pour empêcher de sonder qui habite où. Seuls comptent les parrainages de membres encore vérifiés du même quartier. Les points de parrainage (A8.9) seront attribués à l'étape 10. |
+| DEC-061 | Vérification par GPS | La position est envoyée une fois et jamais conservée. Quand le quartier a été proposé par la position, la résidence est vérifiée dans la foulée de l'adhésion (un seul geste pour la personne, P1). |
+| DEC-062 | Page quartier à cette étape | Résumé (coffre lu dans le registre, membres en nombre seulement, état, gel) et équipe. Le rang est lu dans le score de la saison active s'il existe ; son calcul est livré à l'étape 10. Séances, projets, signalements, indicateurs de confiance et fil d'activité arrivent avec leurs étapes. La carte est en cache 60 s (B14) ; la page quartier n'est pas mise en cache tant qu'aucun don ne peut la modifier (invalidation à prévoir à l'étape 6). |
+| DEC-063 | États ouvert et gelé | Services `open_quartier` (au moins 1 animateur et 2 trésoriers ; crée le coffre) et `set_frozen` (motif public obligatoire), inscrits au journal d'audit et disponibles en actions du back-office. L'état et le gel ne sont plus modifiables à la main dans la fiche. `ensure_accepts_donations` (refus `QUARTIER_NOT_OPEN` avec explication, CA-QRT-03) et `ensure_expenses_allowed` (`QUARTIER_FROZEN`) sont prêts pour les étapes 6 et 11 ; l'application explique déjà pourquoi les dons sont fermés. |
+| DEC-064 | `import_quartiers` | Tout ou rien, relançable (même commune et même nom : mise à jour). Séparateur « , » ou « ; », virgule décimale acceptée, en-têtes en français. Position contrôlée dans l'emprise du Niger (repère les latitudes et longitudes inversées). Polygone GeoJSON `Polygon` ou `MultiPolygon` valide. Adresses réservées (`locate`, `map`). Chaque import réussi est inscrit au journal d'audit. |
+| DEC-065 | Carte | Leaflet 1.9.4 (BSD-2) et fonds OpenStreetMap (B1), avec attribution. Sa feuille de style n'est chargée qu'avec la carte. Limites simplifiées à environ 20 m. Couleur : 5 paliers selon le score total (par tranches de 200 sur 1 000), gris pour un quartier pas encore classé, contour en pointillés pour un quartier en constitution. Pour la production, prévoir un fournisseur ou un cache de tuiles conforme à la politique d'usage d'OpenStreetMap (étape 15). |
+| DEC-066 | Profil enrichi | `GET /me` renvoie aussi l'adhésion détaillée (vérification, prochain changement possible) et les quartiers suivis (A11.3, « Moi »). |
+| DEC-067 | Premier lancement | Après le nom, l'écran « Où habitez-vous ? » : « Trouver mon quartier » (position, avec accord), ou recherche par nom ; « Plus tard » mène à l'accueil. L'accueil affiche ensuite « Mon quartier » (coffre, membres, rang). |
+
+Points ouverts de l'étape 4 :
+- La fiche « adhésion » du back-office permet encore de changer le quartier et le rôle à la main ; la désignation des rôles (avec ses règles et l'audit) est livrée à l'étape 13.
+- L'extension `unaccent` exige le droit de création d'extension sur la base de production (étape 15).
+- Politique d'usage des tuiles OpenStreetMap en production (DEC-065).

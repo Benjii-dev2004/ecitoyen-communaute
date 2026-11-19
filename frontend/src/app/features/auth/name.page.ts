@@ -94,7 +94,9 @@ export class NamePage {
         this.session.setUser(user);
         const firstName = user.fullName.split(' ')[0];
         this.toaster.show(this.transloco.translate('auth.name.welcome', { name: firstName }));
-        void this.router.navigateByUrl('/home', { replaceUrl: true });
+        // P1 : après le nom, le GPS propose le quartier (sauf s'il est déjà choisi).
+        const next = user.membership ? '/home' : '/quartier/choose?first=1';
+        void this.router.navigateByUrl(next, { replaceUrl: true });
       },
       error: (error: unknown) => {
         this.busy.set(false);

@@ -1,9 +1,9 @@
 # eCitoyen Niger — communauté
 
 Notre quartier, notre affaire. Nouveau projet indépendant de l'application PHP/MySQL.
-La [spécification v2.0](docs/SPEC.md) fait foi. Étapes 0 à 2 livrées ; l'étape 3
-(authentification) est sur `claude/etape-3-authentification`. Les fonctions métier arrivent selon
-B22, après validation de chaque étape.
+La [spécification v2.0](docs/SPEC.md) fait foi. Étapes 0 à 3 livrées ; l'étape 4 (quartiers et
+adhésion) est sur `claude/etape-4-quartiers`. Les fonctions métier arrivent selon B22, après
+validation de chaque étape.
 
 ## Préparer le poste
 
@@ -91,6 +91,24 @@ seulement si `DEBUG` est vrai). Les numéros de démonstration (+227 00…) fonc
 Au premier lancement, l'application montre le choix de la langue et trois écrans de présentation.
 Pour les revoir, effacer les données du site dans le navigateur.
 
+## Importer les quartiers réels
+
+Le fichier CSV du porteur du projet (B21) contient, par ligne : région, commune, quartier, latitude
+du centre, longitude du centre et, si on l'a, le polygone GeoJSON des limites. Séparateur « , » ou
+« ; », virgule décimale acceptée. Contrôler d'abord, puis importer :
+
+```powershell
+.\scripts\dev.ps1 import-quartiers C:\chemin\quartiers.csv --dry-run
+```
+```powershell
+.\scripts\dev.ps1 import-quartiers C:\chemin\quartiers.csv
+```
+
+L'import est tout ou rien : à la moindre erreur (position hors du Niger, polygone invalide…),
+chaque ligne fautive est signalée et rien n'est enregistré. Il est relançable : un quartier déjà
+présent est mis à jour. Les quartiers importés sont « en constitution » ; ils s'ouvrent depuis le
+back-office (action « Ouvrir ») quand ils ont un animateur et deux trésoriers.
+
 ## Données de démonstration et back-office
 
 Après `init` (qui applique les migrations), charger le jeu de démonstration puis créer un compte
@@ -130,6 +148,9 @@ doit republier les ports.
 - Erreurs JSON homogènes, vérifications de santé et journaux à champs autorisés.
 - Authentification (étape 3) : code par SMS simulé, sessions avec rotation, jetons d'action,
   profil, double authentification du staff au back-office, journal d'audit chaîné.
+- Quartiers et adhésion (étape 4) : recherche, détection par position, page quartier, carte
+  Leaflet, adhésion et changement (une fois par saison), vérification par position ou
+  parrainage, suivis, ouverture et gel, `import_quartiers`.
 - Ionic 8 / Angular standalone : premier lancement (P1), Accueil, Carte, Agir, Classement, Moi ;
   thème A11.1 et langue mémorisée.
 - Catalogues Transloco fr/ha/dje. **Haoussa et zarma : textes français de repli**, traduction native à fournir et relire.
@@ -137,4 +158,4 @@ doit republier les ports.
 Les pages métiers sont des états de préparation, sans chiffres fictifs ni collecte d'argent.
 Le back-office exige la double authentification ; `ADMIN_ENABLED=false` le retire.
 Le socle n'est pas un déploiement de production. Voir [les décisions](docs/decisions.md)
-et [la revue de l'étape 3](docs/revue-etape-3.md) pour les limites et résultats de vérification.
+et [la revue de l'étape 4](docs/revue-etape-4.md) pour les limites et résultats de vérification.

@@ -26,6 +26,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/name.page').then((m) => m.NamePage),
   },
   {
+    path: 'quartier/choose',
+    canActivate: [signedInGuard],
+    loadComponent: () => import('./features/quartier/choose.page').then((m) => m.ChoosePage),
+  },
+  {
     path: '',
     canActivate: [appEntryGuard],
     loadComponent: () => import('./features/tabs/tabs.page').then((m) => m.TabsPage),
@@ -38,6 +43,10 @@ export const routes: Routes = [
         loadComponent: () => import('./features/ranking/ranking.page').then((m) => m.RankingPage),
       },
       { path: 'me', loadComponent: () => import('./features/me/me.page').then((m) => m.MePage) },
+      {
+        path: 'q/:slug',
+        loadComponent: () => import('./features/quartier/quartier.page').then((m) => m.QuartierPage),
+      },
       { path: '', redirectTo: 'home', pathMatch: 'full' },
       { path: '**', redirectTo: 'home' },
     ],

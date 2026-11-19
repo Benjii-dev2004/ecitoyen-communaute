@@ -1,5 +1,5 @@
 import { ApplicationConfig, inject, isDevMode, provideAppInitializer, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, RouteReuseStrategy, withPreloading, PreloadAllModules } from '@angular/router';
+import { provideRouter, RouteReuseStrategy, withComponentInputBinding, withPreloading, PreloadAllModules } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideIonicAngular, IonicRouteStrategy } from '@ionic/angular/standalone';
 import { provideTransloco } from '@jsverse/transloco';
@@ -11,7 +11,7 @@ import { SessionStore } from './core/session';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideHttpClient(withInterceptors([authInterceptor])),
-    provideRouter(routes, withPreloading(PreloadAllModules)), provideIonicAngular({ mode: 'md' }),
+    provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()), provideIonicAngular({ mode: 'md' }),
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     provideTransloco({ config: { availableLangs: ['fr', 'ha', 'dje'], defaultLang: readLocale(),
       fallbackLang: 'fr', reRenderOnLangChange: true, prodMode: !isDevMode() }, loader: TranslationLoader }),

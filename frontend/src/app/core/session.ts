@@ -67,6 +67,17 @@ export class SessionStore {
     this.user.set(user);
   }
 
+  /** Relit le profil après une adhésion, un suivi ou une vérification. */
+  reloadUser(): Observable<MeOut | null> {
+    return this.me.getMe().pipe(
+      map((user) => {
+        this.user.set(user);
+        return user;
+      }),
+      catchError(() => of(null)),
+    );
+  }
+
   refresh(): Observable<boolean> {
     this.refreshing ??= this.auth.refreshSession().pipe(
       timeout(RESTORE_TIMEOUT_MS),

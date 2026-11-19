@@ -4,4 +4,6 @@
 export { SocleService } from './services/socle.service';
 export { AuthentificationService } from './services/authentification.service';
 export { MoiService } from './services/moi.service';
+export { QuartiersService } from './services/quartiers.service';
+export { AdhesionService } from './services/adhesion.service';
 export { DeveloppementService } from './services/developpement.service';
