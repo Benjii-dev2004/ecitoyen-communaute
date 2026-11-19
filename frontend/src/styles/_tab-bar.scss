@@ -20,7 +20,8 @@ ion-tab-button {
   --background-focused: transparent;
   --ripple-color: var(--green-300);
 }
-ion-tab-button::part(native) { overflow: visible; }
+// Contenu calé en bas : tous les libellés sur la même ligne, bouton « Agir » compris.
+ion-tab-button::part(native) { overflow: visible; justify-content: flex-end; padding-bottom: 2px; }
 ion-tab-button ion-icon {
   font-size: 22px;
   width: 22px;
@@ -28,8 +29,11 @@ ion-tab-button ion-icon {
   padding: 4px 17px;
   margin-bottom: 4px;
   border-radius: 999px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
+// Retour tactile immédiat au toucher.
+ion-tab-button:active ion-icon { transform: scale(0.88); }
+ion-tab-bar { user-select: none; -webkit-user-select: none; }
 ion-tab-button.tab-selected ion-icon {
   background: var(--green-100);
   color: var(--green-800);
@@ -70,4 +74,5 @@ ion-tab-button.action-tab.tab-selected ion-icon {
   color: #fff;
   animation: tab-bounce 0.45s ease;
 }
+ion-tab-button.action-tab:active ion-icon { transform: scale(0.92); }
 ion-tab-button.action-tab ion-label { color: var(--orange-700); font-weight: 800; }

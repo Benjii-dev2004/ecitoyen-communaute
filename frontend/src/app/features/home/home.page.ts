@@ -7,18 +7,19 @@ import {
   arrowForward, checkmarkDoneOutline, earthOutline, eyeOutline, leafOutline, lockClosedOutline,
   peopleOutline, podiumOutline, receiptOutline, shieldCheckmarkOutline, walletOutline,
 } from 'ionicons/icons';
+import { PageChrome } from '../../shared/page-chrome';
 import { TopBar } from '../../shared/top-bar';
 import { CraftShowcase } from './craft-showcase';
 
 /** Accueil du socle : présentation honnête, sans quartier, solde ni score fictif (DEC-014). */
 @Component({
   selector: 'app-home',
-  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, CraftShowcase],
+  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, CraftShowcase],
   styleUrl: './home.page.scss',
   template: `
     <ion-header class="ion-no-border"><app-top-bar /></ion-header>
-    <ion-content>
-      <main class="page" *transloco="let t; read: 'home'">
+    <ion-content [fullscreen]="true">
+      <main class="page" appPageChrome *transloco="let t; read: 'home'">
         <section class="hero sahel">
           <div class="hero-copy">
             <span class="pill pill-glass reveal"><span class="dot"></span>{{ t('pilot') }}</span>
@@ -42,7 +43,7 @@ import { CraftShowcase } from './craft-showcase';
           <figure class="hero-art reveal" style="--d: 200ms">
             <img src="/neighborhood.svg" [alt]="t('illustration')" width="800" height="450" fetchpriority="high" />
             <figcaption class="caption">
-              <span class="icon-tile"><ion-icon name="leaf-outline" aria-hidden="true" /></span>
+              <span class="icon-tile sm"><ion-icon name="leaf-outline" aria-hidden="true" /></span>
               <span><strong>{{ t('caption') }}</strong><small>{{ t('captionDetail') }}</small></span>
             </figcaption>
           </figure>
@@ -52,11 +53,13 @@ import { CraftShowcase } from './craft-showcase';
           <div class="section-head scroll-reveal">
             <div><p class="eyebrow">{{ t('stepsLabel') }}</p><h2>{{ t('stepsTitle') }}</h2></div>
           </div>
-          <ol class="steps">
+          <ol class="steps card">
             @for (step of steps; track step.key; let i = $index) {
-              <li class="card step scroll-reveal" [class]="step.tone">
-                <span class="step-num num" aria-hidden="true">{{ '0' + (i + 1) }}</span>
-                <span class="icon-tile" [class]="step.tone"><ion-icon [name]="step.icon" aria-hidden="true" /></span>
+              <li class="step scroll-reveal" [class]="step.tone">
+                <span class="step-badge" aria-hidden="true">
+                  <span class="icon-tile" [class]="step.tone"><ion-icon [name]="step.icon" /></span>
+                  <span class="step-num num">{{ i + 1 }}</span>
+                </span>
                 <div><h3>{{ t(step.key + 'Title') }}</h3><p>{{ t(step.key + 'Text') }}</p></div>
               </li>
             }
@@ -92,7 +95,7 @@ import { CraftShowcase } from './craft-showcase';
           </a>
         </section>
 
-        <section class="section lazy-section invite scroll-reveal">
+        <section class="section lazy-section invite warm scroll-reveal">
           <span class="icon-tile orange"><ion-icon name="people-outline" aria-hidden="true" /></span>
           <div>
             <p class="eyebrow">{{ t('startLabel') }}</p>

@@ -28,27 +28,31 @@
   background: rgb(255 255 255 / 96%); color: var(--ink); border-radius: var(--radius-m); box-shadow: var(--shadow-2);
   animation: float 6s ease-in-out infinite;
 }
-.caption .icon-tile { width: 44px; height: 44px; font-size: 22px; border-radius: 14px; }
 .caption strong { display: block; font-size: 15px; line-height: 1.3; }
 .caption small { display: block; font-size: 14px; color: var(--ink-2); line-height: 1.4; margin-top: 2px; }
 
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.step { position: relative; overflow: hidden; display: flex; align-items: flex-start; gap: 16px; padding: 20px 18px; }
-.step h3 { padding-right: 48px; margin-bottom: 6px; }
-.step::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--green-500); }
-.step.orange::before { background: var(--orange-500); }
-.step.blue::before { background: var(--info); }
-.step p { color: var(--ink-2); }
+// Trois étapes reliées par un fil pointillé : vertical sur téléphone, horizontal sur grand écran.
+.steps { list-style: none; margin: 0; padding: 4px 20px; display: grid; }
+.step { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding: 18px 0; }
+.step p { margin-top: 4px; color: var(--ink-2); }
+.step-badge { position: relative; z-index: 1; align-self: start; justify-self: start; }
 .step-num {
-  position: absolute; top: 14px; right: 16px; font-size: 38px; line-height: 1; color: var(--green-50);
-  -webkit-text-stroke: 1.5px var(--green-200);
+  position: absolute; top: -7px; right: -8px; display: grid; place-items: center;
+  width: 24px; height: 24px; border-radius: 50%; font-size: 13px; color: #fff;
+  background: var(--green-700); box-shadow: 0 0 0 3px var(--surface);
 }
+.step.orange .step-num { background: var(--orange-700); }
+.step.blue .step-num { background: var(--info); }
+.step:not(:last-child)::before {
+  content: ''; position: absolute; left: 25px; top: 80px; bottom: -8px; width: 2px;
+  background: repeating-linear-gradient(var(--dir, 180deg), var(--line-strong) 0 5px, transparent 5px 10px);
+}
+.page.seen .brush path { animation: none; stroke-dashoffset: 0; }
 
 .guarantees { padding: 26px 22px; }
 .guarantees ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 18px; }
-.guarantees li { display: flex; gap: 14px; align-items: flex-start; }
+.guarantees li { display: flex; gap: 14px; align-items: flex-start; color: var(--ink-2); }
 .guarantees strong { display: block; font-size: 17px; margin-bottom: 2px; color: var(--ink); }
-.guarantees li > span:last-child { color: var(--ink-2); }
 
 .fair { display: grid; gap: 18px; padding: 26px 22px; }
 .fair p:not(.eyebrow) { margin-top: 10px; color: var(--green-100); }
@@ -59,18 +63,15 @@
 }
 .fair .btn { justify-self: start; }
 
-.invite {
-  display: grid; gap: 16px; padding: 26px 22px; border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, var(--orange-50) 0%, var(--sand-100) 100%);
-  border: 1px solid var(--orange-100);
-}
+.invite { display: grid; gap: 16px; padding: 26px 22px; border-radius: var(--radius-xl); }
 .invite p:not(.eyebrow) { margin-top: 10px; color: var(--ink-2); }
 .invite .icon-tile { background: var(--surface); box-shadow: var(--shadow-1); }
 .invite .btn { justify-self: start; }
 
 @media (min-width: 760px) {
-  .steps { grid-template-columns: repeat(3, 1fr); }
-  .step { flex-direction: column; padding: 24px; }
+  .steps { grid-template-columns: repeat(3, 1fr); column-gap: 28px; padding: 28px; }
+  .step { grid-template-columns: 1fr; gap: 18px; padding: 0; }
+  .step:not(:last-child)::before { --dir: 90deg; left: 70px; right: -14px; top: 25px; bottom: auto; width: auto; height: 2px; }
   .guarantees ul { grid-template-columns: 1fr 1fr; gap: 24px 32px; }
   .fair, .invite { grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding: 32px; }
   .fair .btn, .invite .btn { justify-self: end; }

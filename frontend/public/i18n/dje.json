@@ -19,7 +19,8 @@
     "ha": "Hausa",
     "dje": "Zarma",
     "saved": "Votre choix est conservé sur cet appareil.",
-    "reviewNote": "Les versions haoussa et zarma sont en préparation. Les textes restent en français jusqu’à leur relecture par des locuteurs natifs."
+    "reviewNote": "Les versions haoussa et zarma sont en préparation. Les textes restent en français jusqu’à leur relecture par des locuteurs natifs.",
+    "savedToast": "Langue enregistrée : {{ name }}."
   },
   "common": {
     "neutral": "Plateforme apolitique et non confessionnelle.",
@@ -33,7 +34,7 @@
     "cta": "Découvrir les quartiers",
     "secondaryCta": "Comment agir ?",
     "note": "D’ici ou de la diaspora, chacun a sa place.",
-    "illustration": "Un quartier au bord du fleuve Niger : maison haoussa décorée, girafes sous un acacia, pont Kennedy, habitants qui nettoient la rue et artisans avec croix d’Agadez, canaris, calebasses et chapeau peul.",
+    "illustration": "Un quartier au bord du fleuve Niger : maison haoussa décorée, girafes sous un acacia, pont Kennedy, habitants qui nettoient la rue et artisans avec croix d’Agadez, canaris, calebasses et chapeau peul.",
     "caption": "De petites actions. Un grand changement.",
     "captionDetail": "Le quartier avance quand ses habitants s’unissent.",
     "stepsLabel": "Le pouvoir d’agir ensemble",
@@ -79,8 +80,9 @@
     "fairCta": "Voir le classement",
     "startLabel": "Ça commence avec nous",
     "startTitle": "Le prochain changement, c’est vous.",
-    "startText": "Donner du temps, proposer une idée ou soutenir une action : il y a mille façons de participer.",
-    "startCta": "Comment agir ?"
+    "startText": "Donner du temps, proposer une idée ou soutenir une action : il y a mille façons de participer.",
+    "startCta": "Comment agir ?",
+    "craftsHint": "Faites glisser pour tout voir"
   },
   "map": {
     "label": "Carte des quartiers",
@@ -108,7 +110,7 @@
   "act": {
     "label": "Agir pour le quartier",
     "title": "Un geste pour votre quartier.",
-    "intro": "Du temps, de l’énergie, une idée : chaque contribution compte.",
+    "intro": "Du temps, de l’énergie, une idée : chaque contribution compte.",
     "soon": "Bientôt",
     "donateTitle": "Donner",
     "donateText": "Soutenez le coffre de votre quartier ou un projet, en moins d’une minute.",
@@ -126,7 +128,7 @@
       "checkinTitle": "Pointer ma présence",
       "checkinText": "Scannez le code de la séance, sur place.",
       "eventTitle": "Proposer une séance",
-      "eventText": "Salubrité, plantation ou réparation : réunissez les volontaires.",
+      "eventText": "Salubrité, plantation ou réparation : réunissez les volontaires.",
       "expenseTitle": "Demander une dépense",
       "expenseText": "Outils ou matériel, validés par deux trésoriers.",
       "projectTitle": "Créer un projet",
@@ -136,7 +138,8 @@
       "animator": "Animateurs",
       "animatorTreasurer": "Animateurs et trésoriers"
     },
-    "principle": "Les dons serviront au quartier choisi, avec des dépenses contrôlées par la communauté et des preuves publiques."
+    "principle": "Les dons serviront au quartier choisi, avec des dépenses contrôlées par la communauté et des preuves publiques.",
+    "soonText": "Elles s’ouvriront avec les premiers quartiers pilotes."
   },
   "ranking": {
     "label": "Classement des quartiers",

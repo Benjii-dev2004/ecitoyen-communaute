@@ -39,20 +39,34 @@
   background: #fff; color: var(--orange-700); font-size: 16px;
 }
 
-.tiles { display: grid; gap: 12px; }
-.tile { display: flex; gap: 14px; align-items: flex-start; padding: 18px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
-.tile-text { flex: 1; min-width: 0; }
-.tile-text p { color: var(--ink-2); margin-top: 4px; }
-.tile-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+// Trois gestes reliés par un fil, comme un parcours.
+.gestures li { position: relative; }
+.gestures li:not(:last-child)::after {
+  content: ''; position: absolute; left: 15px; top: 34px; bottom: -8px; width: 2px;
+  border-radius: 2px; background: rgb(255 255 255 / 35%);
+}
+
+// Actions à venir : une seule mention « Bientôt », liste compacte et sans faux bouton.
+.soon-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.soon-head h2 { font-size: 22px; }
+.soon-head .pill ion-icon { font-size: 14px; }
+.soon-text { margin-top: 6px; color: var(--ink-2); }
+.soon-list { list-style: none; margin: 16px 0 0; padding: 4px 18px; display: grid; }
+.soon-list li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.soon-list li:last-child { border-bottom: 0; }
+.soon-copy { flex: 1; min-width: 0; }
+.soon-copy h3 { font-size: 17px; }
+.soon-copy p { color: var(--ink-2); margin-top: 2px; font-size: 15px; line-height: 1.5; }
+.role {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+  font-size: 14px; font-weight: 600; color: var(--green-700);
+}
+.role ion-icon { font-size: 18px; }
 
 @media (min-width: 760px) {
   .donate { grid-template-columns: auto 1.2fr 1fr; align-items: center; gap: 28px; padding: 34px; }
   .heart { position: static; align-self: start; width: 72px; height: 72px; font-size: 36px; }
   .donate-text { padding-right: 0; }
-  .tiles { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (min-width: 1024px) {
-  .tiles { grid-template-columns: repeat(3, 1fr); }
+  .soon-list { grid-template-columns: 1fr 1fr; column-gap: 32px; padding: 8px 28px; }
+  .soon-list li:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
 }

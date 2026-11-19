@@ -22,7 +22,11 @@ minimal dès la première migration, erreurs JSON homogènes, journaux à champs
   indicateurs sans pondération chiffrée (paramétrable) ; Moi permet de choisir la langue.
 - Langue proposée dès le premier écran (sélecteur dans l'en-tête) et mémorisée ; catalogues
   Transloco fr/ha/dje (ha/dje en repli français, DEC-011).
-- Animations légères en CSS et SVG uniquement, coupées par « réduire les animations » (DEC-016).
+- Animations légères en CSS et SVG uniquement, coupées par « réduire les animations » (DEC-016),
+  jouées une seule fois par onglet (DEC-026).
+- Confort d'usage : en-tête en verre dépoli au défilement, retour en haut en touchant l'onglet
+  ouvert, retour tactile, confirmation du choix de langue, carrousel de l'artisanat, liste compacte
+  des actions à venir (DEC-025 à DEC-030).
 - Logo officiel vectorisé dans l'en-tête et écran de chargement animé (bonhomme qui saute et salue,
   DEC-020, DEC-021).
 - Illustration de l'accueil : fleuve Niger, pont Kennedy, girafes de Kouré, maison haoussa, habitants
@@ -52,10 +56,10 @@ large) : parcourir les cinq onglets, changer la langue dans « Moi », recharger
 | --- | --- |
 | Ruff, format, mypy, `makemigrations --check`, pytest | 22 tests réussis, couverture 99,7 % |
 | Contrat OpenAPI et client généré | Régénérés, alignés sur `/config/public` |
-| Tests unitaires de l'application (Vitest) | 10 réussis : parité des clés fr/ha/dje, écran de chargement, langue, contrat |
+| Tests unitaires de l'application (Vitest) | 12 réussis : parité des clés fr/ha/dje, typographie, écran de chargement, langue et sa confirmation, contrat |
 | Compilation de production | Sans avertissement de budget |
-| Budget B14 | JavaScript complet compressé 206 Kio (limite 500) ; chargement initial ≈ 165 Ko transférés ; `index.html` avec l'écran de chargement ≈ 9 Ko compressés ; illustration 5 Ko |
-| Playwright (Pixel 5) | 4 réussis sur un serveur neuf : écran de chargement, navigation, langue mémorisée, aucun défilement horizontal à 360 px |
+| Budget B14 | JavaScript complet compressé 211 Kio (limite 500) ; chargement initial ≈ 173 Ko transférés ; `index.html` avec l'écran de chargement ≈ 9 Ko compressés ; illustration 5 Ko |
+| Playwright (Pixel 5) | 5 réussis : écran de chargement, navigation, langue mémorisée et confirmée, retour en haut par l'onglet, aucun défilement horizontal à 360 px |
 | Rendu visuel | Contrôlé à 375 px et 1 280 px de large |
 
 ## Points ouverts

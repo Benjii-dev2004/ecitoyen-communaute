@@ -2,10 +2,10 @@
 .season h2 { margin: 14px 0 10px; }
 .season p { color: var(--green-100); }
 .boards { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.boards li {
-  padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600;
-  background: rgb(255 255 255 / 10%); border: 1px solid rgb(255 255 255 / 18%);
-}
+// Étiquettes descriptives (pas des filtres) : pas de cadre façon bouton.
+.boards { gap: 6px 16px; }
+.boards li { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; color: #fff; }
+.boards ion-icon { font-size: 18px; color: var(--orange-300); }
 .podium { display: block; width: 100%; max-width: 320px; height: auto; justify-self: center; margin-top: 8px; }
 .podium text { font: 800 26px var(--ion-font-family); fill: var(--green-800); text-anchor: middle; }
 .blocks g { transform-box: fill-box; transform-origin: bottom; animation: grow 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
@@ -14,6 +14,8 @@
 .blocks .b3 { animation-delay: 0.65s; }
 @keyframes grow { from { transform: scaleY(0); } to { transform: none; } }
 .trophy { animation: rise 0.6s 1s both, float 4s 1.6s ease-in-out infinite; }
+.page.seen .blocks g { animation: none; }
+.page.seen .trophy { animation: float 4s ease-in-out infinite; }
 .spark { fill: var(--orange-300); animation: twinkle 2.6s ease-in-out infinite; }
 @keyframes twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 
@@ -23,10 +25,7 @@
 .indicators strong { display: block; font-size: 17px; color: var(--ink); margin-bottom: 2px; }
 .indicators li > span:last-child { color: var(--ink-2); }
 
-.fair {
-  display: flex; gap: 14px; align-items: flex-start; padding: 22px; border-radius: var(--radius-l);
-  background: linear-gradient(135deg, var(--orange-50) 0%, var(--sand-100) 100%); border: 1px solid var(--orange-100);
-}
+.fair { display: flex; gap: 14px; align-items: flex-start; padding: 22px; border-radius: var(--radius-l); }
 .fair p { color: var(--ink-2); margin-top: 6px; }
 
 @media (min-width: 760px) {

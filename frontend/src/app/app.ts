@@ -4,11 +4,12 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { TranslocoService } from '@jsverse/transloco';
 import { catchError, filter, forkJoin, of, take } from 'rxjs';
 import { hideSplash } from './core/splash';
+import { Toast } from './shared/toast';
 
 @Component({
   selector: 'app-root',
-  imports: [IonApp, IonRouterOutlet],
-  template: '<ion-app><ion-router-outlet /></ion-app>',
+  imports: [IonApp, IonRouterOutlet, Toast],
+  template: '<ion-app><ion-router-outlet /><app-toast /></ion-app>',
 })
 export class App {
   constructor() {

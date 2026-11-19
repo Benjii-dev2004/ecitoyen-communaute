@@ -87,3 +87,14 @@ La spec demande une PR par étape. Aucun dépôt distant n’a été indiqué ou
 | DEC-024 | Tests de bout en bout | `E2E_PORT` permet de lancer Playwright sur un autre port quand un serveur occupe déjà 4200. |
 
 Points ouverts : faire valider par le porteur la représentation des monuments et de l'artisanat ; l'écran de démarrage natif d'Android (Capacitor) affichera le logo fixe, à configurer avec la production de l'APK.
+
+## Confort d'usage et finitions — 18 novembre 2026
+
+| ID | Sujet | Choix et raison |
+| --- | --- | --- |
+| DEC-025 | En-tête au défilement | Le contenu défile sous l'en-tête (`ion-content` plein écran). Dès qu'il passe dessous, l'en-tête prend un aspect de verre dépoli avec une ombre légère et le logo se réduit à 86 % ; fond presque opaque si le navigateur ne connaît pas `backdrop-filter`. Écoute passive hors détection de changements (`shared/page-chrome.ts`) : aucun coût de rendu pendant le défilement. |
+| DEC-026 | Animations au retour sur un onglet | Ionic masque les onglets en `display: none`, ce qui rejouait toutes les animations d'entrée à chaque retour. Elles ne se jouent plus qu'une fois (classe `seen` après 1,6 s) ; chaque retour garde seulement un fondu de 0,3 s. La position de lecture de chaque onglet est conservée. |
+| DEC-027 | Gestes de navigation | Toucher l'onglet déjà ouvert ramène en haut de la page, comme dans les applications natives. Retour tactile immédiat sur les onglets et les boutons ; les effets de survol sont réservés aux souris (`@media (hover: hover)`) pour ne pas rester « collés » après un toucher. Libellés d'onglets alignés, bouton « Agir » compris. |
+| DEC-028 | Confirmation du choix de langue | Un message bref (« Langue enregistrée : Hausa. »), écrit dans la langue choisie et annoncé aux lecteurs d'écran, confirme le changement (A11.2, principe 4). Composant maison de quelques lignes plutôt que `ion-toast`, pour rester léger. |
+| DEC-029 | Mise en page des contenus | Accueil : les trois étapes forment un parcours numéroté relié par un fil. « Fait au Niger » devient un carrousel à faire glisser sur téléphone (CSS `scroll-snap`, sans bibliothèque), grille sur grand écran. Agir : une seule mention « Bientôt » et une liste compacte au lieu de cinq cartes qui ressemblaient à des boutons. Classement : les trois tableaux sont des étiquettes avec icône, sans cadre de bouton. |
+| DEC-030 | Typographie française | Espace insécable avant « : ; ? ! » dans tous les textes ; un test unitaire refuse désormais une espace ordinaire à cet endroit et tout caractère de contrôle dans les catalogues. |

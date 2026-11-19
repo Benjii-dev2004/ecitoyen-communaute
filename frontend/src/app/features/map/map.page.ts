@@ -4,17 +4,18 @@ import { IonContent, IonHeader, IonIcon } from '@ionic/angular/standalone';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
 import { arrowBack, calendarOutline, layersOutline, locationOutline, megaphoneOutline } from 'ionicons/icons';
+import { PageChrome } from '../../shared/page-chrome';
 import { TopBar } from '../../shared/top-bar';
 
 /** Carte (QRT-07) : état de préparation. Le plan est décoratif, aucun quartier n'est encore référencé. */
 @Component({
   selector: 'app-map',
-  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar],
+  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome],
   styleUrl: './map.page.scss',
   template: `
     <ion-header class="ion-no-border"><app-top-bar /></ion-header>
-    <ion-content>
-      <main class="page" *transloco="let t; read: 'map'">
+    <ion-content [fullscreen]="true">
+      <main class="page" appPageChrome *transloco="let t; read: 'map'">
         <header class="title-block">
           <p class="eyebrow reveal">{{ t('label') }}</p>
           <h1 class="reveal" style="--d: 60ms">{{ t('title') }}</h1>

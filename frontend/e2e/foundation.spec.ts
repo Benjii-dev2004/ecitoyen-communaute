@@ -30,10 +30,30 @@ test('B15 — la langue choisie est conservée après rechargement', async ({ pa
   await page.goto('/me');
   await page.locator('app-me app-language-picker').getByText('Hausa', { exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ha');
+  // A11.2, principe 4 : le choix est confirmé à l'écran.
+  await expect(page.getByRole('status')).toContainText('Hausa');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ha');
   await expect(page.locator('app-me').getByRole('radio', { name: 'Hausa' })).toBeChecked();
   await expect(page.locator('app-me app-top-bar select')).toHaveValue('ha');
+});
+
+test('Toucher l’onglet ouvert ramène en haut de la page', async ({ page }) => {
+  await page.goto('/me');
+  await expect(page.getByRole('radio', { name: 'Français' })).toBeChecked();
+  const scrollTop = () => page.locator('app-me ion-content').evaluate(
+    async (content) => (await (content as HTMLElement & { getScrollElement(): Promise<HTMLElement> })
+      .getScrollElement()).scrollTop,
+  );
+  await page.locator('app-me ion-content').evaluate(async (content) => {
+    const scroller = await (content as HTMLElement & { getScrollElement(): Promise<HTMLElement> }).getScrollElement();
+    scroller.scrollTo(0, 400);
+  });
+  await expect.poll(scrollTop).toBeGreaterThan(0);
+  await expect(page.locator('app-me ion-header')).toHaveClass(/is-scrolled/);
+  await tab(page, 'Moi').click();
+  await expect.poll(scrollTop).toBe(0);
+  await expect(page.locator('app-me ion-header')).not.toHaveClass(/is-scrolled/);
 });
 
 test('ENF-07 — aucun défilement horizontal à 360 px', async ({ page }) => {

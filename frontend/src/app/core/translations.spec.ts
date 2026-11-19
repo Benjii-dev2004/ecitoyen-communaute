@@ -23,6 +23,14 @@ describe('B15 — catalogues de traduction', () => {
     for (const [key, text] of source) expect(text.trim(), key).not.toBe('');
   });
 
+  it('respecte la typographie française et ne contient aucun caractère de contrôle', () => {
+    for (const [key, text] of source) {
+      expect(text, key).not.toMatch(/[\u0000-\u001f\u007f]/);
+      // Espace insécable avant « : ; ? ! » : la ponctuation ne part jamais seule à la ligne.
+      expect(text, key).not.toMatch(/ [:;?!]/);
+    }
+  });
+
   it.each([['ha', ha], ['dje', dje]])('%s couvre exactement les clés françaises', (_code, catalog) => {
     expect([...flatten(catalog as Catalog).keys()].sort()).toEqual([...source.keys()].sort());
   });

@@ -3,8 +3,10 @@ import { IonContent, IonHeader, IonIcon } from '@ionic/angular/standalone';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
 import {
-  banOutline, checkmarkDoneOutline, flashOutline, heartOutline, peopleOutline, sparklesOutline,
+  banOutline, businessOutline, checkmarkDoneOutline, flagOutline, flashOutline, heartOutline, peopleOutline,
+  sparklesOutline, trendingUpOutline,
 } from 'ionicons/icons';
+import { PageChrome } from '../../shared/page-chrome';
 import { TopBar } from '../../shared/top-bar';
 
 /**
@@ -13,12 +15,12 @@ import { TopBar } from '../../shared/top-bar';
  */
 @Component({
   selector: 'app-ranking',
-  imports: [IonHeader, IonContent, IonIcon, TranslocoDirective, TopBar],
+  imports: [IonHeader, IonContent, IonIcon, TranslocoDirective, TopBar, PageChrome],
   styleUrl: './ranking.page.scss',
   template: `
     <ion-header class="ion-no-border"><app-top-bar /></ion-header>
-    <ion-content>
-      <main class="page" *transloco="let t; read: 'ranking'">
+    <ion-content [fullscreen]="true">
+      <main class="page" appPageChrome *transloco="let t; read: 'ranking'">
         <header class="title-block">
           <p class="eyebrow reveal">{{ t('label') }}</p>
           <h1 class="reveal" style="--d: 60ms">{{ t('title') }}</h1>
@@ -31,7 +33,9 @@ import { TopBar } from '../../shared/top-bar';
             <h2>{{ t('emptyTitle') }}</h2>
             <p>{{ t('emptyText') }}</p>
             <ul class="boards">
-              @for (b of boards; track b) { <li>{{ t('boards.' + b) }}</li> }
+              @for (b of boards; track b.key) {
+                <li><ion-icon [name]="b.icon" aria-hidden="true" />{{ t('boards.' + b.key) }}</li>
+              }
             </ul>
           </div>
           <svg class="podium" viewBox="0 0 240 190" aria-hidden="true">
@@ -62,7 +66,7 @@ import { TopBar } from '../../shared/top-bar';
           </ol>
         </section>
 
-        <section class="section fair scroll-reveal">
+        <section class="section fair warm scroll-reveal">
           <span class="icon-tile orange"><ion-icon name="ban-outline" aria-hidden="true" /></span>
           <div><h3>{{ t('fairTitle') }}</h3><p>{{ t('principle') }}</p></div>
         </section>
@@ -71,7 +75,11 @@ import { TopBar } from '../../shared/top-bar';
   `,
 })
 export class RankingPage {
-  readonly boards = ['national', 'commune', 'progression'];
+  readonly boards = [
+    { key: 'national', icon: 'flag-outline' },
+    { key: 'commune', icon: 'business-outline' },
+    { key: 'progression', icon: 'trending-up-outline' },
+  ];
   readonly indicators = [
     { key: 'activity', icon: 'flash-outline', tone: 'green' },
     { key: 'participation', icon: 'people-outline', tone: 'blue' },
@@ -80,6 +88,9 @@ export class RankingPage {
     { key: 'mobilization', icon: 'heart-outline', tone: 'orange' },
   ];
   constructor() {
-    addIcons({ banOutline, checkmarkDoneOutline, flashOutline, heartOutline, peopleOutline, sparklesOutline });
+    addIcons({
+      banOutline, businessOutline, checkmarkDoneOutline, flagOutline, flashOutline, heartOutline, peopleOutline,
+      sparklesOutline, trendingUpOutline,
+    });
   }
 }

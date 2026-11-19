@@ -5,18 +5,19 @@ import { addIcons } from 'ionicons';
 import {
   informationCircleOutline, languageOutline, lockClosedOutline, person, shieldCheckmarkOutline,
 } from 'ionicons/icons';
+import { PageChrome } from '../../shared/page-chrome';
 import { TopBar } from '../../shared/top-bar';
 import { LanguagePicker } from '../../shared/language-picker';
 
 /** Moi (A11.3) : invité tant que l'inscription OTP (étape 3) n'existe pas. Langue mémorisée (B15). */
 @Component({
   selector: 'app-me',
-  imports: [IonHeader, IonContent, IonIcon, TranslocoDirective, TopBar, LanguagePicker],
+  imports: [IonHeader, IonContent, IonIcon, TranslocoDirective, TopBar, PageChrome, LanguagePicker],
   styleUrl: './me.page.scss',
   template: `
     <ion-header class="ion-no-border"><app-top-bar /></ion-header>
-    <ion-content>
-      <main class="page" *transloco="let t; read: 'me'">
+    <ion-content [fullscreen]="true">
+      <main class="page" appPageChrome *transloco="let t; read: 'me'">
         <header class="title-block">
           <p class="eyebrow reveal">{{ t('label') }}</p>
           <h1 class="reveal" style="--d: 60ms">{{ t('title') }}</h1>
@@ -46,7 +47,7 @@ import { LanguagePicker } from '../../shared/language-picker';
           <div class="rows">
             @for (row of rows; track row.key) {
               <div class="row">
-                <span class="icon-tile" [class]="row.tone"><ion-icon [name]="row.icon" aria-hidden="true" /></span>
+                <span class="icon-tile sm" [class]="row.tone"><ion-icon [name]="row.icon" aria-hidden="true" /></span>
                 <div class="row-text"><strong>{{ t('about.' + row.key + 'Title') }}</strong><span>{{ t('about.' + row.key + 'Text') }}</span></div>
               </div>
             }
