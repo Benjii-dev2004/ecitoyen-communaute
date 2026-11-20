@@ -10,7 +10,7 @@
 <!-- Écran de chargement : logo officiel vectorisé, animé en CSS seul ; retiré par core/splash.ts. -->
 <style>
 .splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(120% 75% at 50% 42%,#fff 0%,#fff 35%,#eef7f1 100%);transition:opacity .45s ease,visibility .45s}
-.splash-out{opacity:0;visibility:hidden}
+.splash-out{opacity:0;visibility:hidden;pointer-events:none}
 .splash-inner{display:flex;flex-direction:column;align-items:center;gap:30px;width:min(76vw,340px)}
 .ec-logo{display:block;width:100%;height:auto;overflow:visible}
 .ec-l,.ec-man,.ec-head,.ec-wipe{transform-box:fill-box}

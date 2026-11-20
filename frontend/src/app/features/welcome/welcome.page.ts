@@ -1,6 +1,4 @@
-import {
-  Component, DestroyRef, ElementRef, NgZone, computed, effect, inject, signal, untracked, viewChild, viewChildren,
-} from '@angular/core';
+import { Component, DestroyRef, ElementRef, NgZone, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular/standalone';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -8,11 +6,13 @@ import { addIcons } from 'ionicons';
 import { arrowForward, lockClosedOutline } from 'ionicons/icons';
 import { markOnboarded } from '../../core/entry';
 import { LanguagePicker } from '../../shared/language-picker';
+import { attachSwipe } from './swipe';
 import { WelcomeArt } from './welcome-art';
 
 /**
  * P1 — premier lancement : langue (A11.2, principe 9) puis trois écrans de présentation.
- * Carrousel au glissement natif (défilement aimanté) : il suit le doigt, sans bibliothèque.
+ * Le carrousel suit le doigt et se cale toujours sur un écran (glissement géré par `attachSwipe`) ;
+ * le dessin d'un écran s'anime dès que cet écran commence à apparaître, une seule fois.
  * « Découvrir d'abord » laisse visiter sans compte (rôle Visiteur, A7).
  */
 @Component({
@@ -30,10 +30,11 @@ import { WelcomeArt } from './welcome-art';
           </button>
         </header>
 
-        <div class="track" #track (scroll)="onScroll()">
-          <section #slide data-index="0" class="slide seen" [class.active]="index() === 0" [attr.aria-hidden]="index() !== 0" [inert]="index() !== 0">
+        <div class="viewport" #viewport>
+          <div class="rail" #rail>
+          <section class="slide seen" [class.active]="index() === 0" [attr.aria-hidden]="index() !== 0" [inert]="index() !== 0">
             <figure class="hero-art">
-              <img src="/neighborhood.svg" alt="" width="800" height="450" fetchpriority="high" />
+              <img src="/neighborhood.svg" alt="" width="800" height="450" fetchpriority="high" draggable="false" />
             </figure>
             <div class="copy">
               <h1>{{ t('languageTitle') }}</h1>
@@ -42,7 +43,7 @@ import { WelcomeArt } from './welcome-art';
             </div>
           </section>
           @for (slide of slides; track slide.key; let i = $index) {
-            <section #slide [attr.data-index]="i + 1" class="slide" [class.active]="index() === i + 1" [class.seen]="seen().has(i + 1)" [attr.aria-hidden]="index() !== i + 1" [inert]="index() !== i + 1">
+            <section class="slide" [class.active]="index() === i + 1" [class.seen]="seen().has(i + 1)" [attr.aria-hidden]="index() !== i + 1" [inert]="index() !== i + 1">
               <div class="art"><app-welcome-art [kind]="slide.key" /></div>
               <div class="copy">
                 <p class="eyebrow">{{ t('step', { current: i + 1, total: slides.length }) }}</p>
@@ -51,6 +52,7 @@ import { WelcomeArt } from './welcome-art';
               </div>
             </section>
           }
+          </div>
         </div>
 
         <footer class="bottom">
@@ -83,89 +85,61 @@ import { WelcomeArt } from './welcome-art';
 export class WelcomePage {
   private readonly router = inject(Router);
   private readonly zone = inject(NgZone);
-  private readonly track = viewChild<ElementRef<HTMLElement>>('track');
-  private readonly slideRefs = viewChildren<ElementRef<HTMLElement>>('slide');
+  private readonly viewport = viewChild<ElementRef<HTMLElement>>('viewport');
+  private readonly rail = viewChild<ElementRef<HTMLElement>>('rail');
   readonly slides = [{ key: 'fund' as const }, { key: 'trust' as const }, { key: 'act' as const }];
   readonly dots = [0, 1, 2, 3];
   readonly index = signal(0);
-  /** Écrans déjà entrés à l'écran : leur illustration s'est animée une fois et reste en place. */
+  /** Écrans déjà apparus : leur dessin s'est animé une fois et reste en place. */
   readonly seen = signal(new Set<number>([0]));
   readonly last = computed(() => this.index() === this.slides.length);
   /** Teinte du fond, différente pour chaque écran. */
   readonly tone = computed(() => ['green', 'orange', 'mint', 'sand'][this.index()]);
-  private frame = 0;
-  /** Pendant un défilement lancé par un bouton, l'index visé ne doit pas clignoter. */
-  private lockedUntil = 0;
 
   constructor() {
     addIcons({ arrowForward, lockClosedOutline });
-    let observer: IntersectionObserver | undefined;
-    const observed = new WeakSet<HTMLElement>();
-    // Le carrousel n'existe qu'une fois les textes chargés (*transloco), et ses écrans peuvent
-    // arriver en plusieurs fois : chaque nouvel écran est observé dès qu'il existe.
+    let detach: (() => void) | undefined;
+    // Le carrousel n'existe qu'une fois les textes chargés (*transloco) : on attend son cadre.
     effect(() => {
-      const track = this.track()?.nativeElement;
-      const slides = this.slideRefs().map((ref) => ref.nativeElement);
-      if (!track || !slides.length) return;
+      const viewport = this.viewport()?.nativeElement;
+      if (!viewport || detach) return;
       untracked(() => {
-        observer ??= this.observer(track);
-        for (const slide of slides) {
-          if (!observed.has(slide)) {
-            observed.add(slide);
-            observer.observe(slide);
-          }
-        }
+        this.place(0, false);
+        detach = this.zone.runOutsideAngular(() =>
+          attachSwipe(viewport, {
+            count: this.slides.length + 1,
+            index: () => this.index(),
+            drag: (offset) => this.place(offset, false),
+            // Dès qu'un écran voisin apparaît (12 %), son dessin démarre : il s'anime pendant le
+            // glissement, sans jamais se montrer d'abord dans son état final.
+            reveal: (neighbor, fraction) => {
+              if (fraction >= 0.12) this.reveal(neighbor);
+            },
+            settle: (target) => this.zone.run(() => this.go(target)),
+          }),
+        );
       });
     });
-    inject(DestroyRef).onDestroy(() => {
-      observer?.disconnect();
-      cancelAnimationFrame(this.frame);
-    });
+    inject(DestroyRef).onDestroy(() => detach?.());
   }
 
-  /**
-   * L'illustration démarre dès que son écran commence à entrer (20 % visible), pendant le
-   * glissement : elle n'apparaît jamais d'abord dans son état final.
-   */
-  private observer(track: HTMLElement): IntersectionObserver {
-    return new IntersectionObserver(
-      (entries) => {
-        const entering = entries
-          .filter((entry) => entry.isIntersecting)
-          .map((entry) => Number((entry.target as HTMLElement).dataset['index']))
-          .filter((index) => Number.isInteger(index) && !this.seen().has(index));
-        if (entering.length) {
-          this.zone.run(() => this.seen.update((seen) => new Set([...seen, ...entering])));
-        }
-      },
-      { root: track, threshold: 0.2 },
-    );
+  /** Position du rail : écran courant, plus le décalage du doigt pendant le glissement. */
+  private place(offset: number, animate: boolean): void {
+    const rail = this.rail()?.nativeElement;
+    if (!rail) return;
+    rail.classList.toggle('dragging', !animate);
+    rail.style.transform = `translate3d(calc(${-this.index() * 100}% + ${offset}px), 0, 0)`;
   }
 
-  /** Index de l'écran le plus visible, calculé une fois par image pendant le glissement. */
-  onScroll(): void {
-    if (performance.now() < this.lockedUntil) return;
-    cancelAnimationFrame(this.frame);
-    this.frame = requestAnimationFrame(() => {
-      const track = this.track()?.nativeElement;
-      if (!track) return;
-      const width = track.clientWidth || 1;
-      const ltr = getComputedStyle(track).direction !== 'rtl';
-      const position = ltr ? track.scrollLeft : -track.scrollLeft;
-      const next = Math.min(this.slides.length, Math.max(0, Math.round(position / width)));
-      if (next !== this.index()) this.zone.run(() => this.index.set(next));
-    });
+  private reveal(index: number): void {
+    if (!this.seen().has(index)) this.zone.run(() => this.seen.update((seen) => new Set([...seen, index])));
   }
 
   go(step: number): void {
     const target = Math.min(Math.max(step, 0), this.slides.length);
-    const track = this.track()?.nativeElement;
-    if (!track) return;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.lockedUntil = performance.now() + (reduce ? 50 : 700);
-    track.scrollTo({ left: target * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
-    // Mis à jour tout de suite : les boutons suivent même si le défilement est encore en cours.
+    this.reveal(target);
     this.index.set(target);
+    this.place(0, true);
   }
 
   finish(url: string): void {

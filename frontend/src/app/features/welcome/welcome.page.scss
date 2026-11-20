@@ -24,16 +24,16 @@
 }
 .skip.hidden { opacity: 0; pointer-events: none; }
 
-// Rail horizontal aimanté : un écran par cran, le doigt est suivi sans retard.
-.track {
-  display: flex; flex: 1; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
-  scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+// Cadre du carrousel : le rail suit le doigt (transform, 60 images/s) et se cale sur un écran.
+// Le défilement vertical de la page reste natif (pan-y) ; le glissement horizontal est géré à part.
+.viewport { flex: 1; display: flex; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.rail {
+  display: flex; flex: 1; min-width: 0; will-change: transform;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.track::-webkit-scrollbar { display: none; }
+.rail.dragging { transition: none; }
 .slide {
-  flex: 0 0 100%; display: flex; flex-direction: column; scroll-snap-align: center; scroll-snap-stop: always;
-  max-width: 100%; padding: 8px var(--gutter) 0;
+  flex: 0 0 100%; display: flex; flex-direction: column; max-width: 100%; padding: 8px var(--gutter) 0;
 }
 .slide > * { width: 100%; max-width: 560px; margin-left: auto; margin-right: auto; }
 
