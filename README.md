@@ -1,9 +1,9 @@
 # eCitoyen Niger — communauté
 
 Notre quartier, notre affaire. Nouveau projet indépendant de l'application PHP/MySQL.
-La [spécification v2.0](docs/SPEC.md) fait foi. Étapes 0 à 3 livrées ; l'étape 4 (quartiers et
-adhésion) est sur `claude/etape-4-quartiers`. Les fonctions métier arrivent selon B22, après
-validation de chaque étape.
+La [spécification v2.0](docs/SPEC.md) fait foi. Étapes 0 à 4 livrées ; l'étape 5 (registre) est
+sur `claude/etape-5-registre`. Les fonctions métier arrivent selon B22, après validation de chaque
+étape.
 
 ## Préparer le poste
 
@@ -109,6 +109,16 @@ chaque ligne fautive est signalée et rien n'est enregistré. Il est relançable
 présent est mis à jour. Les quartiers importés sont « en constitution » ; ils s'ouvrent depuis le
 back-office (action « Ouvrir ») quand ils ont un animateur et deux trésoriers.
 
+## Contrôler le registre
+
+Chaque nuit à 00 h 05 (heure de Niamey), le worker et Beat recalculent toute la chaîne du registre
+et publient l'empreinte de la veille. En cas d'anomalie, rien n'est publié et les administrateurs
+sont alertés (journal d'audit et notification). Le même contrôle se lance à la demande :
+
+```powershell
+.\scripts\dev.ps1 verify-ledger
+```
+
 ## Données de démonstration et back-office
 
 Après `init` (qui applique les migrations), charger le jeu de démonstration puis créer un compte
@@ -151,6 +161,8 @@ doit republier les ports.
 - Quartiers et adhésion (étape 4) : recherche, détection par position, page quartier, carte
   Leaflet, adhésion et changement (une fois par saison), vérification par position ou
   parrainage, suivis, ouverture et gel, `import_quartiers`.
+- Registre (étape 5) : contrôle d'intégrité complet, empreinte quotidienne publiée, alerte des
+  administrateurs, écritures simultanées testées, commande `verify_ledger`.
 - Ionic 8 / Angular standalone : premier lancement (P1), Accueil, Carte, Agir, Classement, Moi ;
   thème A11.1 et langue mémorisée.
 - Catalogues Transloco fr/ha/dje. **Haoussa et zarma : textes français de repli**, traduction native à fournir et relire.
@@ -158,4 +170,4 @@ doit republier les ports.
 Les pages métiers sont des états de préparation, sans chiffres fictifs ni collecte d'argent.
 Le back-office exige la double authentification ; `ADMIN_ENABLED=false` le retire.
 Le socle n'est pas un déploiement de production. Voir [les décisions](docs/decisions.md)
-et [la revue de l'étape 4](docs/revue-etape-4.md) pour les limites et résultats de vérification.
+et [la revue de l'étape 5](docs/revue-etape-5.md) pour les limites et résultats de vérification.

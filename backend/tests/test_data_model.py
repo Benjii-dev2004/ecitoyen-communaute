@@ -99,9 +99,9 @@ def test_b21_system_accounts_settings_and_reference_data() -> None:
 def test_b11_scheduled_tasks_exist_but_wait_for_their_step() -> None:
     tasks = PeriodicTask.objects.exclude(name__startswith="celery.")
     assert tasks.count() == 14
-    # Seul le nettoyage (étape 3) est livré ; les autres attendent leur étape.
-    enabled = list(tasks.filter(enabled=True).values_list("task", flat=True))
-    assert enabled == ["apps.core.tasks.cleanup"]
+    # Nettoyage (étape 3) et contrôle du registre (étape 5) ; les autres attendent leur étape.
+    enabled = set(tasks.filter(enabled=True).values_list("task", flat=True))
+    assert enabled == {"apps.core.tasks.cleanup", "apps.transparency.tasks.daily_integrity_check"}
     nightly = tasks.get(name="Contrôle d'intégrité et empreinte du jour")
     assert nightly.crontab is not None
     assert (nightly.crontab.minute, nightly.crontab.hour) == ("5", "0")

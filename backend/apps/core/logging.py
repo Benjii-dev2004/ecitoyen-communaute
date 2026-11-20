@@ -16,6 +16,8 @@ KNOWN_EVENTS = frozenset(
         "sms.sent",
         "sms.failed",
         "staff.login",
+        "ledger.integrity.ok",
+        "ledger.integrity.failed",
     }
 )
 

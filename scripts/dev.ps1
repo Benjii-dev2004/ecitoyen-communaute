@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory=$true)]
-    [ValidateSet('setup','infra','init','seed','admin','totp','import-quartiers','backend','worker','beat','frontend','contract','test-backend','test-frontend','e2e','stop-infra')]
+    [ValidateSet('setup','infra','init','seed','admin','totp','import-quartiers','verify-ledger','backend','worker','beat','frontend','contract','test-backend','test-frontend','e2e','stop-infra')]
     [string]$Action,
     # import-quartiers : fichier CSV, puis --dry-run si besoin.
     [Parameter(ValueFromRemainingArguments=$true)]
