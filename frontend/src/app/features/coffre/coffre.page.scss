@@ -1,0 +1,42 @@
+.back {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px;
+  color: var(--green-700); font-weight: 700; text-decoration: none;
+}
+.back ion-icon { font-size: 20px; }
+.hero { display: flex; flex-direction: column; align-items: flex-start; padding: 24px 22px; margin-top: 6px; }
+.hero h1 { font-size: clamp(26px, 7vw, 38px); margin-top: 6px; }
+.eyebrow.light { color: rgb(255 255 255 / 80%); }
+.eyebrow.light::before { background: var(--orange-300); }
+.balance { display: block; margin-top: 14px; font-size: clamp(38px, 11vw, 56px); line-height: 1; color: #fff; }
+.computed { margin: 8px 0 18px; color: rgb(255 255 255 / 82%); font-size: 15px; }
+.hero .btn { gap: 10px; }
+.hero .btn ion-icon { animation: nudge 1.8s ease-in-out 0.8s 2; }
+
+.trust, .ledger { margin-top: 16px; padding: 20px; }
+.trust h2, .ledger h2 { font-size: 20px; }
+.indicators { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.indicator { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.indicator strong { font-size: clamp(20px, 6vw, 26px); }
+.indicator span:last-child { font-size: 14px; color: var(--ink-2); }
+.note { margin-top: 12px; color: var(--ink-2); font-size: 15px; }
+
+.ledger-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--green-700);
+  font-weight: 700; text-decoration: none; font-size: 15px;
+}
+.link ion-icon { font-size: 18px; }
+.empty-ledger { display: flex; align-items: center; gap: 12px; padding: 12px 0 4px; color: var(--ink-2); }
+.btn-block { justify-content: center; margin-top: 12px; }
+
+.empty { margin-top: 24px; padding: 28px 22px; text-align: center; }
+.empty p { margin: 10px 0 18px; color: var(--ink-2); }
+.skeleton { margin-top: 16px; display: grid; gap: 14px; }
+.skeleton span {
+  height: 72px; border-radius: var(--radius-m);
+}
+.skeleton span:first-child { height: 180px; }
+
+@media (min-width: 760px) {
+  .page { max-width: 760px; }
+}

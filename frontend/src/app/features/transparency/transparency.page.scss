@@ -1,0 +1,49 @@
+.totals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.total {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; min-width: 0;
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms);
+}
+.total .icon-tile { margin-bottom: 6px; }
+.total strong { font-size: clamp(19px, 5.4vw, 24px); line-height: 1.15; overflow-wrap: anywhere; }
+.total span:last-child { color: var(--ink-2); font-size: 14px; }
+.total.main { grid-column: 1 / -1; }
+.total.main strong { font-size: clamp(34px, 10vw, 48px); color: var(--green-800); }
+.counts { margin-top: 12px; color: var(--ink-2); font-size: 15px; text-align: center; }
+
+.digests { margin-top: 20px; padding: 20px; }
+.digests-head { display: flex; gap: 14px; align-items: flex-start; }
+.digests-head h2 { font-size: 20px; }
+.digests-head p { color: var(--ink-2); margin-top: 4px; font-size: 15px; }
+.digest-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.digest-list li {
+  display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line);
+  animation: rise 0.4s ease-out both;
+}
+.digest-list li:last-child { border-bottom: 0; }
+.digest-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.digest-text span { color: var(--ink-2); font-size: 14px; }
+code { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 13px; color: var(--green-800); }
+.copy {
+  display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px;
+  border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--green-700); font-size: 20px;
+  cursor: pointer;
+}
+.note { margin-top: 12px; color: var(--ink-2); }
+.method { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-s); background: var(--sand-50); border: 1px solid var(--sand-100); }
+.method summary { cursor: pointer; font-weight: 700; color: var(--green-800); min-height: 28px; }
+.method p { margin-top: 10px; color: var(--ink-2); font-size: 15px; }
+.method pre {
+  margin: 10px 0 0; padding: 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line);
+  white-space: pre-wrap; word-break: break-all;
+}
+
+.skeleton { display: grid; gap: 12px; }
+.skeleton span {
+  height: 120px; border-radius: var(--radius-m);
+}
+.skeleton.small span { height: 60px; margin-top: 14px; }
+
+@media (min-width: 760px) {
+  .page { max-width: 820px; }
+  .totals { grid-template-columns: repeat(3, 1fr); }
+}

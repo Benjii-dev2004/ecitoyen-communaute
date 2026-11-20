@@ -18,6 +18,15 @@
 .stat.wide strong { font-size: clamp(32px, 9vw, 44px); color: var(--green-800); }
 .stat strong.small { font-size: 20px; }
 .stat span:last-child { color: var(--ink-2); font-size: 15px; }
+.fund-link { color: inherit; text-decoration: none; }
+.fund-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; }
+.stat .fund-label .see { display: inline-flex; align-items: center; gap: 4px; color: var(--green-700); font-weight: 700; }
+.fund-label .see ion-icon { font-size: 16px; transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.fund-link:active .see ion-icon { transform: translateX(4px); }
+.donate { min-height: 58px; font-size: 18px; }
+.donate ion-icon { animation: nudge 1.8s ease-in-out 0.9s 2; }
+@media (hover: hover) { .fund-link:hover .see ion-icon { transform: translateX(4px); } }
+
 
 .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 .btn-block { justify-content: center; gap: 10px; min-height: 54px; }

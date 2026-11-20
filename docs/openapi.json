@@ -1222,6 +1222,674 @@
         ]
       }
     },
+    "/api/v1/donations": {
+      "post": {
+        "operationId": "createDonation",
+        "summary": "Create Donation",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DonationOut"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DonationOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "DON-02, B6.2 — don avec ou sans compte. Même clé d'unicité : même don (RG-DON-07).",
+        "tags": [
+          "Dons"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DonationIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/donations/{donation_id}": {
+      "get": {
+        "operationId": "getDonationStatus",
+        "summary": "Donation Status",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "donation_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Donation Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DonationStatusOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "B6.2 étape 3 — statut et montant seulement. Un don en attente depuis un moment est\nvérifié auprès de l'agrégateur (au plus toutes les 15 s), en secours de sa notification.",
+        "tags": [
+          "Dons"
+        ]
+      }
+    },
+    "/api/v1/donations/{ref}/receipt": {
+      "get": {
+        "operationId": "getDonationReceipt",
+        "summary": "Receipt",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ref",
+            "schema": {
+              "title": "Ref",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceiptOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "DON-07 — reçu public : sans numéro de téléphone, avec les lignes du registre.",
+        "tags": [
+          "Dons"
+        ]
+      }
+    },
+    "/api/v1/payments/fees-estimate": {
+      "get": {
+        "operationId": "estimateFees",
+        "summary": "Fees Estimate",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "amount",
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 100000000,
+              "title": "Amount",
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "method",
+            "schema": {
+              "enum": [
+                "AIRTEL_MONEY",
+                "MOOV_MONEY",
+                "ZAMANI_CASH",
+                "CARD"
+              ],
+              "title": "Method",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "coverFees",
+            "schema": {
+              "default": false,
+              "title": "Coverfees",
+              "type": "boolean"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "platformTip",
+            "schema": {
+              "default": 0,
+              "maximum": 100000,
+              "minimum": 0,
+              "title": "Platformtip",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimateOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "B6.1 — frais estimés avant paiement ; les frais réels viennent de l'agrégateur.",
+        "tags": [
+          "Dons"
+        ]
+      }
+    },
+    "/api/v1/payments/webhooks/{provider}": {
+      "post": {
+        "operationId": "receivePaymentWebhook",
+        "summary": "Webhook",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "provider",
+            "schema": {
+              "title": "Provider",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "B6.2 étape 4 — notification de l'agrégateur, enregistrée une seule fois. Le don n'est\ncrédité qu'après vérification du statut auprès de l'agrégateur (RG-DON-02).",
+        "tags": [
+          "Dons"
+        ]
+      }
+    },
+    "/api/v1/me/donations": {
+      "get": {
+        "operationId": "listMyDonations",
+        "summary": "My Donations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MyDonationOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "DON-08 — historique de mes dons (100 derniers).",
+        "tags": [
+          "Moi"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/quartiers/{quartier_id}/ledger": {
+      "get": {
+        "operationId": "getQuartierLedger",
+        "summary": "Quartier Ledger",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quartier_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Quartier Id",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Limit"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LedgerPageOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "TRA-01 — registre public du coffre d'un quartier, avec le solde après chaque mouvement.",
+        "tags": [
+          "Transparence"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/ledger": {
+      "get": {
+        "operationId": "getProjectLedger",
+        "summary": "Project Ledger",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Limit"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LedgerPageOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "TRA-01 — registre public d'un projet.",
+        "tags": [
+          "Transparence"
+        ]
+      }
+    },
+    "/api/v1/transparency/summary": {
+      "get": {
+        "operationId": "getTransparencySummary",
+        "summary": "Transparency Summary",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "TRA-02 — totaux de la plateforme (cache 60 s).",
+        "tags": [
+          "Transparence"
+        ]
+      }
+    },
+    "/api/v1/transparency/digests": {
+      "get": {
+        "operationId": "listDailyDigests",
+        "summary": "Transparency Digests",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 30,
+              "maximum": 90,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DigestListOut"
+                }
+              }
+            }
+          }
+        },
+        "description": "TRA-04 — empreintes quotidiennes du registre et format de l'empreinte.",
+        "tags": [
+          "Transparence"
+        ]
+      }
+    },
+    "/api/v1/quartiers/{quartier_id}/trust": {
+      "get": {
+        "operationId": "getQuartierTrust",
+        "summary": "Quartier Trust",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quartier_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Quartier Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrustOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "TRA-03 — indicateurs de confiance du quartier.",
+        "tags": [
+          "Transparence"
+        ]
+      }
+    },
     "/api/v1/dev/sms-outbox": {
       "get": {
         "operationId": "getDevSmsOutbox",
@@ -1330,6 +1998,46 @@
         "title": "ErrorResponse",
         "type": "object"
       },
+      "DonationConfig": {
+        "description": "DON-04, RG-DON-01 et RG-DON-09 — paramètres des dons utiles avant de payer.",
+        "properties": {
+          "minAmount": {
+            "title": "Minamount",
+            "type": "integer"
+          },
+          "maxAmount": {
+            "title": "Maxamount",
+            "type": "integer"
+          },
+          "suggestedAmounts": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Suggestedamounts",
+            "type": "array"
+          },
+          "tipSuggestions": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Tipsuggestions",
+            "type": "array"
+          },
+          "simulated": {
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "minAmount",
+          "maxAmount",
+          "suggestedAmounts",
+          "tipSuggestions",
+          "simulated"
+        ],
+        "title": "DonationConfig",
+        "type": "object"
+      },
       "PublicConfig": {
         "properties": {
           "appName": {
@@ -1363,8 +2071,14 @@
             "default": false,
             "title": "Simulatedsms",
             "type": "boolean"
+          },
+          "donations": {
+            "$ref": "#/components/schemas/DonationConfig"
           }
         },
+        "required": [
+          "donations"
+        ],
         "title": "PublicConfig",
         "type": "object"
       },
@@ -2624,6 +3338,890 @@
           "followerCount"
         ],
         "title": "FollowOut",
+        "type": "object"
+      },
+      "DonationOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "shortRef": {
+            "title": "Shortref",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PENDING",
+              "SUCCEEDED",
+              "FAILED",
+              "EXPIRED",
+              "REFUNDED",
+              "CANCELLED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "feeAmount": {
+            "description": "Frais estimés, puis frais réels après confirmation.",
+            "title": "Feeamount",
+            "type": "integer"
+          },
+          "platformTip": {
+            "title": "Platformtip",
+            "type": "integer"
+          },
+          "totalCharged": {
+            "title": "Totalcharged",
+            "type": "integer"
+          },
+          "coverFees": {
+            "title": "Coverfees",
+            "type": "boolean"
+          },
+          "method": {
+            "enum": [
+              "AIRTEL_MONEY",
+              "MOOV_MONEY",
+              "ZAMANI_CASH",
+              "CARD"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "instruction": {
+            "enum": [
+              "VALIDATE_ON_PHONE",
+              "REDIRECT"
+            ],
+            "title": "Instruction",
+            "type": "string"
+          },
+          "paymentUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paymenturl"
+          },
+          "simulated": {
+            "description": "Paiement simulé (développement et recette).",
+            "title": "Simulated",
+            "type": "boolean"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "shortRef",
+          "status",
+          "amount",
+          "feeAmount",
+          "platformTip",
+          "totalCharged",
+          "coverFees",
+          "method",
+          "quartier",
+          "project",
+          "instruction",
+          "paymentUrl",
+          "simulated",
+          "createdAt"
+        ],
+        "title": "DonationOut",
+        "type": "object"
+      },
+      "ProjectRef": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title"
+        ],
+        "title": "ProjectRef",
+        "type": "object"
+      },
+      "DonationIn": {
+        "properties": {
+          "quartierId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quartierid"
+          },
+          "projectId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projectid"
+          },
+          "amount": {
+            "description": "Montant destiné au quartier (FCFA).",
+            "exclusiveMinimum": 0,
+            "maximum": 100000000,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "method": {
+            "enum": [
+              "AIRTEL_MONEY",
+              "MOOV_MONEY",
+              "ZAMANI_CASH",
+              "CARD"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "phone": {
+            "default": "",
+            "description": "Numéro qui paie (mobile money).",
+            "maxLength": 24,
+            "title": "Phone",
+            "type": "string"
+          },
+          "donorName": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Donorname",
+            "type": "string"
+          },
+          "isAnonymous": {
+            "default": false,
+            "title": "Isanonymous",
+            "type": "boolean"
+          },
+          "coverFees": {
+            "default": false,
+            "title": "Coverfees",
+            "type": "boolean"
+          },
+          "platformTip": {
+            "default": 0,
+            "description": "Contribution facultative à la plateforme.",
+            "minimum": 0,
+            "title": "Platformtip",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "amount",
+          "method"
+        ],
+        "title": "DonationIn",
+        "type": "object"
+      },
+      "DonationStatusOut": {
+        "description": "B10 — statut public d'un don : montant et statut uniquement.",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PENDING",
+              "SUCCEEDED",
+              "FAILED",
+              "EXPIRED",
+              "REFUNDED",
+              "CANCELLED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "amount"
+        ],
+        "title": "DonationStatusOut",
+        "type": "object"
+      },
+      "LedgerEntryRef": {
+        "properties": {
+          "seq": {
+            "title": "Seq",
+            "type": "integer"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "hash": {
+            "title": "Hash",
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seq",
+          "type",
+          "hash",
+          "createdAt"
+        ],
+        "title": "LedgerEntryRef",
+        "type": "object"
+      },
+      "ReceiptOut": {
+        "properties": {
+          "shortRef": {
+            "title": "Shortref",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PENDING",
+              "SUCCEEDED",
+              "FAILED",
+              "EXPIRED",
+              "REFUNDED",
+              "CANCELLED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "feeAmount": {
+            "title": "Feeamount",
+            "type": "integer"
+          },
+          "platformTip": {
+            "title": "Platformtip",
+            "type": "integer"
+          },
+          "totalCharged": {
+            "title": "Totalcharged",
+            "type": "integer"
+          },
+          "coverFees": {
+            "title": "Coverfees",
+            "type": "boolean"
+          },
+          "method": {
+            "enum": [
+              "AIRTEL_MONEY",
+              "MOOV_MONEY",
+              "ZAMANI_CASH",
+              "CARD"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "donorDisplay": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Nom masqué (« A*** M*** ») ou null si anonyme.",
+            "title": "Donordisplay"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "confirmedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmedat"
+          },
+          "ledger": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerEntryRef"
+            },
+            "title": "Ledger",
+            "type": "array"
+          }
+        },
+        "required": [
+          "shortRef",
+          "status",
+          "amount",
+          "feeAmount",
+          "platformTip",
+          "totalCharged",
+          "coverFees",
+          "method",
+          "quartier",
+          "project",
+          "donorDisplay",
+          "createdAt",
+          "confirmedAt",
+          "ledger"
+        ],
+        "title": "ReceiptOut",
+        "type": "object"
+      },
+      "EstimateQuery": {
+        "properties": {
+          "amount": {
+            "exclusiveMinimum": 0,
+            "maximum": 100000000,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "method": {
+            "enum": [
+              "AIRTEL_MONEY",
+              "MOOV_MONEY",
+              "ZAMANI_CASH",
+              "CARD"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "coverFees": {
+            "default": false,
+            "title": "Coverfees",
+            "type": "boolean"
+          },
+          "platformTip": {
+            "default": 0,
+            "maximum": 100000,
+            "minimum": 0,
+            "title": "Platformtip",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "amount",
+          "method"
+        ],
+        "title": "EstimateQuery",
+        "type": "object"
+      },
+      "EstimateOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "fee": {
+            "title": "Fee",
+            "type": "integer"
+          },
+          "platformTip": {
+            "title": "Platformtip",
+            "type": "integer"
+          },
+          "total": {
+            "description": "Montant débité au donateur.",
+            "title": "Total",
+            "type": "integer"
+          },
+          "credited": {
+            "description": "Montant estimé qui arrive au coffre ou au projet.",
+            "title": "Credited",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "amount",
+          "fee",
+          "platformTip",
+          "total",
+          "credited"
+        ],
+        "title": "EstimateOut",
+        "type": "object"
+      },
+      "WebhookOut": {
+        "properties": {
+          "result": {
+            "enum": [
+              "processed",
+              "duplicate",
+              "unknown"
+            ],
+            "title": "Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "WebhookOut",
+        "type": "object"
+      },
+      "MyDonationOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "shortRef": {
+            "title": "Shortref",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PENDING",
+              "SUCCEEDED",
+              "FAILED",
+              "EXPIRED",
+              "REFUNDED",
+              "CANCELLED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "totalCharged": {
+            "title": "Totalcharged",
+            "type": "integer"
+          },
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "confirmedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmedat"
+          }
+        },
+        "required": [
+          "id",
+          "shortRef",
+          "status",
+          "amount",
+          "totalCharged",
+          "quartier",
+          "project",
+          "createdAt",
+          "confirmedAt"
+        ],
+        "title": "MyDonationOut",
+        "type": "object"
+      },
+      "PageQuery": {
+        "properties": {
+          "cursor": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cursor"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          }
+        },
+        "title": "PageQuery",
+        "type": "object"
+      },
+      "LedgerEntryOut": {
+        "properties": {
+          "seq": {
+            "title": "Seq",
+            "type": "integer"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "type": {
+            "description": "DONATION, PAYMENT_FEE, PROJECT_ALLOCATION, EXPENSE_PAYOUT, REFUND…",
+            "title": "Type",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "amount": {
+            "description": "Positif : l'argent entre ; négatif : il sort (FCFA).",
+            "title": "Amount",
+            "type": "integer"
+          },
+          "balanceAfter": {
+            "title": "Balanceafter",
+            "type": "integer"
+          },
+          "donationRef": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Référence du reçu, pour un don.",
+            "title": "Donationref"
+          },
+          "donorDisplay": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Nom masqué du donateur, ou null (anonyme).",
+            "title": "Donordisplay"
+          },
+          "expenseId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expenseid"
+          }
+        },
+        "required": [
+          "seq",
+          "createdAt",
+          "type",
+          "description",
+          "amount",
+          "balanceAfter",
+          "donationRef",
+          "donorDisplay",
+          "expenseId"
+        ],
+        "title": "LedgerEntryOut",
+        "type": "object"
+      },
+      "LedgerPageOut": {
+        "properties": {
+          "balance": {
+            "title": "Balance",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerEntryOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "required": [
+          "balance",
+          "items",
+          "nextCursor"
+        ],
+        "title": "LedgerPageOut",
+        "type": "object"
+      },
+      "DigestOut": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "lastSeq": {
+            "title": "Lastseq",
+            "type": "integer"
+          },
+          "lastHash": {
+            "title": "Lasthash",
+            "type": "string"
+          },
+          "transactionsCount": {
+            "title": "Transactionscount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "date",
+          "lastSeq",
+          "lastHash",
+          "transactionsCount"
+        ],
+        "title": "DigestOut",
+        "type": "object"
+      },
+      "SummaryOut": {
+        "properties": {
+          "collected": {
+            "description": "Dons reçus par les coffres et les projets (FCFA).",
+            "title": "Collected",
+            "type": "integer"
+          },
+          "refunded": {
+            "title": "Refunded",
+            "type": "integer"
+          },
+          "spent": {
+            "description": "Payé aux fournisseurs (FCFA).",
+            "title": "Spent",
+            "type": "integer"
+          },
+          "inFunds": {
+            "description": "En caisse : somme des coffres et des projets (FCFA).",
+            "title": "Infunds",
+            "type": "integer"
+          },
+          "paymentFees": {
+            "title": "Paymentfees",
+            "type": "integer"
+          },
+          "platformContributions": {
+            "title": "Platformcontributions",
+            "type": "integer"
+          },
+          "donationsCount": {
+            "title": "Donationscount",
+            "type": "integer"
+          },
+          "quartiersCount": {
+            "title": "Quartierscount",
+            "type": "integer"
+          },
+          "transactionsCount": {
+            "title": "Transactionscount",
+            "type": "integer"
+          },
+          "lastDigest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DigestOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "collected",
+          "refunded",
+          "spent",
+          "inFunds",
+          "paymentFees",
+          "platformContributions",
+          "donationsCount",
+          "quartiersCount",
+          "transactionsCount",
+          "lastDigest"
+        ],
+        "title": "SummaryOut",
+        "type": "object"
+      },
+      "DigestQuery": {
+        "properties": {
+          "limit": {
+            "default": 30,
+            "maximum": 90,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "DigestQuery",
+        "type": "object"
+      },
+      "DigestListOut": {
+        "properties": {
+          "hashFormat": {
+            "title": "Hashformat",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DigestOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "hashFormat",
+          "items"
+        ],
+        "title": "DigestListOut",
+        "type": "object"
+      },
+      "TrustOut": {
+        "properties": {
+          "paidExpenses": {
+            "title": "Paidexpenses",
+            "type": "integer"
+          },
+          "justifiedOnTimePercent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Justifiedontimepercent"
+          },
+          "averageJustificationDays": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Averagejustificationdays"
+          },
+          "flaggedCount": {
+            "title": "Flaggedcount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "paidExpenses",
+          "justifiedOnTimePercent",
+          "averageJustificationDays",
+          "flaggedCount"
+        ],
+        "title": "TrustOut",
         "type": "object"
       },
       "SimulatedSms": {

@@ -12,7 +12,10 @@ import { StrictHttpResponse } from '../strict-http-response';
 
 import { getMe } from '../fn/moi/get-me';
 import { GetMe$Params } from '../fn/moi/get-me';
+import { listMyDonations } from '../fn/moi/list-my-donations';
+import { ListMyDonations$Params } from '../fn/moi/list-my-donations';
 import { MeOut } from '../models/me-out';
+import { MyDonationOut } from '../models/my-donation-out';
 import { updateMe } from '../fn/moi/update-me';
 import { UpdateMe$Params } from '../fn/moi/update-me';
 
@@ -89,6 +92,41 @@ export class MoiService extends BaseService {
     const resp = this.updateMe$Response(params, context);
     return resp.pipe(
       map((r: StrictHttpResponse<MeOut>): MeOut => r.body)
+    );
+  }
+
+  /** Path part for operation `listMyDonations()` */
+  static readonly ListMyDonationsPath = '/api/v1/me/donations';
+
+  /**
+   * My Donations.
+   *
+   * DON-08 — historique de mes dons (100 derniers).
+   *
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `listMyDonations()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  listMyDonations$Response(params?: ListMyDonations$Params, context?: HttpContext): Observable<StrictHttpResponse<Array<MyDonationOut>>> {
+    const obs = listMyDonations(this.http, this.rootUrl, params, context);
+    return obs;
+  }
+
+  /**
+   * My Donations.
+   *
+   * DON-08 — historique de mes dons (100 derniers).
+   *
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `listMyDonations$Response()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  listMyDonations(params?: ListMyDonations$Params, context?: HttpContext): Observable<Array<MyDonationOut>> {
+    const resp = this.listMyDonations$Response(params, context);
+    return resp.pipe(
+      map((r: StrictHttpResponse<Array<MyDonationOut>>): Array<MyDonationOut> => r.body)
     );
   }
 

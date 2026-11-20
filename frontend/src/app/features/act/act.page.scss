@@ -15,7 +15,16 @@
 }
 .donate h2 { color: #fff; margin: 12px 0 6px; font-size: clamp(28px, 7vw, 36px); }
 .donate p { color: var(--orange-50); }
-.donate-note { margin-top: 10px; font-weight: 700; }
+.btn-light {
+  justify-content: center; gap: 10px; min-height: 56px; font-size: 18px;
+  background: #fff; color: var(--orange-700); box-shadow: 0 8px 20px rgb(80 30 0 / 25%);
+}
+.btn-light ion-icon { font-size: 20px; }
+.transparency-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;
+}
+.transparency-link ion-icon { font-size: 18px; }
 .heart {
   position: absolute; top: 18px; right: 18px;
   display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;

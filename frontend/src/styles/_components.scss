@@ -333,3 +333,17 @@ ion-header.is-scrolled .brand img { transform: scale(0.86); }
   color: var(--ink-2);
 }
 .page-footer strong { color: var(--ink); }
+
+// Bouton occupé : petit cercle qui tourne à la place de l'icône.
+.btn .spinner {
+  width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgb(255 255 255 / 35%);
+  border-top-color: #fff; animation: spin 0.8s linear infinite;
+}
+
+// Chargement : blocs qui scintillent doucement à la place du contenu attendu.
+.shimmer {
+  background: linear-gradient(90deg, var(--line) 0%, var(--bg) 50%, var(--line) 100%);
+  background-size: 200% 100%; animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }

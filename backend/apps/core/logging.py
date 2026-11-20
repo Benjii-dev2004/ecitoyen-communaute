@@ -18,6 +18,10 @@ KNOWN_EVENTS = frozenset(
         "staff.login",
         "ledger.integrity.ok",
         "ledger.integrity.failed",
+        "payment.donation.succeeded",
+        "payment.webhook.rejected",
+        "payment.mock.notify_failed",
+        "payment.reconciliation.mismatch",
     }
 )
 

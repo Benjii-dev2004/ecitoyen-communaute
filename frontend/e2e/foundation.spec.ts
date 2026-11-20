@@ -27,7 +27,9 @@ test('A11.3 — navigation mobile par les cinq onglets', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'La première saison est à venir.' })).toBeVisible();
 
   await tab(page, 'Agir').click();
-  await expect(page.getByText('Aucun don n’est collecté dans cette version.')).toBeVisible();
+  // Visiteur sans quartier : le don commence par le choix d'un quartier (P2).
+  await expect(page.getByRole('link', { name: 'Choisir un quartier' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Voir où va chaque franc' })).toHaveAttribute('href', '/transparence');
 
   await tab(page, 'Moi').click();
   await expect(page.getByRole('radio', { name: 'Français' })).toBeChecked();

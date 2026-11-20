@@ -4,10 +4,12 @@ import { routes } from './app.routes';
 describe('A11.3 — navigation citoyenne', () => {
   it('expose les cinq onglets avec chargement à la demande', () => {
     const tabs = routes.find(route => route.children)?.children?.filter(route => route.loadComponent);
-    expect(tabs?.map(route => route.path)).toEqual(['home','map','act','ranking','me','q/:slug']);
+    expect(tabs?.map(route => route.path)).toEqual([
+      'home','map','act','ranking','me','me/dons','q/:slug','q/:slug/donner','q/:slug/coffre','transparence',
+    ]);
   });
   it('P1 — premier lancement et connexion chargés à la demande', () => {
     const entry = routes.filter(route => route.loadComponent && !route.children).map(route => route.path);
-    expect(entry).toEqual(['welcome','auth/phone','auth/code','auth/name','quartier/choose']);
+    expect(entry).toEqual(['welcome','auth/phone','auth/code','auth/name','quartier/choose','recu/:ref']);
   });
 });

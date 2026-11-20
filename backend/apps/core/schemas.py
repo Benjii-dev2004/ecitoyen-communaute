@@ -28,9 +28,20 @@ class HealthResponse(ApiSchema):
     status: Literal["ok"] = "ok"
 
 
+class DonationConfig(ApiSchema):
+    """DON-04, RG-DON-01 et RG-DON-09 — paramètres des dons utiles avant de payer."""
+
+    min_amount: int
+    max_amount: int
+    suggested_amounts: list[int]
+    tip_suggestions: list[int]
+    simulated: bool
+
+
 class PublicConfig(ApiSchema):
     app_name: str = "eCitoyen Niger"
     default_locale: str = "fr"
     supported_locales: list[str] = ["fr", "ha", "dje"]
     currency: str = "XOF"
     simulated_sms: bool = False
+    donations: DonationConfig

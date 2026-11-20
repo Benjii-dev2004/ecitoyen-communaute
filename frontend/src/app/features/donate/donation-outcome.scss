@@ -1,0 +1,68 @@
+// Fin du parcours P2 : attente, confirmation ou échec ; une colonne centrée, gros boutons.
+:host { display: flex; flex-direction: column; flex: 1; }
+.screen {
+  display: flex; flex-direction: column; flex: 1; text-align: center; padding-top: 8px;
+  animation: page-in 0.35s ease-out both;
+}
+.screen h1 { font-size: clamp(27px, 7vw, 34px); outline: 0; }
+.lead { margin-top: 10px; color: var(--ink-2); font-size: 17px; }
+.hint { margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+.spacer { flex: 1; min-height: 24px; }
+.btn-block { justify-content: center; gap: 10px; min-height: 58px; font-size: 18px; }
+.btn + .btn { margin-top: 10px; }
+.demo {
+  margin-top: 18px; padding: 14px 16px; text-align: left; border-radius: var(--radius-m);
+  background: var(--orange-50); border: 1px dashed var(--orange-300);
+}
+.demo strong { display: flex; align-items: center; gap: 8px; color: var(--orange-700); }
+.demo p { font-size: 15px; color: var(--ink-2); margin: 4px 0 0; }
+
+// Attente : le téléphone vibre doucement, entouré d'ondes.
+.phone-art { position: relative; width: 132px; height: 132px; margin: 6px auto 18px; display: grid; place-items: center; }
+.ring {
+  position: absolute; inset: 14px; border-radius: 50%; border: 2px solid var(--green-300);
+  animation: wave 2.2s ease-out infinite;
+}
+.ring.r2 { animation-delay: 1.1s; }
+@keyframes wave { from { transform: scale(0.7); opacity: 0.9; } to { transform: scale(1.35); opacity: 0; } }
+.device {
+  position: relative; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 24px;
+  background: linear-gradient(145deg, var(--green-500), var(--green-800)); color: #fff; font-size: 38px;
+  box-shadow: 0 14px 30px rgb(8 96 42 / 30%); animation: buzz 2.2s ease-in-out infinite;
+}
+@keyframes buzz {
+  0%, 70%, 100% { transform: rotate(0); }
+  74% { transform: rotate(-7deg); } 78% { transform: rotate(7deg); } 82% { transform: rotate(-5deg); } 86% { transform: rotate(4deg); }
+}
+.waiting-dots {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; margin-top: 18px;
+  color: var(--green-700); font-weight: 700;
+}
+.waiting-dots span {
+  width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: dot 1.2s ease-in-out infinite;
+}
+.waiting-dots span:nth-child(2) { animation-delay: 0.15s; }
+.waiting-dots span:nth-child(3) { animation-delay: 0.3s; margin-right: 6px; }
+@keyframes dot { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-5px); opacity: 1; } }
+.ref { margin-top: 10px; color: var(--ink-2); font-size: 15px; font-variant-numeric: tabular-nums; }
+
+// Confirmation : un cercle se dessine, la coche suit.
+.burst { width: 104px; height: 104px; margin: 4px auto 16px; animation: pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.burst svg { width: 100%; height: 100%; }
+.burst circle {
+  fill: var(--green-50); stroke: var(--green-700); stroke-width: 3;
+  stroke-dasharray: 151; stroke-dashoffset: 151; animation: draw 0.6s ease-out 0.1s forwards;
+}
+.burst path {
+  fill: none; stroke: var(--green-700); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 36; stroke-dashoffset: 36; animation: draw 0.35s ease-out 0.6s forwards;
+}
+.ledger-line {
+  display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 14px 16px; text-align: left;
+  color: var(--ink); text-decoration: none; animation: rise 0.45s ease-out 0.5s both;
+}
+.ledger-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ledger-text span { color: var(--ink-2); font-size: 14px; }
+.ledger-line .go { color: var(--green-700); font-size: 20px; }
+code { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 13px; }
+.icon-tile.big { width: 84px; height: 84px; font-size: 44px; border-radius: 28px; margin: 6px auto 18px; animation: pop 0.45s ease-out both; }

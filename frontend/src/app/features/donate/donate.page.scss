@@ -1,0 +1,93 @@
+// Parcours P2 : comme P1, une action par écran, tenu d'une main, gros boutons (A11.2).
+
+.donate {
+  display: flex; flex-direction: column; min-height: 100%;
+  max-width: 560px; margin: 0 auto; padding: 4px var(--gutter) calc(96px + env(safe-area-inset-bottom));
+}
+.screen {
+  display: flex; flex-direction: column; flex: 1; animation: page-in 0.35s ease-out both;
+}
+.screen h1 { font-size: clamp(27px, 7vw, 34px); outline: 0; }
+.lead { margin-top: 10px; color: var(--ink-2); font-size: 17px; }
+
+.topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.progress { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.progress li {
+  width: 22px; height: 6px; border-radius: 6px; background: var(--line-strong);
+  transition: width 0.35s cubic-bezier(0.3, 1.3, 0.5, 1), background-color 0.3s;
+}
+.progress li.done { background: var(--green-300); }
+.progress li.current { width: 38px; background: var(--green-700); }
+.destination {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin: 6px 0 18px;
+  padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--orange-50); color: var(--orange-700);
+  font-weight: 700; font-size: 15px;
+}
+.destination ion-icon { font-size: 17px; animation: nudge 1.6s ease-in-out 0.4s 2; }
+
+// Éléments du parcours P1 repris ici (le reste des champs est global).
+.back {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px;
+  color: var(--green-700); font-weight: 700; background: none; border: 0; font: inherit; cursor: pointer;
+}
+.back ion-icon { font-size: 20px; }
+.hint { margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+.alert {
+  display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; text-align: left;
+  border-radius: var(--radius-s); background: #fdecec; color: #8e1c1c; font-weight: 600; font-size: 15px;
+  animation: shake 0.4s ease both;
+}
+.alert ion-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.spacer { flex: 1; min-height: 24px; }
+.btn-block { justify-content: center; min-height: 58px; font-size: 18px; }
+.privacy { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+.privacy ion-icon { color: var(--green-700); font-size: 18px; }
+
+// Montants suggérés : quatre grandes tuiles, la choisie se remplit de vert.
+.amounts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+.amount { min-height: 84px; padding: 16px; border-radius: var(--radius-m); }
+.amount strong { font-size: clamp(21px, 6vw, 25px); }
+.other { margin-top: 18px; }
+.suffix { font-weight: 700; color: var(--ink-2); }
+
+// Opérateurs : une ligne par moyen de paiement.
+.methods { display: grid; gap: 10px; margin-top: 20px; }
+.method {
+  display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 46px 12px 14px;
+  border-radius: var(--radius-m);
+}
+.method .tick { top: 50%; margin-top: -12px; right: 14px; }
+.method-text { display: flex; flex-direction: column; min-width: 0; }
+.method-text strong { font-size: 17px; }
+.method-text span { font-size: 14px; color: var(--ink-2); }
+.phone { margin-top: 20px; }
+
+// Options : interrupteurs larges (styles communs), faciles à toucher.
+.options { margin-top: 18px; padding: 6px 16px; display: flex; flex-direction: column; }
+.name { padding: 4px 0 12px; border-bottom: 1px solid var(--line); animation: rise 0.3s ease-out both; }
+.input-box.small { min-height: 50px; }
+.input-box.small input { height: 46px; font-size: 17px; }
+.tips { display: flex; gap: 8px; padding: 0 0 14px; animation: rise 0.3s ease-out both; }
+.tip-chip {
+  flex: 1; min-height: 46px; border-radius: 999px; text-align: center; font-weight: 700; box-shadow: none;
+}
+.tip-chip.on { background: var(--green-700); color: #fff; }
+
+// Récapitulatif : le total débité et ce qui arrive au coffre ressortent.
+.bill { margin: 14px 0 0; padding: 6px 18px; }
+.bill div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px dashed var(--line); }
+.bill div:last-child { border-bottom: 0; }
+.bill dt { color: var(--ink-2); }
+.bill dd { margin: 0; font-size: 17px; white-space: nowrap; }
+.bill .total dt { color: var(--ink); font-weight: 700; }
+.bill .total dd { font-size: 21px; }
+.bill .credited { margin: 0 -18px; padding: 12px 18px; background: var(--green-50); border-radius: 0 0 var(--radius-m) var(--radius-m); }
+.bill .credited dt { color: var(--green-800); font-weight: 600; }
+.bill .credited dd { color: var(--green-800); }
+.pay { gap: 10px; min-height: 60px; font-size: 19px; }
+.pay ion-icon { font-size: 20px; }
+
+.closed { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; text-align: center; align-items: center; }
+.closed p { color: var(--ink-2); }
+.skeleton { margin-top: 16px; display: grid; gap: 14px; }
+.skeleton span { height: 64px; border-radius: var(--radius-m); }

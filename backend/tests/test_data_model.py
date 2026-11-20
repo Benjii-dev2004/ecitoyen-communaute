@@ -101,7 +101,12 @@ def test_b11_scheduled_tasks_exist_but_wait_for_their_step() -> None:
     assert tasks.count() == 14
     # Nettoyage (étape 3) et contrôle du registre (étape 5) ; les autres attendent leur étape.
     enabled = set(tasks.filter(enabled=True).values_list("task", flat=True))
-    assert enabled == {"apps.core.tasks.cleanup", "apps.transparency.tasks.daily_integrity_check"}
+    assert enabled == {
+        "apps.core.tasks.cleanup",
+        "apps.transparency.tasks.daily_integrity_check",
+        "apps.payments.tasks.check_pending_donations",
+        "apps.payments.tasks.reconcile",
+    }
     nightly = tasks.get(name="Contrôle d'intégrité et empreinte du jour")
     assert nightly.crontab is not None
     assert (nightly.crontab.minute, nightly.crontab.hour) == ("5", "0")

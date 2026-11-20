@@ -142,6 +142,11 @@ STORAGES = {
 JWT_SECRET = env("JWT_SECRET")
 OTP_PEPPER = env("OTP_PEPPER")
 PAYMENT_PROVIDER = env("PAYMENT_PROVIDER", default="mock")
+# Simulateur de paiement (B6.1) : délai avant la réponse, en secondes.
+PAYMENT_MOCK_DELAY_SECONDS = env.int("PAYMENT_MOCK_DELAY_SECONDS", default=5)
+# Adresses publiques : liens des reçus (SMS) et adresse de notification des paiements.
+APP_URL = env("APP_URL", default="http://localhost:4200").rstrip("/")
+API_URL = env("API_URL", default="http://127.0.0.1:8000").rstrip("/")
 SMS_PROVIDER = env("SMS_PROVIDER", default="mock")
 PUSH_PROVIDER = env("PUSH_PROVIDER", default="mock")
 # Les adaptateurs réels sont livrés à l'étape 15 ; aucun appel externe implicite.

@@ -1,7 +1,7 @@
 import { DOCUMENT, Injectable, NgZone, inject } from '@angular/core';
 
 /** Éléments qui reçoivent l'onde de toucher : boutons, lignes d'action, choix. */
-const PRESSABLE = '.btn, .press, .row.action, .option, .locate-me, .segmented label';
+const PRESSABLE = '.btn, .press, .choice, .row.action, .option, .locate-me, .segmented label';
 const RIPPLE_MS = 550;
 
 /**

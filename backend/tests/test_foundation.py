@@ -28,6 +28,7 @@ from config.api import (
 )
 
 
+@pytest.mark.django_db
 def test_b10_public_contract_has_no_personal_data(client: Client) -> None:
     response = client.get("/api/v1/config/public")
     assert response.status_code == 200
@@ -37,6 +38,13 @@ def test_b10_public_contract_has_no_personal_data(client: Client) -> None:
         "supportedLocales": ["fr", "ha", "dje"],
         "currency": "XOF",
         "simulatedSms": False,
+        "donations": {
+            "minAmount": 100,
+            "maxAmount": 1_000_000,
+            "suggestedAmounts": [500, 1000, 2000, 5000],
+            "tipSuggestions": [100, 200, 500],
+            "simulated": True,
+        },
     }
 
 
@@ -190,6 +198,17 @@ def test_b10_all_foundation_routes_have_named_operations() -> None:
         "vouchNeighbour",
         "followQuartier",
         "unfollowQuartier",
+        "createDonation",
+        "getDonationStatus",
+        "getDonationReceipt",
+        "estimateFees",
+        "receivePaymentWebhook",
+        "listMyDonations",
+        "getQuartierLedger",
+        "getProjectLedger",
+        "getTransparencySummary",
+        "listDailyDigests",
+        "getQuartierTrust",
     }
 
 

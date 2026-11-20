@@ -3,10 +3,11 @@ from django.utils.translation import gettext as _
 from ninja import Router
 
 from apps.notifications.sms import outbox_available
+from apps.payments.services import donation_settings
 
 from . import services
 from .errors import error_response
-from .schemas import ErrorResponse, HealthResponse, PublicConfig
+from .schemas import DonationConfig, ErrorResponse, HealthResponse, PublicConfig
 
 router = Router(tags=["Socle"])
 
@@ -42,4 +43,7 @@ def public_config(request: HttpRequest) -> PublicConfig:
 
     `simulatedSms` signale un serveur de développement aux SMS simulés (DEC-044).
     """
-    return PublicConfig(simulated_sms=outbox_available())
+    return PublicConfig(
+        simulated_sms=outbox_available(),
+        donations=DonationConfig.model_validate(donation_settings()),
+    )

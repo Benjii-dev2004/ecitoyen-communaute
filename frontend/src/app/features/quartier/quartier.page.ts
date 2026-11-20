@@ -5,7 +5,7 @@ import { IonContent, IonHeader, IonIcon } from '@ionic/angular/standalone';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
 import {
-  alertCircle, checkmarkCircle, heart, heartOutline, homeOutline, lockClosedOutline, mapOutline,
+  alertCircle, arrowForward, checkmarkCircle, heart, heartOutline, homeOutline, lockClosedOutline, mapOutline,
   peopleOutline, podiumOutline, shieldCheckmarkOutline, snowOutline, walletOutline,
 } from 'ionicons/icons';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
@@ -69,11 +69,11 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
             }
 
             <section class="stats reveal" style="--d: 80ms">
-              <div class="stat card wide">
+              <a class="stat card wide press fund-link" [routerLink]="['/q', q.slug, 'coffre']" [attr.aria-label]="t('seeCoffre')">
                 <span class="icon-tile sm orange"><ion-icon name="wallet-outline" aria-hidden="true" /></span>
                 <strong class="num" [appCountUp]="q.fundBalance" countFormat="fcfa"></strong>
-                <span>{{ t('fund') }}</span>
-              </div>
+                <span class="fund-label">{{ t('fund') }}<span class="see">{{ t('seeLedger') }}<ion-icon name="arrow-forward" aria-hidden="true" /></span></span>
+              </a>
               <div class="stat card">
                 <span class="icon-tile sm"><ion-icon name="people-outline" aria-hidden="true" /></span>
                 <strong class="num" [appCountUp]="q.memberCount"></strong>
@@ -92,6 +92,11 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
             </section>
 
             <section class="actions reveal" style="--d: 120ms">
+              @if (q.acceptsDonations) {
+                <a class="btn btn-accent btn-block donate" [routerLink]="['/q', q.slug, 'donner']">
+                  <ion-icon name="heart" aria-hidden="true" />{{ t('donate') }}
+                </a>
+              }
               @if (isMine()) {
                 @if (!verified()) {
                   <a class="btn btn-soft btn-block" routerLink="/me">
@@ -118,10 +123,12 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
               }
             </section>
 
-            <p class="info-strip reveal" style="--d: 160ms">
-              <ion-icon [name]="q.acceptsDonations ? 'wallet-outline' : 'lock-closed-outline'" aria-hidden="true" />
-              <span>{{ q.acceptsDonations ? t('donationsSoon') : t('constitutionText') }}</span>
-            </p>
+            @if (!q.acceptsDonations) {
+              <p class="info-strip reveal" style="--d: 160ms">
+                <ion-icon name="lock-closed-outline" aria-hidden="true" />
+                <span>{{ t('constitutionText') }}</span>
+              </p>
+            }
 
             <section class="card team reveal" style="--d: 200ms">
               <h2>{{ t('teamTitle') }}</h2>
@@ -204,7 +211,7 @@ export class QuartierPage {
 
   constructor() {
     addIcons({
-      alertCircle, checkmarkCircle, heart, heartOutline, homeOutline, lockClosedOutline, mapOutline, peopleOutline,
+      alertCircle, arrowForward, checkmarkCircle, heart, heartOutline, homeOutline, lockClosedOutline, mapOutline, peopleOutline,
       podiumOutline, shieldCheckmarkOutline, snowOutline, walletOutline,
     });
   }

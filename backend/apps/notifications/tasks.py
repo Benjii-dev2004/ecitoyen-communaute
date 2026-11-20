@@ -53,3 +53,28 @@ def send_otp_sms(self: Any, sms_id: str, otp_id: str) -> str:
     sms.save(update_fields=["status", "provider_ref", "error", "sent_at"])
     logger.info("sms.sent")
     return "sent"
+
+
+@shared_task(  # type: ignore[untyped-decorator]
+    name="notifications.send_sms", bind=True, max_retries=2, default_retry_delay=10
+)
+def send_sms(self: Any, sms_id: str) -> str:
+    """Envoie un SMS sans secret enregistré par `queue_sms` ; idempotente."""
+    sms = SmsMessage.objects.filter(pk=sms_id).first()
+    if sms is None or sms.status == SmsMessage.Status.SENT:
+        return "skipped"
+    try:
+        reference = get_sms_provider().send(sms.to_phone, sms.body)
+    except Exception as exc:
+        _fail(sms, "PROVIDER_ERROR")
+        logger.warning("sms.failed")
+        if self.request.retries < self.max_retries:
+            raise self.retry(exc=exc) from None
+        return "failed"
+    sms.status = SmsMessage.Status.SENT
+    sms.provider_ref = reference
+    sms.error = ""
+    sms.sent_at = timezone.now()
+    sms.save(update_fields=["status", "provider_ref", "error", "sent_at"])
+    logger.info("sms.sent")
+    return "sent"

@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { IonIcon } from '@ionic/angular/standalone';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { arrowForward, locationOutline, peopleOutline, podiumOutline, walletOutline } from 'ionicons/icons';
+import { arrowForward, heart, locationOutline, peopleOutline, podiumOutline, walletOutline } from 'ionicons/icons';
 import { catchError, of, switchMap } from 'rxjs';
 import { QuartierDetail } from '../../api/models/quartier-detail';
 import { QuartiersService } from '../../api/services/quartiers.service';
@@ -26,7 +26,8 @@ import { CountUp } from '../../shared/count-up';
     .figure strong { font-size: clamp(18px, 5vw, 24px); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .figure span { color: var(--ink-2); font-size: 14px; }
     .figure.fund ion-icon { color: var(--orange-700); }
-    .btn { justify-self: start; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    .buttons .btn { gap: 8px; }
     .invite { display: flex; gap: 14px; align-items: center; padding: 18px 20px; }
     .invite div { flex: 1; }
     .invite p { color: var(--ink-2); margin-top: 4px; }
@@ -55,9 +56,16 @@ import { CountUp } from '../../shared/count-up';
                 <span>{{ t('rank') }}</span>
               </div>
             </div>
-            <a class="btn btn-primary" [routerLink]="['/q', q.slug]">
-              {{ t('open') }}<span class="chip-icon"><ion-icon name="arrow-forward" aria-hidden="true" /></span>
-            </a>
+            <div class="buttons">
+              @if (q.acceptsDonations) {
+                <a class="btn btn-accent" [routerLink]="['/q', q.slug, 'donner']">
+                  <ion-icon name="heart" aria-hidden="true" />{{ t('donate') }}
+                </a>
+              }
+              <a class="btn btn-primary" [routerLink]="['/q', q.slug]">
+                {{ t('open') }}<span class="chip-icon"><ion-icon name="arrow-forward" aria-hidden="true" /></span>
+              </a>
+            </div>
           </section>
         } @else if (!user.membership) {
           <section class="invite card">
@@ -84,6 +92,6 @@ export class MyQuartier {
   );
 
   constructor() {
-    addIcons({ arrowForward, locationOutline, peopleOutline, podiumOutline, walletOutline });
+    addIcons({ arrowForward, heart, locationOutline, peopleOutline, podiumOutline, walletOutline });
   }
 }

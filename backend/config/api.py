@@ -14,6 +14,8 @@ from apps.core.api import router
 from apps.core.errors import ApiError, api_error_response, error_response
 from apps.geo.api import router as geo_router
 from apps.notifications.api import router as dev_router
+from apps.payments.api import router as payments_router
+from apps.transparency.api import router as transparency_router
 from apps.users.api import me_router
 from apps.users.api import router as auth_router
 
@@ -79,4 +81,6 @@ api.add_router("", auth_router)
 api.add_router("", me_router)
 api.add_router("", geo_router)
 api.add_router("", membership_router)
+api.add_router("", payments_router)
+api.add_router("", transparency_router)
 api.add_router("", dev_router)

@@ -91,6 +91,24 @@ seulement si `DEBUG` est vrai). Les numéros de démonstration (+227 00…) fonc
 Au premier lancement, l'application montre le choix de la langue et trois écrans de présentation.
 Pour les revoir, effacer les données du site dans le navigateur.
 
+## Faire un don simulé
+
+Les paiements sont **simulés** en développement (`PAYMENT_PROVIDER=mock`) : aucune somme n'est
+débitée. Il faut `backend`, `worker` et `beat` lancés. Sur la page d'un quartier ouvert, « Donner au
+coffre » ouvre le parcours P2 : montant, opérateur et numéro, options et récapitulatif, puis
+« Payer ». Après `PAYMENT_MOCK_DELAY_SECONDS` secondes (5 par défaut), le worker envoie la
+notification signée du simulateur ; le serveur vérifie le statut auprès du simulateur, inscrit le
+don au registre et envoie le reçu par SMS simulé. Pour essayer les autres cas :
+
+- un total débité qui se termine par **13** échoue ;
+- un total débité qui se termine par **99** ne reçoit jamais de réponse : le don passe « expiré »
+  au bout de 30 minutes (tâche `check_pending_donations`).
+
+Le coffre et son registre public sont sur `/q/<quartier>/coffre`, les totaux et les empreintes
+quotidiennes sur `/transparence`, le reçu sur `/recu/<référence>`. Le remboursement est une action
+du back-office (administrateurs seulement, motif obligatoire) ; la réconciliation tourne chaque
+nuit et ses rapports y sont consultables.
+
 ## Importer les quartiers réels
 
 Le fichier CSV du porteur du projet (B21) contient, par ligne : région, commune, quartier, latitude
@@ -163,11 +181,14 @@ doit republier les ports.
   parrainage, suivis, ouverture et gel, `import_quartiers`.
 - Registre (étape 5) : contrôle d'intégrité complet, empreinte quotidienne publiée, alerte des
   administrateurs, écritures simultanées testées, commande `verify_ledger`.
+- Dons et transparence (étape 6) : couche de paiement et simulateur, dons vérifiés auprès de
+  l'agrégateur, expiration, reçus SMS et en ligne, remboursement, réconciliation ; parcours P2,
+  pages Coffre, Transparence, Reçu et « Mes dons ».
 - Ionic 8 / Angular standalone : premier lancement (P1), Accueil, Carte, Agir, Classement, Moi ;
   thème A11.1 et langue mémorisée.
 - Catalogues Transloco fr/ha/dje. **Haoussa et zarma : textes français de repli**, traduction native à fournir et relire.
 
-Les pages métiers sont des états de préparation, sans chiffres fictifs ni collecte d'argent.
+Les autres actions (séances, signalements, dépenses, votes) sont annoncées sans être encore actives.
 Le back-office exige la double authentification ; `ADMIN_ENABLED=false` le retire.
 Le socle n'est pas un déploiement de production. Voir [les décisions](docs/decisions.md)
 et [la revue de l'étape 5](docs/revue-etape-5.md) pour les limites et résultats de vérification.

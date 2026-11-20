@@ -6,4 +6,6 @@ export { AuthentificationService } from './services/authentification.service';
 export { MoiService } from './services/moi.service';
 export { QuartiersService } from './services/quartiers.service';
 export { AdhesionService } from './services/adhesion.service';
+export { DonsService } from './services/dons.service';
+export { TransparenceService } from './services/transparence.service';
 export { DeveloppementService } from './services/developpement.service';

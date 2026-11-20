@@ -28,6 +28,29 @@ export function formatDate(value: string | Date): string {
   }).format(date);
 }
 
+/** Montant signé du registre : « + 1 000 FCFA » ou « − 500 FCFA » (vrai signe moins). */
+export function formatSignedFcfa(amount: number): string {
+  return `${amount < 0 ? '−' : '+'} ${formatFcfa(Math.abs(amount))}`;
+}
+
+/** Empreinte abrégée pour l'écran : début et fin ; la valeur entière reste copiable. */
+export function shortHash(hash: string): string {
+  return hash.length > 14 ? `${hash.slice(0, 8)}…${hash.slice(-6)}` : hash;
+}
+
+/** B15 — date et heure « jj/mm/aaaa hh:mm » en heure de Niamey. */
+export function formatDateTime(value: string | Date): string {
+  const date = typeof value === 'string' ? new Date(value) : value;
+  return new Intl.DateTimeFormat('fr-FR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Africa/Niamey',
+  }).format(date);
+}
+
 @Pipe({ name: 'fcfa' })
 export class FcfaPipe implements PipeTransform {
   transform(value: number | null | undefined): string {
@@ -46,5 +69,26 @@ export class CountPipe implements PipeTransform {
 export class NiameyDatePipe implements PipeTransform {
   transform(value: string | null | undefined): string {
     return value ? formatDate(value) : '';
+  }
+}
+
+@Pipe({ name: 'signedFcfa' })
+export class SignedFcfaPipe implements PipeTransform {
+  transform(value: number | null | undefined): string {
+    return formatSignedFcfa(value ?? 0);
+  }
+}
+
+@Pipe({ name: 'niameyDateTime' })
+export class NiameyDateTimePipe implements PipeTransform {
+  transform(value: string | null | undefined): string {
+    return value ? formatDateTime(value) : '';
+  }
+}
+
+@Pipe({ name: 'shortHash' })
+export class ShortHashPipe implements PipeTransform {
+  transform(value: string | null | undefined): string {
+    return shortHash(value ?? '');
   }
 }
