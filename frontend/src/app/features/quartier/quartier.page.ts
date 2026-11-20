@@ -15,7 +15,8 @@ import { QuartiersService } from '../../api/services/quartiers.service';
 import { apiFailure } from '../../core/entry';
 import { SessionStore } from '../../core/session';
 import { Toaster } from '../../core/toaster';
-import { CountPipe, FcfaPipe, NiameyDatePipe } from '../../shared/format';
+import { CountUp } from '../../shared/count-up';
+import { NiameyDatePipe } from '../../shared/format';
 import { PageChrome } from '../../shared/page-chrome';
 import { TopBar } from '../../shared/top-bar';
 
@@ -25,8 +26,7 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
 @Component({
   selector: 'app-quartier',
   imports: [
-    IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, FcfaPipe, CountPipe,
-    NiameyDatePipe,
+    IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, NiameyDatePipe, CountUp,
   ],
   styleUrl: './quartier.page.scss',
   template: `
@@ -71,12 +71,12 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
             <section class="stats reveal" style="--d: 80ms">
               <div class="stat card wide">
                 <span class="icon-tile sm orange"><ion-icon name="wallet-outline" aria-hidden="true" /></span>
-                <strong class="num">{{ q.fundBalance | fcfa }}</strong>
+                <strong class="num" [appCountUp]="q.fundBalance" countFormat="fcfa"></strong>
                 <span>{{ t('fund') }}</span>
               </div>
               <div class="stat card">
                 <span class="icon-tile sm"><ion-icon name="people-outline" aria-hidden="true" /></span>
-                <strong class="num">{{ q.memberCount | count }}</strong>
+                <strong class="num" [appCountUp]="q.memberCount"></strong>
                 <span>{{ t('members', { verified: q.verifiedMemberCount }) }}</span>
               </div>
               <div class="stat card">

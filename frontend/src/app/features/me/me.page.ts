@@ -12,12 +12,13 @@ import { Toaster } from '../../core/toaster';
 import { PageChrome } from '../../shared/page-chrome';
 import { TopBar } from '../../shared/top-bar';
 import { LanguagePicker } from '../../shared/language-picker';
+import { CountUp } from '../../shared/count-up';
 import { Residence } from './residence';
 
 /** Moi (A11.3, AUTH-03) : profil, points, badges et langue ; invitation à s'inscrire sinon. */
 @Component({
   selector: 'app-me',
-  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, LanguagePicker, Residence],
+  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, LanguagePicker, Residence, CountUp],
   styleUrl: './me.page.scss',
   template: `
     <ion-header class="ion-no-border"><app-top-bar /></ion-header>
@@ -48,12 +49,12 @@ import { Residence } from './residence';
           <section class="stats reveal" style="--d: 200ms">
             <div class="stat card">
               <span class="icon-tile sm orange"><ion-icon name="sparkles-outline" aria-hidden="true" /></span>
-              <strong class="num">{{ user.points }}</strong>
+              <strong class="num" [appCountUp]="user.points"></strong>
               <span>{{ t('pointsLabel') }}</span>
             </div>
             <div class="stat card">
               <span class="icon-tile sm amber"><ion-icon name="ribbon-outline" aria-hidden="true" /></span>
-              <strong class="num">{{ user.badges.length }}</strong>
+              <strong class="num" [appCountUp]="user.badges.length"></strong>
               <span>{{ t('badgesLabel') }}</span>
             </div>
           </section>

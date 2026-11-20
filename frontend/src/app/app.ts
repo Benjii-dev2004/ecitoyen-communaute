@@ -4,6 +4,7 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { TranslocoService } from '@jsverse/transloco';
 import { catchError, filter, forkJoin, of, take } from 'rxjs';
 import { hideSplash } from './core/splash';
+import { PressFeedback } from './core/press-feedback';
 import { Toast } from './shared/toast';
 
 @Component({
@@ -15,6 +16,8 @@ export class App {
   constructor() {
     const router = inject(Router);
     const transloco = inject(TranslocoService);
+    // Onde au toucher sur tous les boutons (A11.2).
+    inject(PressFeedback).start();
     // L'écran de chargement part quand la première page et ses textes sont prêts.
     forkJoin([
       router.events.pipe(

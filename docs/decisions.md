@@ -167,3 +167,11 @@ Points ouverts de l'étape 4 :
 - La fiche « adhésion » du back-office permet encore de changer le quartier et le rôle à la main ; la désignation des rôles (avec ses règles et l'audit) est livrée à l'étape 13.
 - L'extension `unaccent` exige le droit de création d'extension sur la base de production (étape 15).
 - Politique d'usage des tuiles OpenStreetMap en production (DEC-065).
+
+## Finitions de l'interface — 20 novembre 2026
+
+| ID | Sujet | Choix et raison |
+| --- | --- | --- |
+| DEC-068 | Carrousel de bienvenue | Défilement horizontal aimanté natif (CSS scroll-snap) : l'écran suit le doigt, sans bibliothèque. Chaque écran a son illustration animée (coffre et pièces, registre et loupe, podium et trophée), dessinée pour le projet. L'illustration part cachée et s'anime dès que son écran est visible à 20 %, une seule fois : jamais d'état final affiché trop tôt, donc pas de clignotement au glissement (défaut signalé par le porteur, couvert par un test Playwright). Les écrans hors champ sont retirés de la lecture d'écran (`inert`). |
+| DEC-069 | Retour au toucher | Une onde douce part du doigt sur tous les boutons, lignes d'action et choix, posée par un seul service global (aucun gabarit modifié), en écoute passive hors détection de changements. Boutons en léger relief (dégradé, reflet, ombre colorée), tuiles d'icônes dégradées, icônes pleines pour l'onglet actif, chiffres importants qui défilent jusqu'à leur valeur. Tout est désactivé si l'appareil demande moins d'animations. |
+| DEC-070 | Tests Playwright en local | Trois navigateurs en parallèle en local (fichiers sous `/mnt/c` dans WSL) : à six, la machine saturée provoquait de faux échecs de lenteur. L'intégration continue garde son réglage. |

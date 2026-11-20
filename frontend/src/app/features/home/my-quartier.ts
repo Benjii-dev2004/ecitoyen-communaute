@@ -9,12 +9,12 @@ import { catchError, of, switchMap } from 'rxjs';
 import { QuartierDetail } from '../../api/models/quartier-detail';
 import { QuartiersService } from '../../api/services/quartiers.service';
 import { SessionStore } from '../../core/session';
-import { CountPipe, FcfaPipe } from '../../shared/format';
+import { CountUp } from '../../shared/count-up';
 
 /** A11.3 — Accueil : « Mon quartier en résumé » (coffre, membres, rang), ou l'invitation à le choisir. */
 @Component({
   selector: 'app-my-quartier',
-  imports: [IonIcon, RouterLink, TranslocoDirective, FcfaPipe, CountPipe],
+  imports: [IonIcon, RouterLink, TranslocoDirective, CountUp],
   styles: `
     :host { display: block; }
     .mine, .invite { margin: 12px 0 16px; }
@@ -43,11 +43,11 @@ import { CountPipe, FcfaPipe } from '../../shared/format';
             <div class="figures">
               <div class="figure fund">
                 <ion-icon name="wallet-outline" aria-hidden="true" />
-                <strong>{{ q.fundBalance | fcfa }}</strong><span>{{ t('fund') }}</span>
+                <strong [appCountUp]="q.fundBalance" countFormat="fcfa"></strong><span>{{ t('fund') }}</span>
               </div>
               <div class="figure">
                 <ion-icon name="people-outline" aria-hidden="true" />
-                <strong>{{ q.memberCount | count }}</strong><span>{{ t('members') }}</span>
+                <strong [appCountUp]="q.memberCount"></strong><span>{{ t('members') }}</span>
               </div>
               <div class="figure">
                 <ion-icon name="podium-outline" aria-hidden="true" />

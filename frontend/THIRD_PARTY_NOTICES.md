@@ -16,7 +16,7 @@ réécrites aux couleurs de la charte (A11.1), avec des zones tactiles de 44 px 
 
 Le logo (`public/logo.svg`, `public/brand.svg` et l'écran de chargement) est le logo officiel fourni
 par le porteur du projet, vectorisé. Les illustrations (`public/neighborhood.svg`, `public/crafts.svg`,
-plan de la carte, podium) sont créées pour le projet. Les icônes sont des Ionicons (MIT), la police est Inter (SIL OFL 1.1),
+écrans de présentation, podium) sont créées pour le projet. Les icônes sont des Ionicons (MIT), la police est Inter (SIL OFL 1.1),
 toutes deux déjà prévues par la spécification.
 
 ## Licence MIT des éléments Uiverse

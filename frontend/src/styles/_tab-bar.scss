@@ -35,10 +35,13 @@ ion-tab-button ion-icon {
 ion-tab-button:active ion-icon { transform: scale(0.88); }
 ion-tab-bar { user-select: none; -webkit-user-select: none; }
 ion-tab-button.tab-selected ion-icon {
-  background: var(--green-100);
+  background: linear-gradient(145deg, var(--green-50) 0%, var(--green-100) 100%);
   color: var(--green-800);
-  animation: tab-pill 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%);
+  animation: tab-pill 0.36s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
+ion-tab-button ion-label { transition: color 0.2s ease, transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1); }
+ion-tab-button.tab-selected:not(.action-tab) ion-label { transform: translateY(-1px); }
 @keyframes tab-pill {
   from { background-color: transparent; transform: scaleX(0.55); }
   to { transform: none; }

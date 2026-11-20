@@ -270,7 +270,8 @@
     },
     "signup": "Créer mon compte",
     "explore": "Découvrir d’abord",
-    "signupNote": "Un numéro de téléphone suffit : pas de mot de passe."
+    "signupNote": "Un numéro de téléphone suffit : pas de mot de passe.",
+    "step": "{{ current }} sur {{ total }}"
   },
   "auth": {
     "back": "Retour",

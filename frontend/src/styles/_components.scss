@@ -93,7 +93,8 @@ ion-header.is-scrolled .brand img { transform: scale(0.86); }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .section-head p { color: var(--ink-2); margin-top: 8px; }
 
-// Boutons — forme « pilule avec pastille d'icône » adaptée d'Uiverse (elijahgummer, MIT)
+// Boutons — forme « pilule avec pastille d'icône » adaptée d'Uiverse (elijahgummer, MIT).
+// Relief doux : léger dégradé, reflet en haut, ombre colorée ; enfoncement net au toucher.
 .btn {
   position: relative;
   display: inline-flex;
@@ -105,12 +106,17 @@ ion-header.is-scrolled .brand img { transform: scale(0.86); }
   border: 0;
   border-radius: 999px;
   font: 700 16px/1.2 var(--ion-font-family);
+  letter-spacing: -0.005em;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.2s ease, background-color 0.2s ease,
+    filter 0.2s ease;
 }
-.btn:active { transform: scale(0.97); transition-duration: 0.08s; }
+.btn:active { transform: scale(0.965); transition-duration: 0.08s; }
+.btn:disabled, .btn[aria-disabled='true'] { opacity: 0.55; pointer-events: none; box-shadow: none; }
 .btn .chip-icon {
   display: grid;
   place-items: center;
@@ -119,25 +125,60 @@ ion-header.is-scrolled .brand img { transform: scale(0.86); }
   border-radius: 50%;
   font-size: 20px;
   flex-shrink: 0;
-  transition: transform 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
-.btn-accent { background: var(--orange-700); color: #fff; box-shadow: var(--shadow-orange); }
-.btn-accent .chip-icon { background: rgb(255 255 255 / 18%); }
-.btn-primary { background: var(--green-700); color: #fff; box-shadow: 0 10px 22px rgb(11 122 52 / 28%); }
-.btn-primary .chip-icon { background: rgb(255 255 255 / 16%); }
+.btn > ion-icon { font-size: 21px; flex-shrink: 0; }
+.btn-accent {
+  background: linear-gradient(180deg, #ef7a26 0%, var(--orange-700) 62%, #a8490a 100%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%), var(--shadow-orange);
+}
+.btn-accent .chip-icon { background: rgb(255 255 255 / 20%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%); }
+.btn-primary {
+  background: linear-gradient(180deg, #17944b 0%, var(--green-700) 58%, #096a2c 100%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%), 0 10px 22px rgb(11 122 52 / 28%);
+}
+.btn-primary .chip-icon { background: rgb(255 255 255 / 18%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%); }
+.btn-primary:active, .btn-accent:active { box-shadow: inset 0 2px 6px rgb(0 0 0 / 18%); }
 .btn-ghost { background: transparent; color: #fff; padding: 6px 18px; border: 1.5px solid rgb(255 255 255 / 35%); }
-.btn-soft { background: var(--surface); color: var(--green-700); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+.btn-soft {
+  background: linear-gradient(180deg, #fff 0%, #f7faf8 100%);
+  color: var(--green-700);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 #fff, var(--shadow-1);
+}
 .btn-soft .chip-icon { background: var(--green-50); }
+.btn-soft:active { background: var(--green-50); }
 .btn-block { width: 100%; justify-content: space-between; }
-.btn:active .chip-icon { transform: translateX(3px); }
+.btn:active .chip-icon { transform: translateX(4px); }
 // Survol réservé aux souris : sur écran tactile, il resterait « collé » après le toucher.
 @media (hover: hover) {
-  .btn:hover .chip-icon { transform: translateX(3px); }
-  .btn-accent:hover { background: #a54a09; }
-  .btn-primary:hover { background: var(--green-800); }
+  .btn:hover .chip-icon { transform: translateX(4px); }
+  .btn-accent:hover, .btn-primary:hover { filter: brightness(1.06) saturate(1.05); }
   .btn-ghost:hover { background: rgb(255 255 255 / 8%); }
   .btn-soft:hover { border-color: var(--green-200); }
 }
+
+// Onde au toucher (PressFeedback) : part du doigt, s'efface en 0,55 s.
+.press-host { position: relative; overflow: hidden; isolation: isolate; }
+.press-ink {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0);
+  animation: press-ink 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes press-ink {
+  0% { transform: scale(0); opacity: 0.2; }
+  60% { opacity: 0.14; }
+  100% { transform: scale(1); opacity: 0; }
+}
+// Éléments touchables autres que les boutons : léger enfoncement.
+.press, .row.action, .option { transition: transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.18s ease; }
+.press:active, .row.action:active, .option:active { transform: scale(0.985); }
 
 // Pastilles
 .pill {
@@ -173,14 +214,26 @@ ion-header.is-scrolled .brand img { transform: scale(0.86); }
   border-radius: 16px;
   font-size: 26px;
   flex-shrink: 0;
-  background: var(--green-50);
+  background: linear-gradient(145deg, #f3fbf6 0%, var(--green-100) 100%);
   color: var(--green-700);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%), inset 0 -1px 0 rgb(16 40 24 / 5%), 0 2px 6px rgb(16 40 24 / 6%);
 }
+.icon-tile ion-icon { filter: drop-shadow(0 1px 0 rgb(255 255 255 / 60%)); }
 .icon-tile.sm { width: 44px; height: 44px; font-size: 22px; border-radius: 14px; }
-.icon-tile.orange { background: var(--orange-50); color: var(--orange-700); }
-.icon-tile.blue { background: #e8f1fb; color: var(--info); }
-.icon-tile.amber { background: #fdf3e1; color: #a85c04; }
-.icon-tile.ink { background: #edf0f2; color: var(--ink); }
+.icon-tile.orange { background: linear-gradient(145deg, #fff7f0 0%, var(--orange-100) 100%); color: var(--orange-700); }
+.icon-tile.blue { background: linear-gradient(145deg, #f2f7fd 0%, #d6e6f8 100%); color: var(--info); }
+.icon-tile.amber { background: linear-gradient(145deg, #fffaf0 0%, #f9e4bd 100%); color: #a85c04; }
+.icon-tile.ink { background: linear-gradient(145deg, #f6f8f9 0%, #e1e6e9 100%); color: var(--ink); }
+// Une ligne ou une carte touchée fait réagir son icône.
+.row.action:active .icon-tile, .press:active .icon-tile, .card.press:active .icon-tile {
+  transform: scale(0.92) rotate(-4deg);
+}
+.icon-tile { transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1); }
+@media (hover: hover) {
+  .row.action:hover .icon-tile, .card.press:hover .icon-tile { transform: translateY(-2px) rotate(-3deg); }
+  .card.press:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+}
+.card.press { transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.25s ease; }
 
 // Bandeau dégradé vert « Sahel »
 .sahel {
