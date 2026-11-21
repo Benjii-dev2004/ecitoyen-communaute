@@ -1890,6 +1890,1092 @@
         ]
       }
     },
+    "/api/v1/quartiers/{quartier_id}/projects": {
+      "get": {
+        "operationId": "listQuartierProjects",
+        "summary": "List Projects",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quartier_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Quartier Id",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectPageOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "PRJ-03 — projets du quartier, du plus récent au plus ancien ; brouillons pour l'équipe.",
+        "tags": [
+          "Projets"
+        ]
+      }
+    },
+    "/api/v1/projects/{ref}": {
+      "get": {
+        "operationId": "getProject",
+        "summary": "Get Project",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ref",
+            "schema": {
+              "title": "Ref",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "PRJ-03 — page projet (`ref` = adresse courte) : budget, progression, photos, allocations\net actions permises.",
+        "tags": [
+          "Projets"
+        ]
+      },
+      "patch": {
+        "operationId": "updateProject",
+        "summary": "Update Project",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ref",
+            "schema": {
+              "title": "Ref",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "Modifier le brouillon (`ref` = identifiant) ; une ligne de budget changée met à jour\nl'objectif (CA-PRJ-01). Même chemin que la lecture par adresse courte (B10).",
+        "tags": [
+          "Projets"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectPatchIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects": {
+      "post": {
+        "operationId": "createProject",
+        "summary": "Create Project",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "PRJ-01 — un animateur crée un brouillon dans son quartier ; objectif = budget (RG-PRJ-01).",
+        "tags": [
+          "Projets"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/submit": {
+      "post": {
+        "operationId": "submitProject",
+        "summary": "Submit Project",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "PRJ-02 — soumettre : vote si l'objectif atteint le seuil (RG-PRJ-02), sinon collecte.",
+        "tags": [
+          "Projets"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/start": {
+      "post": {
+        "operationId": "startProject",
+        "summary": "Start Project",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "PRJ-02 — en collecte → en cours.",
+        "tags": [
+          "Projets"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/complete": {
+      "post": {
+        "operationId": "completeProject",
+        "summary": "Complete Project",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "PRJ-05 — terminer avec 2 photos « après » ; le reliquat retourne au coffre (CA-PRJ-02).",
+        "tags": [
+          "Projets"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/cancel": {
+      "post": {
+        "operationId": "cancelProject",
+        "summary": "Cancel Project",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "RG-PRJ-06 — l'animateur demande (motif) ; un trésorier confirme (reliquat au coffre).",
+        "tags": [
+          "Projets"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/allocations": {
+      "post": {
+        "operationId": "requestAllocation",
+        "summary": "Request Allocation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllocationOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "PRJ-04 — un trésorier demande une allocation du coffre vers le projet.",
+        "tags": [
+          "Projets"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AllocationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/allocations/{allocation_id}/decision": {
+      "post": {
+        "operationId": "decideAllocation",
+        "summary": "Decide Allocation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "allocation_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Allocation Id",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllocationOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "RG-PRJ-04 — un second trésorier décide, avec le jeton d'action reçu par code SMS.",
+        "tags": [
+          "Projets"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AllocationDecisionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/media/uploads": {
+      "post": {
+        "operationId": "requestMediaUpload",
+        "summary": "Request Upload",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "B16 étape 1 — droits vérifiés selon l'entité visée ; envoi direct vers l'espace privé.",
+        "tags": [
+          "Médias"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/media/{media_id}/confirm": {
+      "post": {
+        "operationId": "confirmMediaUpload",
+        "summary": "Confirm",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "media_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Media Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "B16 étape 2 — propriétaire seulement ; l'heure de réception est celle du serveur.",
+        "tags": [
+          "Médias"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/media/{media_id}": {
+      "get": {
+        "operationId": "getMedia",
+        "summary": "Get Media",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "media_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Media Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "Suivi du traitement par le propriétaire : prêt, ou refusé avec son motif.",
+        "tags": [
+          "Médias"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/dev/sms-outbox": {
       "get": {
         "operationId": "getDevSmsOutbox",
@@ -2074,10 +3160,16 @@
           },
           "donations": {
             "$ref": "#/components/schemas/DonationConfig"
+          },
+          "voteThreshold": {
+            "description": "Seuil de vote des dépenses et des projets (FCFA).",
+            "title": "Votethreshold",
+            "type": "integer"
           }
         },
         "required": [
-          "donations"
+          "donations",
+          "voteThreshold"
         ],
         "title": "PublicConfig",
         "type": "object"
@@ -3913,7 +5005,6 @@
           "cursor": {
             "anyOf": [
               {
-                "maxLength": 200,
                 "type": "string"
               },
               {
@@ -3923,17 +5014,11 @@
             "title": "Cursor"
           },
           "limit": {
-            "anyOf": [
-              {
-                "maximum": 100,
-                "minimum": 1,
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Limit"
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
           }
         },
         "title": "PageQuery",
@@ -4222,6 +5307,995 @@
           "flaggedCount"
         ],
         "title": "TrustOut",
+        "type": "object"
+      },
+      "PhotoOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "thumbUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumburl"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "thumbUrl"
+        ],
+        "title": "PhotoOut",
+        "type": "object"
+      },
+      "ProjectPageOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectSummaryOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "title": "ProjectPageOut",
+        "type": "object"
+      },
+      "ProjectSummaryOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "SALUBRITE",
+              "EQUIPEMENT",
+              "ECLAIRAGE",
+              "EAU",
+              "VOIRIE",
+              "ESPACE_VERT",
+              "EDUCATION",
+              "AUTRE"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "DRAFT",
+              "VOTING",
+              "FUNDRAISING",
+              "IN_PROGRESS",
+              "COMPLETED",
+              "CANCELLED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "goalAmount": {
+            "title": "Goalamount",
+            "type": "integer"
+          },
+          "collected": {
+            "description": "Dons et allocations reçus, nets de frais (PRJ-03).",
+            "title": "Collected",
+            "type": "integer"
+          },
+          "cover": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PhotoOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "startDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startdate"
+          },
+          "endDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enddate"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "category",
+          "status",
+          "goalAmount",
+          "collected",
+          "cover",
+          "quartier",
+          "startDate",
+          "endDate",
+          "createdAt"
+        ],
+        "title": "ProjectSummaryOut",
+        "type": "object"
+      },
+      "AllocationOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "PENDING",
+              "APPROVED",
+              "REJECTED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "requestedBy": {
+            "description": "Nom du trésorier (rôle public, RG-ROL-05).",
+            "title": "Requestedby",
+            "type": "string"
+          },
+          "decidedBy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedby"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "decidedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedat"
+          },
+          "canDecide": {
+            "description": "La personne connectée peut valider ou refuser.",
+            "title": "Candecide",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "amount",
+          "status",
+          "requestedBy",
+          "decidedBy",
+          "createdAt",
+          "decidedAt",
+          "canDecide"
+        ],
+        "title": "AllocationOut",
+        "type": "object"
+      },
+      "BudgetLineOut": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "unitPrice": {
+            "title": "Unitprice",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "quantity",
+          "unitPrice",
+          "total"
+        ],
+        "title": "BudgetLineOut",
+        "type": "object"
+      },
+      "PermissionsOut": {
+        "properties": {
+          "canEdit": {
+            "title": "Canedit",
+            "type": "boolean"
+          },
+          "canSubmit": {
+            "title": "Cansubmit",
+            "type": "boolean"
+          },
+          "canStart": {
+            "title": "Canstart",
+            "type": "boolean"
+          },
+          "canComplete": {
+            "title": "Cancomplete",
+            "type": "boolean"
+          },
+          "canCancel": {
+            "title": "Cancancel",
+            "type": "boolean"
+          },
+          "canConfirmCancel": {
+            "title": "Canconfirmcancel",
+            "type": "boolean"
+          },
+          "canRequestAllocation": {
+            "title": "Canrequestallocation",
+            "type": "boolean"
+          },
+          "canUploadPhotos": {
+            "title": "Canuploadphotos",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "canEdit",
+          "canSubmit",
+          "canStart",
+          "canComplete",
+          "canCancel",
+          "canConfirmCancel",
+          "canRequestAllocation",
+          "canUploadPhotos"
+        ],
+        "title": "PermissionsOut",
+        "type": "object"
+      },
+      "ProjectOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "SALUBRITE",
+              "EQUIPEMENT",
+              "ECLAIRAGE",
+              "EAU",
+              "VOIRIE",
+              "ESPACE_VERT",
+              "EDUCATION",
+              "AUTRE"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "DRAFT",
+              "VOTING",
+              "FUNDRAISING",
+              "IN_PROGRESS",
+              "COMPLETED",
+              "CANCELLED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "goalAmount": {
+            "title": "Goalamount",
+            "type": "integer"
+          },
+          "collected": {
+            "description": "Dons et allocations reçus, nets de frais (PRJ-03).",
+            "title": "Collected",
+            "type": "integer"
+          },
+          "cover": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PhotoOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "startDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startdate"
+          },
+          "endDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enddate"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "balance": {
+            "description": "Solde du sous-compte projet, calculé par le registre.",
+            "title": "Balance",
+            "type": "integer"
+          },
+          "budget": {
+            "items": {
+              "$ref": "#/components/schemas/BudgetLineOut"
+            },
+            "title": "Budget",
+            "type": "array"
+          },
+          "beforePhotos": {
+            "items": {
+              "$ref": "#/components/schemas/PhotoOut"
+            },
+            "title": "Beforephotos",
+            "type": "array"
+          },
+          "afterPhotos": {
+            "items": {
+              "$ref": "#/components/schemas/PhotoOut"
+            },
+            "title": "Afterphotos",
+            "type": "array"
+          },
+          "createdBy": {
+            "description": "Nom de l'animateur (rôle public, RG-ROL-05).",
+            "title": "Createdby",
+            "type": "string"
+          },
+          "cancelledReason": {
+            "title": "Cancelledreason",
+            "type": "string"
+          },
+          "cancelRequested": {
+            "title": "Cancelrequested",
+            "type": "boolean"
+          },
+          "completedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completedat"
+          },
+          "allocations": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationOut"
+            },
+            "title": "Allocations",
+            "type": "array"
+          },
+          "voteThreshold": {
+            "title": "Votethreshold",
+            "type": "integer"
+          },
+          "minAfterPhotos": {
+            "title": "Minafterphotos",
+            "type": "integer"
+          },
+          "permissions": {
+            "$ref": "#/components/schemas/PermissionsOut"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "category",
+          "status",
+          "goalAmount",
+          "collected",
+          "cover",
+          "quartier",
+          "startDate",
+          "endDate",
+          "createdAt",
+          "description",
+          "balance",
+          "budget",
+          "beforePhotos",
+          "afterPhotos",
+          "createdBy",
+          "cancelledReason",
+          "cancelRequested",
+          "completedAt",
+          "allocations",
+          "voteThreshold",
+          "minAfterPhotos",
+          "permissions"
+        ],
+        "title": "ProjectOut",
+        "type": "object"
+      },
+      "BudgetLineIn": {
+        "properties": {
+          "label": {
+            "maxLength": 140,
+            "minLength": 2,
+            "title": "Label",
+            "type": "string"
+          },
+          "quantity": {
+            "exclusiveMinimum": 0,
+            "maximum": 100000,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "unitPrice": {
+            "description": "Prix unitaire en FCFA.",
+            "exclusiveMinimum": 0,
+            "maximum": 100000000,
+            "title": "Unitprice",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "quantity",
+          "unitPrice"
+        ],
+        "title": "BudgetLineIn",
+        "type": "object"
+      },
+      "ProjectPatchIn": {
+        "description": "Champs absents : inchangés. Un budget envoyé remplace toutes les lignes.",
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 140,
+                "minLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "enum": [
+                  "SALUBRITE",
+                  "EQUIPEMENT",
+                  "ECLAIRAGE",
+                  "EAU",
+                  "VOIRIE",
+                  "ESPACE_VERT",
+                  "EDUCATION",
+                  "AUTRE"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "startDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startdate"
+          },
+          "endDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enddate"
+          },
+          "budget": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BudgetLineIn"
+                },
+                "maxItems": 50,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget"
+          },
+          "coverId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coverid"
+          }
+        },
+        "title": "ProjectPatchIn",
+        "type": "object"
+      },
+      "ProjectIn": {
+        "properties": {
+          "title": {
+            "maxLength": 140,
+            "minLength": 3,
+            "title": "Title",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "SALUBRITE",
+              "EQUIPEMENT",
+              "ECLAIRAGE",
+              "EAU",
+              "VOIRIE",
+              "ESPACE_VERT",
+              "EDUCATION",
+              "AUTRE"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 4000,
+            "title": "Description",
+            "type": "string"
+          },
+          "startDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startdate"
+          },
+          "endDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enddate"
+          },
+          "budget": {
+            "items": {
+              "$ref": "#/components/schemas/BudgetLineIn"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Budget",
+            "type": "array"
+          }
+        },
+        "required": [
+          "title",
+          "category",
+          "budget"
+        ],
+        "title": "ProjectIn",
+        "type": "object"
+      },
+      "CancelIn": {
+        "properties": {
+          "reason": {
+            "default": "",
+            "description": "Motif, obligatoire pour l'animateur.",
+            "maxLength": 500,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "title": "CancelIn",
+        "type": "object"
+      },
+      "AllocationIn": {
+        "properties": {
+          "amount": {
+            "exclusiveMinimum": 0,
+            "maximum": 100000000,
+            "title": "Amount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "title": "AllocationIn",
+        "type": "object"
+      },
+      "AllocationDecisionIn": {
+        "properties": {
+          "approve": {
+            "title": "Approve",
+            "type": "boolean"
+          },
+          "actionToken": {
+            "maxLength": 2000,
+            "minLength": 10,
+            "title": "Actiontoken",
+            "type": "string"
+          }
+        },
+        "required": [
+          "approve",
+          "actionToken"
+        ],
+        "title": "AllocationDecisionIn",
+        "type": "object"
+      },
+      "MediaOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "purpose": {
+            "enum": [
+              "AVATAR",
+              "COVER",
+              "BEFORE",
+              "AFTER",
+              "RECEIPT",
+              "QUOTE",
+              "REPORT",
+              "PROOF",
+              "LOGO"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PENDING_UPLOAD",
+              "PROCESSING",
+              "READY",
+              "REJECTED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "thumbUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumburl"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height"
+          },
+          "rejectionCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejectioncode"
+          },
+          "rejectionMessage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejectionmessage"
+          }
+        },
+        "required": [
+          "id",
+          "purpose",
+          "status",
+          "url",
+          "thumbUrl",
+          "width",
+          "height",
+          "rejectionCode",
+          "rejectionMessage"
+        ],
+        "title": "MediaOut",
+        "type": "object"
+      },
+      "UploadFormOut": {
+        "properties": {
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Champs à recopier dans l'envoi (POST multipart).",
+            "title": "Fields",
+            "type": "object"
+          }
+        },
+        "required": [
+          "url",
+          "fields"
+        ],
+        "title": "UploadFormOut",
+        "type": "object"
+      },
+      "UploadOut": {
+        "properties": {
+          "media": {
+            "$ref": "#/components/schemas/MediaOut"
+          },
+          "upload": {
+            "$ref": "#/components/schemas/UploadFormOut"
+          },
+          "maxBytes": {
+            "title": "Maxbytes",
+            "type": "integer"
+          },
+          "expiresIn": {
+            "title": "Expiresin",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "media",
+          "upload",
+          "maxBytes",
+          "expiresIn"
+        ],
+        "title": "UploadOut",
+        "type": "object"
+      },
+      "UploadIn": {
+        "properties": {
+          "purpose": {
+            "enum": [
+              "AVATAR",
+              "COVER",
+              "BEFORE",
+              "AFTER",
+              "RECEIPT",
+              "QUOTE",
+              "REPORT",
+              "PROOF",
+              "LOGO"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "mimeType": {
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "application/pdf"
+            ],
+            "title": "Mimetype",
+            "type": "string"
+          },
+          "sizeBytes": {
+            "exclusiveMinimum": 0,
+            "maximum": 104857600,
+            "title": "Sizebytes",
+            "type": "integer"
+          },
+          "targetKind": {
+            "const": "project",
+            "description": "Type d'entité visée.",
+            "title": "Targetkind",
+            "type": "string"
+          },
+          "targetId": {
+            "format": "uuid",
+            "title": "Targetid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "purpose",
+          "mimeType",
+          "sizeBytes",
+          "targetKind",
+          "targetId"
+        ],
+        "title": "UploadIn",
         "type": "object"
       },
       "SimulatedSms": {

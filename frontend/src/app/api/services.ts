@@ -8,4 +8,6 @@ export { QuartiersService } from './services/quartiers.service';
 export { AdhesionService } from './services/adhesion.service';
 export { DonsService } from './services/dons.service';
 export { TransparenceService } from './services/transparence.service';
+export { ProjetsService } from './services/projets.service';
+export { MediasService } from './services/medias.service';
 export { DeveloppementService } from './services/developpement.service';

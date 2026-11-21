@@ -124,6 +124,8 @@ S3_SECRET_KEY = env("S3_SECRET_KEY")
 S3_PRIVATE_BUCKET = env("S3_PRIVATE_BUCKET", default="ecitoyen-private")
 S3_PUBLIC_BUCKET = env("S3_PUBLIC_BUCKET", default="ecitoyen-public")
 MEDIA_PUBLIC_BASE_URL = env("MEDIA_PUBLIC_BASE_URL")
+# B16 — « s3 » (MinIO en local, fournisseur S3 en production) ou « memory » (tests).
+MEDIA_STORAGE = env("MEDIA_STORAGE", default="s3")
 STORAGES = {
     "default": {
         "BACKEND": "storages.backends.s3.S3Storage",

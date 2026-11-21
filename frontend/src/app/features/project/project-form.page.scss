@@ -1,0 +1,52 @@
+// PRJ-01 : un seul long formulaire, de gros champs, l'objectif toujours visible.
+.form {
+  display: flex; flex-direction: column; gap: 16px; max-width: 620px; margin: 0 auto;
+  padding: 4px var(--gutter) calc(110px + env(safe-area-inset-bottom)); animation: page-in 0.35s ease-out both;
+}
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--green-700); font-weight: 700; text-decoration: none; }
+.back ion-icon { font-size: 20px; }
+h1 { font-size: clamp(27px, 7vw, 34px); }
+.lead, .hint { color: var(--ink-2); font-size: 15px; }
+.lead { margin-top: -8px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.input-box.small { min-height: 52px; }
+.input-box.small input { height: 48px; font-size: 17px; font-weight: 600; }
+textarea {
+  width: 100%; padding: 12px 14px; border-radius: var(--radius-m); border: 2px solid var(--line-strong);
+  background: var(--surface); font: inherit; resize: vertical;
+}
+textarea:focus { outline: 0; border-color: var(--green-700); box-shadow: 0 0 0 4px rgb(11 122 52 / 14%); }
+
+.categories { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.category { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 34px 8px 8px; border-radius: 16px; font-weight: 700; font-size: 15px; }
+.category .tick { top: 50%; margin-top: -12px; right: 8px; }
+
+.dates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.line { position: relative; display: grid; gap: 10px; margin-top: 10px; padding: 12px 14px; animation: rise 0.3s ease-out both; }
+.line input {
+  width: 100%; min-width: 0; height: 44px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--line-strong);
+  font: inherit; font-size: 16px; background: var(--surface);
+}
+.line input:focus { outline: 0; border-color: var(--green-700); }
+.line .label { padding-right: 44px; font-weight: 600; }
+.figures { display: grid; grid-template-columns: 0.7fr auto 1.3fr; align-items: end; gap: 8px; }
+.figures label span { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 2px; }
+.figures .times { padding-bottom: 12px; color: var(--ink-2); }
+.figures strong { grid-column: 1 / -1; justify-self: end; font-size: 17px; color: var(--green-800); }
+.remove {
+  position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 40px; height: 44px;
+  border: 0; border-radius: 12px; background: #fdecec; color: var(--danger); font-size: 19px; cursor: pointer;
+}
+.add-line { justify-content: center; gap: 8px; margin-top: 12px; width: 100%; }
+.goal {
+  display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding: 14px 16px;
+  border-radius: var(--radius-m); background: var(--green-50); color: var(--green-800); font-weight: 700;
+}
+.goal strong { font-size: 24px; }
+.vote { margin-top: 8px; color: var(--orange-700); }
+.cover h2 { margin-bottom: 8px; }
+.alert {
+  display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--radius-s); background: #fdecec; color: #8e1c1c;
+  font-weight: 600; font-size: 15px; animation: shake 0.4s ease both;
+}
+.btn-block { justify-content: center; min-height: 58px; font-size: 18px; }

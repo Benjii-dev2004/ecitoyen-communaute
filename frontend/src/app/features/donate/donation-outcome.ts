@@ -67,9 +67,9 @@ import { DonationStatus } from './donation';
               <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg>
             </div>
             <h1 id="donate-title" tabindex="-1">{{ t('thanksTitle') }}</h1>
-            <p class="lead">{{ t('thanksText', { amount: (d.amount | fcfa), name: q.name }) }}</p>
+            <p class="lead">{{ t('thanksText', { amount: (d.amount | fcfa), name: place() }) }}</p>
             @for (line of receipt()?.ledger ?? []; track line.seq) {
-              <a class="ledger-line card press" [routerLink]="['/q', q.slug, 'coffre']">
+              <a class="ledger-line card press" [routerLink]="ledgerLink()">
                 <span class="icon-tile sm"><ion-icon name="document-text-outline" aria-hidden="true" /></span>
                 <span class="ledger-text">
                   <strong>{{ t('ledgerLine', { seq: line.seq }) }}</strong>
@@ -109,6 +109,9 @@ export class DonationOutcome {
   readonly slow = input(false);
   readonly receipt = input<ReceiptOut | null>(null);
   readonly signedIn = input(false);
+  /** Destination affichée (projet ou quartier) et lien vers son registre public. */
+  readonly place = input.required<string>();
+  readonly ledgerLink = input.required<string[]>();
   readonly retry = output<void>();
 
   constructor() {

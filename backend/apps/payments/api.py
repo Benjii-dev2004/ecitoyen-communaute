@@ -11,6 +11,7 @@ from ninja import Header, Query, Router, Status
 from pydantic import Field
 
 from apps.core.errors import ApiError
+from apps.core.idempotency import parse_key
 from apps.core.ratelimit import client_ip
 from apps.core.schemas import ApiSchema, ErrorResponse
 from apps.payments import services
@@ -39,18 +40,6 @@ class EstimateQuery(ApiSchema):
     platform_tip: int = Field(0, ge=0, le=services.MAX_PLATFORM_TIP)
 
 
-def _key(raw: str | None) -> UUID:
-    try:
-        return UUID(str(raw))
-    except ValueError:
-        raise ApiError(
-            "VALIDATION_ERROR",
-            _("Clé d’unicité manquante ou invalide."),
-            422,
-            [{"field": "Idempotency-Key", "code": "invalid"}],
-        ) from None
-
-
 @router.post(
     "/donations",
     response={200: DonationOut, 201: DonationOut, 401: ErrorResponse, 404: ErrorResponse,
@@ -67,7 +56,7 @@ def create_donation(
     """DON-02, B6.2 — don avec ou sans compte. Même clé d'unicité : même don (RG-DON-07)."""
     donation, created = services.create_donation(
         services.DonationRequest(
-            idempotency_key=_key(idempotency_key),
+            idempotency_key=parse_key(idempotency_key),
             quartier_id=payload.quartier_id,
             project_id=payload.project_id,
             amount=payload.amount,

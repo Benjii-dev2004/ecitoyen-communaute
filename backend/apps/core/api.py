@@ -3,6 +3,7 @@ from django.utils.translation import gettext as _
 from ninja import Router
 
 from apps.notifications.sms import outbox_available
+from apps.parameters.services import get_int
 from apps.payments.services import donation_settings
 
 from . import services
@@ -46,4 +47,5 @@ def public_config(request: HttpRequest) -> PublicConfig:
     return PublicConfig(
         simulated_sms=outbox_available(),
         donations=DonationConfig.model_validate(donation_settings()),
+        vote_threshold=get_int("vote.threshold_amount", 100_000),
     )

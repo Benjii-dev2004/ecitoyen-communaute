@@ -561,9 +561,9 @@ def test_b11_cleanup_removes_only_expired_data(client: Client) -> None:
     old_session = AuthSession.objects.get()
     login(Client(), "+22791111111")
     AuthSession.objects.filter(pk=old_session.pk).update(expires_at=now - timedelta(seconds=1))
-    assert cleanup() == {"otp": 1, "sessions": 1, "sms": 2}
+    assert cleanup() == {"otp": 1, "sessions": 1, "sms": 2, "media": 0}
     assert OtpCode.objects.count() == 2 and AuthSession.objects.count() == 1
-    assert cleanup() == {"otp": 0, "sessions": 0, "sms": 0}
+    assert cleanup() == {"otp": 0, "sessions": 0, "sms": 0, "media": 0}
 
 
 # Back-office du staff (AUTH-08, RG-ROL-06, B17) ------------------------------------------------

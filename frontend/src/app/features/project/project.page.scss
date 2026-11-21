@@ -1,0 +1,75 @@
+.back {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px;
+  color: var(--green-700); font-weight: 700; text-decoration: none;
+}
+.back ion-icon { font-size: 20px; }
+
+// En-tête : la photo de couverture, ou une grande icône de la catégorie sur le motif sahélien.
+.hero { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: 200px; padding: 0; margin-top: 6px; }
+.hero .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: zoom 6s ease-out both; }
+.hero.with-cover::after {
+  content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0%) 30%, rgb(4 40 18 / 82%) 100%);
+}
+@keyframes zoom { from { transform: scale(1.08); } }
+.category-art {
+  position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 74px; height: 74px;
+  border-radius: 24px; background: rgb(255 255 255 / 14%); color: #fff; font-size: 40px;
+  animation: float 4s ease-in-out infinite;
+}
+.hero-text { position: relative; z-index: 1; padding: 22px; }
+.hero h1 { font-size: clamp(26px, 7vw, 38px); margin-top: 10px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; padding-right: 80px; }
+.with-cover .pills { padding-right: 0; }
+.pills ion-icon { font-size: 15px; margin-right: 4px; }
+.status { background: #fff; color: var(--green-800); border: 0; }
+.status.VOTING, .status.DRAFT { color: var(--orange-700); }
+.status.CANCELLED { color: var(--danger); }
+
+// Progression (PRJ-03) : la barre se remplit à l'affichage.
+.funding { margin-top: 14px; padding: 20px; }
+.amounts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.amounts strong { font-size: clamp(30px, 9vw, 40px); color: var(--green-800); }
+.amounts span { color: var(--ink-2); }
+.bar { height: 14px; margin-top: 12px; border-radius: 14px; background: var(--green-50); overflow: hidden; }
+.bar span {
+  display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--green-500), var(--green-300));
+  transform-origin: left; animation: fill 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+@keyframes fill { from { transform: scaleX(0); } }
+.numbers { margin-top: 8px; color: var(--ink-2); font-size: 15px; }
+.numbers strong { color: var(--ink); }
+.donate { justify-content: center; gap: 10px; min-height: 56px; margin-top: 16px; font-size: 18px; }
+.donate ion-icon { animation: nudge 1.8s ease-in-out 0.9s 2; }
+
+.info-strip { margin-top: 14px; }
+.info-strip.warn { background: #fdf3e1; border-color: #f3d9a4; }
+.info-strip.warn ion-icon { color: #a85c04; }
+.block { margin-top: 14px; padding: 20px; }
+.block h2 { display: flex; align-items: center; gap: 8px; font-size: 20px; margin-bottom: 10px; }
+.block h2 ion-icon { color: var(--green-700); }
+.block h3 { margin: 14px 0 8px; font-size: 16px; color: var(--ink-2); }
+.text { white-space: pre-line; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; color: var(--ink-2); font-size: 14px; }
+.muted { color: var(--ink-2); font-size: 15px; }
+
+.budget { list-style: none; margin: 0; padding: 0; }
+.budget li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.label { display: flex; flex-direction: column; min-width: 0; }
+.label span { color: var(--ink-2); font-size: 14px; }
+.budget .num { white-space: nowrap; font-size: 16px; }
+.total { display: flex; justify-content: space-between; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--green-50); color: var(--green-800); }
+
+.ledger-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ledger-head h2 { margin-bottom: 0; }
+.link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--green-700); font-weight: 700; text-decoration: none; }
+.btn-block { justify-content: center; margin-top: 10px; }
+
+.empty { margin-top: 24px; padding: 28px 22px; text-align: center; }
+.empty p { margin: 10px 0 18px; color: var(--ink-2); }
+.skeleton { margin-top: 16px; display: grid; gap: 14px; }
+.skeleton span { height: 120px; border-radius: var(--radius-m); }
+.skeleton span:first-child { height: 200px; }
+
+@media (min-width: 760px) {
+  .page { max-width: 760px; }
+}

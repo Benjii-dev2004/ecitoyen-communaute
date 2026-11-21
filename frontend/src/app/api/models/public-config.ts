@@ -9,4 +9,9 @@ export interface PublicConfig {
   donations: DonationConfig;
   simulatedSms?: boolean;
   supportedLocales?: Array<string>;
+
+  /**
+   * Seuil de vote des dépenses et des projets (FCFA).
+   */
+  voteThreshold: number;
 }

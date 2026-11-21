@@ -25,3 +25,14 @@ def eager_celery() -> Iterator[None]:
     app.conf.task_always_eager, app.conf.task_eager_propagates = True, True
     yield
     app.conf.task_always_eager, app.conf.task_eager_propagates = previous
+
+
+@pytest.fixture(autouse=True)
+def memory_media_storage(settings: Any) -> Iterator[Any]:
+    """Médias en mémoire : aucun envoi vers MinIO pendant les tests (B16)."""
+    from apps.uploads.storage import MEMORY_STORAGE
+
+    settings.MEDIA_STORAGE = "memory"
+    MEMORY_STORAGE.clear()
+    yield MEMORY_STORAGE
+    MEMORY_STORAGE.clear()

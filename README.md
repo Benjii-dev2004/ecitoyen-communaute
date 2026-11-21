@@ -109,6 +109,20 @@ quotidiennes sur `/transparence`, le reçu sur `/recu/<référence>`. Le rembour
 du back-office (administrateurs seulement, motif obligatoire) ; la réconciliation tourne chaque
 nuit et ses rapports y sont consultables.
 
+## Projets et photos
+
+Un animateur crée un projet depuis la page de son quartier (« Nouveau projet ») ou l'onglet Agir :
+titre, catégorie, description, dates et budget ligne par ligne ; l'objectif est la somme des lignes.
+Le brouillon est soumis : au-delà de 100 000 FCFA il passe « en vote » (les votes arrivent à
+l'étape 11), sinon « en collecte ». Un trésorier demande une allocation du coffre, un second
+trésorier la valide avec le code reçu par SMS. Le projet se termine avec au moins deux photos
+« après » ; le reste des fonds retourne alors au coffre, comme lors d'une annulation.
+
+Les photos partent directement vers l'espace privé MinIO, puis le **worker** les vérifie : type
+réel, métadonnées retirées, version WebP et miniature publiées. Une photo déjà utilisée sur la
+plateforme (même réduite ou réenregistrée) est refusée. Le worker doit donc tourner pour qu'une
+photo passe « prête ». Les tests utilisent un stockage en mémoire (`MEDIA_STORAGE=memory`).
+
 ## Importer les quartiers réels
 
 Le fichier CSV du porteur du projet (B21) contient, par ligne : région, commune, quartier, latitude
@@ -184,6 +198,9 @@ doit republier les ports.
 - Dons et transparence (étape 6) : couche de paiement et simulateur, dons vérifiés auprès de
   l'agrégateur, expiration, reçus SMS et en ligne, remboursement, réconciliation ; parcours P2,
   pages Coffre, Transparence, Reçu et « Mes dons ».
+- Médias et projets (étape 7) : envoi direct au stockage, traitement des images, refus d'une
+  photo déjà utilisée ; projets avec budget, soumission, allocations validées par deux trésoriers,
+  clôture et annulation avec retour du reliquat au coffre ; page projet et formulaire.
 - Ionic 8 / Angular standalone : premier lancement (P1), Accueil, Carte, Agir, Classement, Moi ;
   thème A11.1 et langue mémorisée.
 - Catalogues Transloco fr/ha/dje. **Haoussa et zarma : textes français de repli**, traduction native à fournir et relire.

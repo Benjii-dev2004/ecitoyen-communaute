@@ -19,6 +19,7 @@ import { CountUp } from '../../shared/count-up';
 import { NiameyDatePipe } from '../../shared/format';
 import { PageChrome } from '../../shared/page-chrome';
 import { TopBar } from '../../shared/top-bar';
+import { QuartierProjects } from '../project/quartier-projects';
 
 type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { state: 'ready'; quartier: QuartierDetail };
 
@@ -27,6 +28,7 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
   selector: 'app-quartier',
   imports: [
     IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, NiameyDatePipe, CountUp,
+    QuartierProjects,
   ],
   styleUrl: './quartier.page.scss',
   template: `
@@ -130,6 +132,10 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
               </p>
             }
 
+            <section class="card projects reveal" style="--d: 180ms">
+              <app-quartier-projects [quartierId]="q.id" [quartierSlug]="q.slug" [canCreate]="isAnimatorHere()" />
+            </section>
+
             <section class="card team reveal" style="--d: 200ms">
               <h2>{{ t('teamTitle') }}</h2>
               @if (q.team.length) {
@@ -163,7 +169,6 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
             <a class="btn btn-soft btn-block map-link reveal" style="--d: 260ms" routerLink="/map" [queryParams]="{ q: q.slug }">
               <ion-icon name="map-outline" aria-hidden="true" />{{ t('seeOnMap') }}
             </a>
-            <p class="note soon reveal" style="--d: 280ms">{{ t('moreSoon') }}</p>
           }
         }
       </main>
@@ -202,6 +207,8 @@ export class QuartierPage {
   });
   readonly isMine = computed(() => this.session.user()?.membership?.quartier.id === this.quartier()?.id);
   readonly verified = computed(() => !!this.session.user()?.membership?.isVerified);
+  /** A7 — seul un animateur du quartier crée ses projets (le serveur le vérifie aussi). */
+  readonly isAnimatorHere = computed(() => this.isMine() && this.session.user()?.membership?.role === 'ANIMATOR');
   readonly isFollowed = computed(() =>
     !!this.session.user()?.followedQuartiers.some((followed) => followed.id === this.quartier()?.id),
   );

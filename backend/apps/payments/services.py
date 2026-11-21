@@ -12,7 +12,6 @@ Règles absolues (B23) :
 import json
 import logging
 import math
-import unicodedata
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from typing import Any
@@ -34,6 +33,8 @@ from apps.geo.models import Quartier
 from apps.ledger import services as ledger
 from apps.ledger.models import LedgerAccount, LedgerLine, LedgerTransaction
 from apps.notifications import services as notifications
+from apps.notifications.sms_texts import fcfa as _fcfa
+from apps.notifications.sms_texts import plain_text as _plain
 from apps.parameters.services import get_int, get_setting
 from apps.payments.models import Donation, ReconciliationReport, WebhookEvent
 from apps.payments.providers import PaymentProviderError, get_payment_provider
@@ -152,16 +153,6 @@ def _check_amounts(amount: int, platform_tip: int) -> None:
             422,
             [{"field": "platformTip", "code": "out_of_range"}],
         )
-
-
-def _fcfa(amount: int) -> str:
-    return f"{amount:,}".replace(",", " ")
-
-
-def _plain(text: str, limit: int) -> str:
-    """Sans accents pour les SMS (A9 : moins cher), tronqué proprement."""
-    ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
-    return ascii_text[:limit].strip()
 
 
 def masked_name(name: str) -> str:

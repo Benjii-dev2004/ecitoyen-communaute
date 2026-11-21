@@ -1,7 +1,7 @@
 from typing import Literal
 
 from ninja import Schema
-from pydantic import ConfigDict
+from pydantic import ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
 
@@ -45,3 +45,4 @@ class PublicConfig(ApiSchema):
     currency: str = "XOF"
     simulated_sms: bool = False
     donations: DonationConfig
+    vote_threshold: int = Field(description="Seuil de vote des dépenses et des projets (FCFA).")

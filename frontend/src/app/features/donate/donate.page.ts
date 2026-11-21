@@ -14,6 +14,8 @@ import { DonationOut } from '../../api/models/donation-out';
 import { QuartierDetail } from '../../api/models/quartier-detail';
 import { ReceiptOut } from '../../api/models/receipt-out';
 import { DonsService } from '../../api/services/dons.service';
+import { ProjetsService } from '../../api/services/projets.service';
+import { ProjectOut } from '../../api/models/project-out';
 import { QuartiersService } from '../../api/services/quartiers.service';
 import { apiFailure } from '../../core/entry';
 import { PublicConfigStore } from '../../core/public-config';
@@ -59,7 +61,16 @@ const STEPS: Step[] = ['amount', 'payment', 'summary'];
           }
           @case ('ready') {
             @let q = quartier()!;
-            @if (!q.acceptsDonations) {
+            @if (project() === undefined) {
+              <div class="skeleton" aria-busy="true"><span class="shimmer"></span><span class="shimmer"></span></div>
+            } @else if (projectClosed()) {
+              <section class="closed">
+                <span class="icon-tile"><ion-icon name="lock-closed-outline" aria-hidden="true" /></span>
+                <h1 tabindex="-1">{{ t('projectClosedTitle') }}</h1>
+                <p>{{ t('projectClosedText', { title: project()!.title, name: q.name }) }}</p>
+                <a class="btn btn-primary btn-block" [routerLink]="['/q', q.slug, 'donner']">{{ t('donateCoffre', { name: q.name }) }}</a>
+              </section>
+            } @else if (!q.acceptsDonations) {
               <section class="closed">
                 <span class="icon-tile"><ion-icon name="lock-closed-outline" aria-hidden="true" /></span>
                 <h1 tabindex="-1">{{ t('closedTitle') }}</h1>
@@ -79,7 +90,7 @@ const STEPS: Step[] = ['amount', 'payment', 'summary'];
                   </ol>
                 </nav>
                 <p class="destination">
-                  <ion-icon name="heart" aria-hidden="true" />{{ t('destination', { name: q.name }) }}
+                  <ion-icon name="heart" aria-hidden="true" />{{ project() ? t('destinationProject', { title: place() }) : t('destination', { name: q.name }) }}
                 </p>
               }
 
@@ -221,7 +232,7 @@ const STEPS: Step[] = ['amount', 'payment', 'summary'];
                       }
                       <div class="total"><dt>{{ t('billTotal', { method: m('methods.' + method()) }) }}</dt>
                         <dd class="num">{{ estimate() ? (estimate()!.total | fcfa) : '…' }}</dd></div>
-                      <div class="credited"><dt>{{ t('billCredited', { name: q.name }) }}</dt>
+                      <div class="credited"><dt>{{ project() ? t('billCreditedProject', { title: place() }) : t('billCredited', { name: q.name }) }}</dt>
                         <dd class="num">{{ estimate() ? (estimate()!.credited | fcfa) : '…' }}</dd></div>
                     </dl>
                     <p class="hint">{{ t('feesNote') }}</p>
@@ -244,7 +255,8 @@ const STEPS: Step[] = ['amount', 'payment', 'summary'];
 
                 @default {
                   <app-donation-outcome [donation]="donation()!" [quartier]="q" [status]="status()" [slow]="slow()"
-                    [receipt]="receipt()" [signedIn]="!!session.user()" (retry)="retry()" />
+                    [receipt]="receipt()" [signedIn]="!!session.user()" [place]="place()"
+                    [ledgerLink]="project() ? ['/p', project()!.slug] : ['/q', q.slug, 'coffre']" (retry)="retry()" />
                 }
               }
             }
@@ -258,6 +270,7 @@ const STEPS: Step[] = ['amount', 'payment', 'summary'];
 export class DonatePage {
   private readonly quartiers = inject(QuartiersService);
   private readonly dons = inject(DonsService);
+  private readonly projets = inject(ProjetsService);
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
   private readonly destroyRef = inject(DestroyRef);
@@ -266,6 +279,29 @@ export class DonatePage {
   readonly session = inject(SessionStore);
   /** Paramètre de route (`withComponentInputBinding`). */
   readonly slug = input.required<string>();
+  /** DON-02 — don à un projet : `?projet=<adresse courte>` ; sinon, au coffre du quartier. */
+  readonly projet = input<string>();
+  /** `undefined` pendant le chargement, `null` sans projet (ou introuvable). */
+  readonly project = toSignal(
+    toObservable(this.projet).pipe(
+      switchMap((ref) =>
+        ref
+          ? this.projets.getProject({ ref }).pipe(
+              map((project): ProjectOut | null => project),
+              catchError(() => of(null)),
+              startWith(undefined),
+            )
+          : of(null),
+      ),
+    ),
+    { initialValue: undefined as ProjectOut | null | undefined },
+  );
+  readonly projectClosed = computed(() => {
+    const project = this.project();
+    return !!project && project.status !== 'FUNDRAISING' && project.status !== 'IN_PROGRESS';
+  });
+  /** Nom affiché de la destination : le projet, sinon le quartier. */
+  readonly place = computed(() => this.project()?.title ?? this.quartier()?.name ?? '');
 
   readonly steps = STEPS;
   readonly methods = METHODS;
@@ -400,8 +436,9 @@ export class DonatePage {
     const method = this.method();
     const amount = this.amount();
     if (this.busy() || !quartier || !method || !amount) return;
+    const project = this.project();
     const body: DonationIn = {
-      quartierId: quartier.id,
+      ...(project ? { projectId: project.id } : { quartierId: quartier.id }),
       amount,
       method,
       phone: this.mobile() ? this.phone().trim() : '',

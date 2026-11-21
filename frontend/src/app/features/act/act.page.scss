@@ -79,3 +79,10 @@
   .soon-list { grid-template-columns: 1fr 1fr; column-gap: 32px; padding: 8px 28px; }
   .soon-list li:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
 }
+
+// Actions déjà ouvertes, avant celles qui arrivent.
+.now-title { font-size: 22px; margin-bottom: 12px; }
+.now { display: flex; align-items: center; gap: 14px; padding: 16px 18px; color: inherit; text-decoration: none; }
+.now-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.now-copy span { color: var(--ink-2); font-size: 15px; }
+.now .go { color: var(--green-700); font-size: 20px; }

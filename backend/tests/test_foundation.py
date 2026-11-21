@@ -45,6 +45,7 @@ def test_b10_public_contract_has_no_personal_data(client: Client) -> None:
             "tipSuggestions": [100, 200, 500],
             "simulated": True,
         },
+        "voteThreshold": 100_000,
     }
 
 
@@ -209,6 +210,19 @@ def test_b10_all_foundation_routes_have_named_operations() -> None:
         "getTransparencySummary",
         "listDailyDigests",
         "getQuartierTrust",
+        "requestMediaUpload",
+        "confirmMediaUpload",
+        "getMedia",
+        "listQuartierProjects",
+        "getProject",
+        "createProject",
+        "updateProject",
+        "submitProject",
+        "startProject",
+        "completeProject",
+        "cancelProject",
+        "requestAllocation",
+        "decideAllocation",
     }
 
 

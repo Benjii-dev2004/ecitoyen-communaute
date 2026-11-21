@@ -4,6 +4,8 @@ Le code n'apparaît que dans le texte envoyé au fournisseur, construit en mémo
 Le texte enregistré dans `SmsMessage` remplace le code par `CODE_MASK` (RG-AUTH-04, DEC-043).
 """
 
+import unicodedata
+
 from django.utils import translation
 from django.utils.translation import gettext as _
 
@@ -33,3 +35,14 @@ def otp_text(code: str, locale: str, action: str | None = None) -> str:
                 "Ne le donnez a personne."
             ) % {"code": code, "action": _action_label(action)}
     return text[:SMS_MAX_LENGTH]
+
+
+def plain_text(text: str, limit: int) -> str:
+    """Sans accents (A9 : SMS moins cher), tronqué proprement."""
+    ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return ascii_text[:limit].strip()
+
+
+def fcfa(amount: int) -> str:
+    """« 10 000 » : espace comme séparateur de milliers (B15)."""
+    return f"{amount:,}".replace(",", " ")

@@ -4,7 +4,7 @@ import { IonContent, IonHeader, IonIcon } from '@ionic/angular/standalone';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
 import {
-  calendarOutline, constructOutline, fingerPrintOutline, heart, lockClosedOutline, mapOutline, megaphoneOutline,
+  calendarOutline, chevronForward, constructOutline, fingerPrintOutline, heart, lockClosedOutline, mapOutline, megaphoneOutline,
   peopleCircleOutline, qrCodeOutline, receiptOutline, shieldCheckmarkOutline,
 } from 'ionicons/icons';
 import { SessionStore } from '../../core/session';
@@ -52,6 +52,22 @@ import { TopBar } from '../../shared/top-bar';
         </article>
 
         <section class="section">
+          <h2 class="now-title">{{ t('nowTitle') }}</h2>
+          @if (animatorOf(); as q) {
+            <a class="card now press" [routerLink]="['/q', q.slug, 'projets', 'nouveau']">
+              <span class="icon-tile sm ink"><ion-icon name="construct-outline" aria-hidden="true" /></span>
+              <span class="now-copy"><strong>{{ t('actions.projectTitle') }}</strong><span>{{ t('actions.projectText') }}</span></span>
+              <ion-icon name="chevron-forward" class="go" aria-hidden="true" />
+            </a>
+          } @else {
+            <div class="card now">
+              <span class="icon-tile sm ink"><ion-icon name="construct-outline" aria-hidden="true" /></span>
+              <span class="now-copy"><strong>{{ t('actions.projectTitle') }}</strong><span>{{ t('projectAnimators') }}</span></span>
+            </div>
+          }
+        </section>
+
+        <section class="section">
           <div class="soon-head">
             <h2>{{ t('otherActions') }}</h2>
             <span class="pill pill-soon"><ion-icon name="lock-closed-outline" aria-hidden="true" />{{ t('soon') }}</span>
@@ -84,17 +100,21 @@ export class ActPage {
   private readonly session = inject(SessionStore);
   /** Quartier de l'utilisateur, destination proposée par défaut pour un don. */
   readonly mine = computed(() => this.session.user()?.membership?.quartier ?? null);
+  /** A7 — « Créer un projet » s'ouvre aux animateurs, dans leur quartier. */
+  readonly animatorOf = computed(() => {
+    const membership = this.session.user()?.membership;
+    return membership?.role === 'ANIMATOR' ? membership.quartier : null;
+  });
   readonly gestures = ['amount', 'operator', 'confirm'];
   readonly actions = [
     { key: 'report', icon: 'megaphone-outline', tone: 'orange', role: '' },
     { key: 'checkin', icon: 'qr-code-outline', tone: 'green', role: '' },
     { key: 'event', icon: 'calendar-outline', tone: 'blue', role: 'animator' },
     { key: 'expense', icon: 'receipt-outline', tone: 'amber', role: 'animatorTreasurer' },
-    { key: 'project', icon: 'construct-outline', tone: 'ink', role: 'animator' },
   ];
   constructor() {
     addIcons({
-      calendarOutline, constructOutline, fingerPrintOutline, heart, lockClosedOutline, mapOutline, megaphoneOutline,
+      calendarOutline, chevronForward, constructOutline, fingerPrintOutline, heart, lockClosedOutline, mapOutline, megaphoneOutline,
       peopleCircleOutline, qrCodeOutline, receiptOutline, shieldCheckmarkOutline,
     });
   }

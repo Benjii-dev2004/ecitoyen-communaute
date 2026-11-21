@@ -66,6 +66,22 @@ export const routes: Routes = [
         loadComponent: () => import('./features/coffre/coffre.page').then((m) => m.CoffrePage),
       },
       {
+        path: 'q/:slug/projets/nouveau',
+        canActivate: [signedInGuard],
+        data: { mode: 'create' },
+        loadComponent: () => import('./features/project/project-form.page').then((m) => m.ProjectFormPage),
+      },
+      {
+        path: 'p/:slug',
+        loadComponent: () => import('./features/project/project.page').then((m) => m.ProjectPage),
+      },
+      {
+        path: 'p/:slug/modifier',
+        canActivate: [signedInGuard],
+        data: { mode: 'edit' },
+        loadComponent: () => import('./features/project/project-form.page').then((m) => m.ProjectFormPage),
+      },
+      {
         path: 'transparence',
         loadComponent: () => import('./features/transparency/transparency.page').then((m) => m.TransparencyPage),
       },

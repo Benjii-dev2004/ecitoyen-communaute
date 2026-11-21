@@ -52,6 +52,18 @@ class Project(UUIDModel):
         related_name="+",
     )
     cancelled_reason = models.TextField("motif d'annulation", blank=True)
+    # RG-PRJ-06 : l'animateur demande l'annulation, un trésorier la confirme.
+    cancel_requested_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name="annulation demandée par",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+    cancel_requested_at = models.DateTimeField("annulation demandée le", null=True, blank=True)
+    # Clé d'unicité de la clôture ou de l'annulation, qui rend le reliquat au coffre (B10).
+    closing_key = models.UUIDField("clé de clôture", null=True, blank=True, unique=True)
     completed_at = models.DateTimeField("terminé le", null=True, blank=True)
     created_at = models.DateTimeField("créé le", default=timezone.now, editable=False)
     updated_at = models.DateTimeField("modifié le", auto_now=True)
@@ -71,6 +83,7 @@ class BudgetItem(UUIDModel):
     project = models.ForeignKey(
         Project, verbose_name="projet", on_delete=models.CASCADE, related_name="budget_items"
     )
+    position = models.PositiveSmallIntegerField("ordre", default=0)
     label = models.CharField("libellé", max_length=140)
     quantity = models.PositiveIntegerField("quantité")
     unit_price = models.BigIntegerField("prix unitaire (FCFA)")
@@ -124,6 +137,8 @@ class AllocationRequest(UUIDModel):
     )
     created_at = models.DateTimeField("demandée le", default=timezone.now, editable=False)
     decided_at = models.DateTimeField("décidée le", null=True, blank=True)
+    # Clé d'unicité de la décision, qui crée le mouvement coffre → projet (B10).
+    decision_key = models.UUIDField("clé de décision", null=True, blank=True, unique=True)
 
     class Meta:
         verbose_name = "allocation"

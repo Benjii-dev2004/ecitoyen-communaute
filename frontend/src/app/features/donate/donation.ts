@@ -48,19 +48,7 @@ export function parseAmount(text: string): number | null {
   return digits ? Number(digits) : null;
 }
 
-/**
- * RG-DON-07 — clé d'unicité d'une tentative de paiement. Elle reste la même tant que le donateur
- * ne change rien : un double toucher ou un renvoi après coupure réseau ne crée pas deux dons.
- */
-export function newIdempotencyKey(): string {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
-  const bytes = new Uint8Array(16);
-  crypto.getRandomValues(bytes);
-  bytes[6] = (bytes[6] & 0x0f) | 0x40;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
-}
+export { newIdempotencyKey } from '../../core/idempotency';
 
 /**
  * Interroge le statut jusqu'à une réponse définitive ou la fin du délai. Une requête lente n'est
