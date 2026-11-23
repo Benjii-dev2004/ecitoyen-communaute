@@ -35,7 +35,8 @@ case "${1:-help}" in
   backend) cd backend; exec uv run --locked python manage.py runserver 127.0.0.1:8000 --noreload ;;
   worker) cd backend; exec uv run --locked celery -A config worker --loglevel=INFO --concurrency=2 ;;
   beat) cd backend; exec uv run --locked celery -A config beat --loglevel=INFO ;;
-  frontend) cd frontend; exec npm start ;;
+  # Sans cette variable, Angular peut s'arrêter sur une question d'autocomplétion et ne jamais servir l'application.
+  frontend) cd frontend; NG_FORCE_AUTOCOMPLETE=false exec npm start ;;
   contract)
     cd backend
     uv run --locked python manage.py export_openapi --output ../docs/openapi.json

@@ -272,7 +272,9 @@
     "continue": "Continuer",
     "progress": "Écran {{ current }} sur {{ total }}",
     "languageTitle": "Bienvenue sur eCitoyen",
-    "languageText": "Choisissez votre langue. Vous pourrez la changer à tout moment.",
+    "intro": {
+      "text": "Votre numéro n’est jamais affiché publiquement. Choisissez votre langue : vous pourrez la changer à tout moment."
+    },
     "slides": {
       "fundTitle": "Votre quartier a un coffre",
       "fundText": "Les dons des habitants, d’ici ou de la diaspora, financent les outils et les projets du quartier.",

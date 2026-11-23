@@ -255,3 +255,9 @@ Points ouverts de l'étape 8 :
 - Points gagnés (inscription, présence, revue) : étape 10. Lien entre une séance et les signalements résolus (SEA-10) : étape 9.
 - La caméra exige HTTPS (ou localhost) : sur un téléphone en Wi-Fi local, utiliser la saisie du code. Permissions Android de la caméra et de la position : étape 15.
 - B14 reste à compléter : brouillons locaux des formulaires et mode « économie de données ».
+
+## Page d'accueil — décision du 23 novembre 2026
+
+| ID | Sujet | Choix et raison |
+| --- | --- | --- |
+| DEC-111 | Page d'accueil du premier lancement (**demandée par le porteur**) | Elle précède les trois écrans de présentation, sur le modèle d'une capture fournie : photo en noir et blanc d'une main tenant l'application en couleurs, titre, texte court, gros bouton. Elle reprend le choix de la langue (A11.2, principe 9), qui n'est donc plus un écran du carrousel. La photo, fournie par le porteur, est servie en WebP de 23 Kio ou 47 Kio selon l'écran (A12) et n'est téléchargée qu'au premier lancement. |

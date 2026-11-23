@@ -20,12 +20,15 @@ import { CountUp } from '../../shared/count-up';
     .mine, .invite { margin: 12px 0 16px; }
     .mine { display: grid; gap: 14px; padding: 20px; animation: rise 0.5s ease-out both; }
     .mine h2 { font-size: clamp(24px, 6vw, 30px); }
-    .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
     .figure { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .figure ion-icon { font-size: 22px; color: var(--green-700); }
     .figure strong { font-size: clamp(18px, 5vw, 24px); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .figure span { color: var(--ink-2); font-size: 14px; }
     .figure.fund ion-icon { color: var(--orange-700); }
+    /* A11.2, principe 5 : le solde du coffre, en très grand sur sa ligne, n'est jamais coupé. */
+    .figure.fund { grid-column: 1 / -1; }
+    .figure.fund strong { font-size: clamp(27px, 8vw, 34px); line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; overflow-wrap: normal; }
     .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
     .buttons .btn { gap: 8px; }
     .invite { display: flex; gap: 14px; align-items: center; padding: 18px 20px; }

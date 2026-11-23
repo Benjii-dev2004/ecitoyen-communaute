@@ -40,4 +40,12 @@ describe('B15 — préférence de langue', () => {
     expect(load).toHaveBeenCalledWith('dje');
     expect(TestBed.inject(Toaster).message()).toBe('Langue enregistrée : Zarma.');
   });
+  it('n’affiche aucun message quand l’écran montre déjà le choix', () => {
+    const store = TestBed.inject(LocaleStore);
+    store.select('ha', false);
+    expect(store.active()).toBe('ha');
+    expect(readLocale()).toBe('ha');
+    expect(load).not.toHaveBeenCalled();
+    expect(TestBed.inject(Toaster).message()).toBeFalsy();
+  });
 });

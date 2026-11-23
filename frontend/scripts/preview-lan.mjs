@@ -51,7 +51,10 @@ createServer(async (req, res) => {
   res.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache' });
   res.end(body);
 }).listen(port, '0.0.0.0', () => {
-  const addresses = Object.values(networkInterfaces()).flat()
-    .filter((i) => i && i.family === 'IPv4' && !i.internal).map((i) => `http://${i.address}:${port}`);
-  console.log(`Aperçu prêt. Sur le téléphone (même Wi-Fi), essayez :\n  ${addresses.join('\n  ')}`);
+  const candidates = Object.entries(networkInterfaces()).flatMap(([name, list]) =>
+    (list ?? []).filter((i) => i.family === 'IPv4' && !i.internal).map((i) => ({ name, url: `http://${i.address}:${port}` })));
+  // Les cartes virtuelles (VirtualBox, WSL, Hyper-V) ne sont pas joignables depuis un téléphone.
+  const wifi = candidates.filter((candidate) => /wi-?fi|wlan/i.test(candidate.name));
+  const addresses = (wifi.length ? wifi : candidates).map((candidate) => candidate.url);
+  console.log(`Aperçu prêt.\n  Sur ce PC : http://localhost:${port}\n  Sur le téléphone (même Wi-Fi) :\n  ${addresses.join('\n  ')}`);
 });

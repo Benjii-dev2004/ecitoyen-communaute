@@ -86,10 +86,11 @@ La connexion se fait par numéro de téléphone et code reçu par SMS (P1). En d
 sont **simulés** : rien n'est envoyé. Le code est préparé par le **worker**, qui doit donc tourner
 (`.\scripts\dev.ps1 worker`). Sur l'écran du code, l'encadré « Mode démonstration » propose
 « Utiliser le code reçu » : il lit les derniers SMS simulés (route `/api/v1/dev/sms-outbox`, active
-seulement si `DEBUG` est vrai). Les numéros de démonstration (+227 00…) fonctionnent aussi.
+seulement si `DEBUG` est vrai). Les numéros de démonstration fonctionnent aussi, à saisir **avec
+l'indicatif** (par exemple `+227 00 00 00 03`) : sans lui, « 00 » est lu comme un préfixe international.
 
-Au premier lancement, l'application montre le choix de la langue et trois écrans de présentation.
-Pour les revoir, effacer les données du site dans le navigateur.
+Au premier lancement, l'application montre une page d'accueil avec le choix de la langue, puis
+trois écrans de présentation. Pour les revoir sans compte connecté : <http://localhost:4200/welcome>.
 
 ## Faire un don simulé
 

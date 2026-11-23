@@ -17,14 +17,15 @@ export class LocaleStore {
   private readonly toaster = inject(Toaster);
   readonly active = signal<Locale>(readLocale());
   constructor() { this.document.documentElement.lang = this.active(); }
-  select(value: string): void {
+  /** `announce` à faux quand l'écran montre déjà le choix (coche de la page d'accueil). */
+  select(value: string, announce = true): void {
     if (!locales.includes(value as Locale) || value === this.active()) return;
     const locale = value as Locale;
     this.active.set(locale);
     this.document.documentElement.lang = locale;
     this.translation.setActiveLang(locale);
     try { localStorage.setItem('ecitoyen.locale', locale); } catch { /* Navigation privée. */ }
-    this.confirm(locale);
+    if (announce) this.confirm(locale);
   }
   /** Confirme le choix dans la langue choisie, une fois ses textes chargés (A11.2, principe 4). */
   private confirm(locale: Locale): void {
