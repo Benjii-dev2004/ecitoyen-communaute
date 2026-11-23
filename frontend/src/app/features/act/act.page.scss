@@ -86,3 +86,4 @@
 .now-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .now-copy span { color: var(--ink-2); font-size: 15px; }
 .now .go { color: var(--green-700); font-size: 20px; }
+.now-list { display: grid; gap: 10px; }

@@ -106,6 +106,9 @@ def test_b11_scheduled_tasks_exist_but_wait_for_their_step() -> None:
         "apps.transparency.tasks.daily_integrity_check",
         "apps.payments.tasks.check_pending_donations",
         "apps.payments.tasks.reconcile",
+        "apps.events.tasks.update_event_statuses",
+        "apps.events.tasks.send_event_reminders",
+        "apps.events.tasks.process_review_queue",
     }
     nightly = tasks.get(name="Contrôle d'intégrité et empreinte du jour")
     assert nightly.crontab is not None

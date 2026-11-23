@@ -19,7 +19,7 @@ from apps.geo.models import Quartier
 from apps.ledger import services as ledger
 from apps.ledger.models import LedgerAccount, LedgerLine, LedgerTransaction
 from apps.notifications import services as notifications
-from apps.notifications.sms_texts import fcfa, plain_text
+from apps.notifications.sms_texts import SMS_MAX_LENGTH, fcfa, plain_text
 from apps.parameters.services import get_int
 from apps.projects.models import AllocationRequest, BudgetItem, Project
 from apps.uploads import services as uploads
@@ -31,6 +31,7 @@ ACTIVE_STATES = (Project.Status.VOTING, *OPEN_STATES)
 # Sorties d'un projet qui ne réduisent pas « collecté » : dépenses et reliquat rendu au coffre.
 OUTFLOW_TYPES = (LedgerTransaction.Type.EXPENSE_PAYOUT, LedgerTransaction.Type.PROJECT_RELEASE)
 MIN_REASON_LENGTH = 5
+MIN_SMS_TITLE = 12
 
 
 @dataclass(frozen=True)
@@ -441,18 +442,15 @@ def _tell_donors(project_id: UUID, released: int) -> None:
         project=project, status=Donation.Status.SUCCEEDED
     ).select_related("donor")
     link = f"{_app_url()}/p/{project.slug}"
-    title = plain_text(project.title, 40)
+    place = plain_text(project.quartier.name, 24)
     if project.status == Project.Status.COMPLETED:
-        sms = f"eCitoyen : le projet {title} est termine. Photos et comptes : {link}"
+        frame = "eCitoyen : le projet {title} est termine. Photos et comptes : {link}"
         heading, body = (
             "Projet terminé",
             (f"« {project.title} » est terminé : photos et comptes sont sur sa page."),
         )
     else:
-        place = plain_text(project.quartier.name, 24)
-        sms = (
-            f"eCitoyen : projet {title} annule. Le reste des fonds va au coffre de {place}. {link}"
-        )
+        frame = "eCitoyen : projet {title} annule. Reste des fonds au coffre de {place}. {link}"
         heading, body = (
             "Projet annulé",
             (
@@ -460,6 +458,12 @@ def _tell_donors(project_id: UUID, released: int) -> None:
                 f"Le reste des fonds ({fcfa(released)} FCFA) retourne au coffre du quartier."
             ),
         )
+    # A9 : 160 caractères au plus ; le titre s'adapte pour que le lien reste entier.
+    room = SMS_MAX_LENGTH - len(frame.format(title="", place=place, link=link))
+    if room < MIN_SMS_TITLE:
+        link = _app_url()
+        room = SMS_MAX_LENGTH - len(frame.format(title="", place=place, link=link))
+    sms = frame.format(title=plain_text(project.title, room), place=place, link=link)
     phones: set[str] = set()
     users: set[UUID] = set()
     for donation in donations:

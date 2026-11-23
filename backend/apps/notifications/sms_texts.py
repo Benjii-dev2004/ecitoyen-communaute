@@ -46,3 +46,16 @@ def plain_text(text: str, limit: int) -> str:
 def fcfa(amount: int) -> str:
     """« 10 000 » : espace comme séparateur de milliers (B15)."""
     return f"{amount:,}".replace(",", " ")
+
+
+def event_reminder_text(title: str, hour: str, address: str, locale: str, *, tomorrow: bool) -> str:
+    """SEA-03 — rappel d'une séance, la veille ou 1 h avant."""
+    with translation.override(locale):
+        day = _("demain") if tomorrow else _("aujourd'hui")
+        text = _("eCitoyen : rappel, seance %(title)s %(day)s a %(hour)s. Lieu : %(address)s") % {
+            "title": plain_text(title, 50),
+            "day": day,
+            "hour": hour,
+            "address": plain_text(address, 40) or "-",
+        }
+    return text[:SMS_MAX_LENGTH]

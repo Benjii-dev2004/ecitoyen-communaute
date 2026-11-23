@@ -4,7 +4,7 @@ import { IonContent, IonHeader, IonIcon } from '@ionic/angular/standalone';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
 import {
-  arrowForward, createOutline, heartOutline, homeOutline, informationCircleOutline, languageOutline, lockClosedOutline,
+  arrowForward, calendarOutline, createOutline, heartOutline, homeOutline, informationCircleOutline, languageOutline, lockClosedOutline,
   logOutOutline, person, ribbonOutline, shieldCheckmarkOutline, sparklesOutline, warningOutline,
 } from 'ionicons/icons';
 import { SessionStore } from '../../core/session';
@@ -63,6 +63,11 @@ import { Residence } from './residence';
             <a class="row action" routerLink="/me/dons">
               <span class="icon-tile sm orange"><ion-icon name="heart-outline" aria-hidden="true" /></span>
               <div class="row-text"><strong>{{ t('myDonations') }}</strong><span>{{ t('myDonationsText') }}</span></div>
+              <ion-icon name="arrow-forward" class="go" aria-hidden="true" />
+            </a>
+            <a class="row action" routerLink="/me/seances">
+              <span class="icon-tile sm"><ion-icon name="calendar-outline" aria-hidden="true" /></span>
+              <div class="row-text"><strong>{{ t('myEvents') }}</strong><span>{{ t('myEventsText') }}</span></div>
               <ion-icon name="arrow-forward" class="go" aria-hidden="true" />
             </a>
             <a class="row action" routerLink="/auth/name">
@@ -139,7 +144,7 @@ export class MePage {
 
   constructor() {
     addIcons({
-      arrowForward, createOutline, heartOutline, homeOutline, informationCircleOutline, languageOutline, lockClosedOutline,
+      arrowForward, calendarOutline, createOutline, heartOutline, homeOutline, informationCircleOutline, languageOutline, lockClosedOutline,
       logOutOutline, person, ribbonOutline, shieldCheckmarkOutline, sparklesOutline, warningOutline,
     });
   }

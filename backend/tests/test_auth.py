@@ -662,3 +662,17 @@ def test_b17_audit_chain_detects_tampering(staff: User) -> None:
         action="test.forged", entity_type="x", entity_id="1", prev_hash=last.hash, hash="0" * 64
     )
     assert not audit.verify_chain()
+
+
+def test_b7_token_survives_a_small_clock_step_but_still_expires() -> None:
+    """Horloge qui recule (WSL, serveurs décalés) : le jeton reste valable, l'expiration aussi."""
+    user_id, session_id = uuid4(), uuid4()
+    ahead = timezone.now() + timedelta(seconds=3)
+    with patch("apps.users.tokens.timezone.now", return_value=ahead):
+        token = tokens.issue_access_token(user_id, session_id, "CITIZEN")
+    assert tokens.read_access_token(token).user_id == user_id
+    past = timezone.now() - tokens.ACCESS_TTL - timedelta(seconds=5)
+    with patch("apps.users.tokens.timezone.now", return_value=past):
+        expired = tokens.issue_access_token(user_id, session_id, "CITIZEN")
+    with pytest.raises(tokens.InvalidToken):
+        tokens.read_access_token(expired)

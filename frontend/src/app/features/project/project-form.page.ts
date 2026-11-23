@@ -109,7 +109,7 @@ interface Line {
         @if (existing(); as p) {
           <section class="cover">
             <h2 class="field-label">{{ t('cover') }}</h2>
-            <app-photo-picker purpose="COVER" [projectId]="p.id" [photos]="p.cover ? [p.cover] : []" (added)="useCover($event)" />
+            <app-photo-picker purpose="COVER" [targetId]="p.id" [photos]="p.cover ? [p.cover] : []" (added)="useCover($event)" />
           </section>
         }
 

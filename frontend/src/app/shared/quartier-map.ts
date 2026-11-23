@@ -11,7 +11,7 @@ export const SCORE_COLORS = ['#c62828', '#e4572e', '#d99a06', '#6aa84f', '#0f8a3
 export const UNRANKED_COLOR = '#7b8791';
 const CSS_ID = 'leaflet-css';
 
-function ensureLeafletCss(): void {
+export function ensureLeafletCss(): void {
   if (document.getElementById(CSS_ID)) return;
   const link = document.createElement('link');
   link.id = CSS_ID;

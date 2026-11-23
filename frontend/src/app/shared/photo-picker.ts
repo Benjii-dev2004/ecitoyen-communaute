@@ -2,17 +2,19 @@ import { Component, DestroyRef, inject, input, output, signal } from '@angular/c
 import { IonIcon } from '@ionic/angular/standalone';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { alertCircle, cameraOutline, checkmarkCircle } from 'ionicons/icons';
+import { alertCircle, cameraOutline, checkmarkCircle, cloudOfflineOutline } from 'ionicons/icons';
 import { MediaOut } from '../api/models/media-out';
 import { PhotoOut } from '../api/models/photo-out';
 import { apiFailure } from '../core/entry';
 import { MediaUploader, checkPhoto } from '../core/media-upload';
+import { OfflineQueue } from '../core/offline-queue';
+import { compressPhoto } from '../core/photo-compress';
 
 type Purpose = 'COVER' | 'BEFORE' | 'AFTER';
 interface Pending {
   key: number;
   preview: string;
-  state: 'sending' | 'processing' | 'failed';
+  state: 'sending' | 'processing' | 'queued' | 'failed';
   message?: string;
 }
 
@@ -71,6 +73,8 @@ interface Pending {
             <img [src]="item.preview" alt="" />
             @if (item.state === 'failed') {
               <span class="state"><ion-icon name="alert-circle" aria-hidden="true" /></span>
+            } @else if (item.state === 'queued') {
+              <span class="state"><ion-icon name="cloud-offline-outline" aria-hidden="true" /></span>
             } @else {
               <span class="spin" aria-hidden="true"></span>
             }
@@ -87,7 +91,7 @@ interface Pending {
         @if (item.state === 'failed') {
           <p class="alert" role="alert"><ion-icon name="alert-circle" aria-hidden="true" />{{ item.message }}</p>
         } @else {
-          <p class="hint" role="status">{{ item.state === 'sending' ? t('sending') : t('processing') }}</p>
+          <p class="hint" role="status">{{ t(item.state) }}</p>
         }
       }
     </ng-container>
@@ -95,8 +99,10 @@ interface Pending {
 })
 export class PhotoPicker {
   private readonly uploader = inject(MediaUploader);
+  private readonly queue = inject(OfflineQueue);
   private readonly transloco = inject(TranslocoService);
-  readonly projectId = input.required<string>();
+  readonly targetKind = input<'project' | 'event'>('project');
+  readonly targetId = input.required<string>();
   readonly purpose = input.required<Purpose>();
   readonly photos = input<PhotoOut[]>([]);
   readonly canAdd = input(true);
@@ -106,11 +112,11 @@ export class PhotoPicker {
   private readonly previews = new Set<string>();
 
   constructor() {
-    addIcons({ alertCircle, cameraOutline, checkmarkCircle });
+    addIcons({ alertCircle, cameraOutline, checkmarkCircle, cloudOfflineOutline });
     inject(DestroyRef).onDestroy(() => this.previews.forEach((url) => URL.revokeObjectURL(url)));
   }
 
-  pick(event: Event): void {
+  async pick(event: Event): Promise<void> {
     const field = event.target as HTMLInputElement;
     const file = field.files?.[0];
     field.value = '';
@@ -127,7 +133,8 @@ export class PhotoPicker {
       return;
     }
     this.pending.update((items) => [...items.filter((item) => item.state !== 'failed'), { key, preview, state: 'sending' }]);
-    this.uploader.upload(file, { purpose: this.purpose(), targetKind: 'project', targetId: this.projectId() }).subscribe({
+    const light = await compressPhoto(file);
+    this.uploader.upload(light, { purpose: this.purpose(), targetKind: this.targetKind(), targetId: this.targetId() }).subscribe({
       next: (step) => {
         if (step.step === 'processing') this.set(key, { state: 'processing' });
         if (step.step !== 'done') return;
@@ -142,6 +149,12 @@ export class PhotoPicker {
       },
       error: (error: unknown) => {
         const failure = apiFailure(error);
+        // B14 : sans réseau, une photo de séance attend sur l'appareil.
+        if (failure.code === 'OFFLINE' && this.targetKind() === 'event' && this.purpose() !== 'COVER') {
+          void this.queue.addPhoto(this.targetId(), this.purpose() as 'BEFORE' | 'AFTER', light);
+          this.set(key, { state: 'queued' });
+          return;
+        }
         this.set(key, { state: 'failed', message: failure.message || this.transloco.translate<string>('photos.failed') });
       },
     });

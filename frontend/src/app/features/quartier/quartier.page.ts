@@ -19,6 +19,7 @@ import { CountUp } from '../../shared/count-up';
 import { NiameyDatePipe } from '../../shared/format';
 import { PageChrome } from '../../shared/page-chrome';
 import { TopBar } from '../../shared/top-bar';
+import { QuartierEvents } from '../event/quartier-events';
 import { QuartierProjects } from '../project/quartier-projects';
 
 type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { state: 'ready'; quartier: QuartierDetail };
@@ -28,7 +29,7 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
   selector: 'app-quartier',
   imports: [
     IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, NiameyDatePipe, CountUp,
-    QuartierProjects,
+    QuartierEvents, QuartierProjects,
   ],
   styleUrl: './quartier.page.scss',
   template: `
@@ -131,6 +132,10 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
                 <span>{{ t('constitutionText') }}</span>
               </p>
             }
+
+            <section class="card projects reveal" style="--d: 170ms">
+              <app-quartier-events [quartierId]="q.id" [quartierSlug]="q.slug" [canCreate]="isAnimatorHere()" />
+            </section>
 
             <section class="card projects reveal" style="--d: 180ms">
               <app-quartier-projects [quartierId]="q.id" [quartierSlug]="q.slug" [canCreate]="isAnimatorHere()" />

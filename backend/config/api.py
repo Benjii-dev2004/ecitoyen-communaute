@@ -12,6 +12,8 @@ from ninja.errors import HttpError, ValidationError
 from apps.communities.api import router as membership_router
 from apps.core.api import router
 from apps.core.errors import ApiError, api_error_response, error_response
+from apps.events.api import reviews_router
+from apps.events.api import router as events_router
 from apps.geo.api import router as geo_router
 from apps.notifications.api import router as dev_router
 from apps.payments.api import router as payments_router
@@ -87,4 +89,6 @@ api.add_router("", payments_router)
 api.add_router("", transparency_router)
 api.add_router("", projects_router)
 api.add_router("", media_router)
+api.add_router("", events_router)
+api.add_router("", reviews_router)
 api.add_router("", dev_router)

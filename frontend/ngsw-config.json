@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "resources": {
+        "files": ["/favicon.ico", "/index.html", "/*.css", "/*.js", "/i18n/*.json", "/logo.svg"]
+      }
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": ["/*.svg", "/*.woff", "/*.woff2", "/media/**", "/vendor/**"]
+      }
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "public-pages",
+      "urls": ["/api/v1/config/public", "/api/v1/quartiers/*", "!/api/v1/quartiers/locate*"],
+      "cacheConfig": { "strategy": "freshness", "maxSize": 40, "maxAge": "1d", "timeout": "5s" }
+    }
+  ]
+}

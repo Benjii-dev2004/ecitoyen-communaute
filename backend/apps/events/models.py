@@ -24,6 +24,13 @@ class Event(UUIDModel):
         SENSIBILISATION = "SENSIBILISATION", "Sensibilisation"
         AUTRE = "AUTRE", "Autre"
 
+    class ModerationReason(models.TextChoices):
+        """SEA-09 et SPEC-04 — pourquoi la séance attend la décision d'un modérateur."""
+
+        NO_REVIEW = "NO_REVIEW", "Pas de revue sous 72 h"
+        DIVERGENT = "DIVERGENT", "Revues contradictoires"
+        LATE_PHOTOS = "LATE_PHOTOS", "Photos reçues en retard"
+
     class Status(models.TextChoices):
         PLANNED = "PLANNED", "Prévue"
         ONGOING = "ONGOING", "En cours"
@@ -67,12 +74,24 @@ class Event(UUIDModel):
     )
     closed_at = models.DateTimeField("clôturée le", null=True, blank=True)
     validated_at = models.DateTimeField("validée le", null=True, blank=True)
+    moderation_reason = models.CharField(
+        "à modérer", max_length=12, choices=ModerationReason.choices, blank=True, db_index=True
+    )
+    moderation_requested_at = models.DateTimeField("modération demandée le", null=True, blank=True)
+    # B8 — une photo géolocalisée à plus de 500 m du lieu : signalée, sans rejet automatique.
+    photo_flagged = models.BooleanField("photo loin du lieu", default=False)
+    reminded_day_before_at = models.DateTimeField("rappel de la veille", null=True, blank=True)
+    reminded_hour_before_at = models.DateTimeField("rappel 1 h avant", null=True, blank=True)
     created_at = models.DateTimeField("créée le", default=timezone.now, editable=False)
     updated_at = models.DateTimeField("modifiée le", auto_now=True)
 
     class Meta:
         verbose_name = "séance"
         verbose_name_plural = "séances"
+        indexes = [
+            models.Index(fields=["quartier", "-starts_at"], name="event_quartier_start_idx"),
+            models.Index(fields=["status", "starts_at"], name="event_status_start_idx"),
+        ]
         constraints = [
             models.CheckConstraint(
                 condition=models.Q(ends_at__gte=models.F("starts_at") + timedelta(minutes=30))

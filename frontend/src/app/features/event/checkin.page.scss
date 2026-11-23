@@ -1,0 +1,45 @@
+// P4 : un seul geste, tenu d'une main, en plein soleil.
+.screen {
+  display: flex; flex-direction: column; gap: 14px; max-width: 480px; margin: 0 auto;
+  padding: 4px var(--gutter) calc(110px + env(safe-area-inset-bottom)); animation: page-in 0.35s ease-out both;
+}
+.back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--green-700); font-weight: 700; text-decoration: none; }
+.back ion-icon { font-size: 20px; }
+h1 { font-size: clamp(27px, 7vw, 34px); outline: 0; }
+.lead { color: var(--ink-2); font-size: 17px; margin-top: -6px; }
+.viewer {
+  position: relative; width: 100%; aspect-ratio: 1; border-radius: var(--radius-l); overflow: hidden;
+  background: linear-gradient(150deg, var(--green-800), var(--green-900));
+}
+.viewer video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; }
+.viewer.live video { opacity: 1; }
+.placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: rgb(255 255 255 / 75%); font-size: 64px; }
+.target {
+  position: absolute; inset: 16%; border-radius: 22px; border: 3px solid #fff;
+  box-shadow: 0 0 0 999px rgb(0 0 0 / 35%); animation: aim 1.6s ease-in-out infinite;
+}
+@keyframes aim { 50% { transform: scale(0.96); } }
+.status { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--green-700); font-weight: 700; }
+.spin { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--green-100); border-top-color: var(--green-700); animation: spin 0.8s linear infinite; }
+.alert {
+  display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--radius-s); background: #fdecec; color: #8e1c1c;
+  font-weight: 600; font-size: 15px; animation: shake 0.4s ease both;
+}
+.alert ion-icon { font-size: 20px; flex-shrink: 0; }
+.btn-block { justify-content: center; gap: 10px; min-height: 58px; font-size: 18px; }
+.btn-block ion-icon { font-size: 21px; }
+.manual { display: grid; gap: 8px; padding-top: 6px; }
+.manual label { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.manual div { display: flex; gap: 8px; }
+.manual input {
+  flex: 1; min-width: 0; height: 54px; padding: 0 12px; border-radius: 14px; border: 2px solid var(--line-strong);
+  background: var(--surface); font: inherit; font-size: 22px; font-weight: 800; letter-spacing: 0.25em; text-align: center;
+}
+.manual input:focus { outline: 0; border-color: var(--green-700); }
+.result { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 18px; text-align: center; }
+.result p { color: var(--ink-2); font-size: 17px; }
+.big { width: 84px; height: 84px; font-size: 44px; border-radius: 28px; }
+.burst { width: 104px; height: 104px; animation: pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.burst svg { width: 100%; height: 100%; }
+.burst circle { fill: var(--green-50); stroke: var(--green-700); stroke-width: 3; stroke-dasharray: 151; stroke-dashoffset: 151; animation: draw 0.6s ease-out 0.1s forwards; }
+.burst path { fill: none; stroke: var(--green-700); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 36; stroke-dashoffset: 36; animation: draw 0.35s ease-out 0.6s forwards; }

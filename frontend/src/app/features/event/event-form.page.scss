@@ -1,0 +1,37 @@
+// P3 : un seul formulaire, de gros champs, le lieu choisi sur la carte.
+.form {
+  display: flex; flex-direction: column; gap: 16px; max-width: 620px; margin: 0 auto;
+  padding: 4px var(--gutter) calc(110px + env(safe-area-inset-bottom)); animation: page-in 0.35s ease-out both;
+}
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--green-700); font-weight: 700; text-decoration: none; }
+.back ion-icon { font-size: 20px; }
+h1 { font-size: clamp(27px, 7vw, 34px); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.input-box.small { min-height: 52px; }
+.input-box.small input, .input-box.small select {
+  flex: 1; width: 100%; min-width: 0; height: 48px; border: 0; outline: 0; background: transparent;
+  font: inherit; font-size: 17px; font-weight: 600; color: var(--ink);
+}
+textarea {
+  width: 100%; padding: 12px 14px; border-radius: var(--radius-m); border: 2px solid var(--line-strong);
+  background: var(--surface); font: inherit; resize: vertical;
+}
+textarea:focus { outline: 0; border-color: var(--green-700); box-shadow: 0 0 0 4px rgb(11 122 52 / 14%); }
+.types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.type { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 34px 8px 8px; border-radius: 16px; font-weight: 700; font-size: 15px; }
+.type .tick { top: 50%; margin-top: -12px; right: 8px; }
+.row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
+.hint { color: var(--ink-2); font-size: 14px; margin-top: 6px; }
+.hint.warn { margin-top: -6px; color: var(--orange-700); }
+.place-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.place-head h2 { margin-bottom: 0; }
+.locate {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px;
+  border: 1.5px solid var(--green-200); background: var(--green-50); color: var(--green-700);
+  font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
+}
+.alert {
+  display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--radius-s); background: #fdecec; color: #8e1c1c;
+  font-weight: 600; font-size: 15px; animation: shake 0.4s ease both;
+}
+.btn-block { justify-content: center; min-height: 58px; font-size: 18px; }

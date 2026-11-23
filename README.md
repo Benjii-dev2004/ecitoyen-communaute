@@ -123,6 +123,23 @@ réel, métadonnées retirées, version WebP et miniature publiées. Une photo d
 plateforme (même réduite ou réenregistrée) est refusée. Le worker doit donc tourner pour qu'une
 photo passe « prête ». Les tests utilisent un stockage en mémoire (`MEDIA_STORAGE=memory`).
 
+## Organiser une séance
+
+Un animateur propose une séance depuis l'onglet Agir ou la page de son quartier : type, date, durée,
+point sur la carte. Le jour J (de 30 minutes avant à 1 heure après), il affiche le **QR de présence**,
+renouvelé toutes les 30 secondes. Chaque participant le scanne (Agir, « Pointer ma présence ») ou
+saisit le code, sur place : la position doit être à moins de 300 m.
+
+Pour clôturer, il faut 5 présences, 2 photos « avant » et 2 photos « après » reçues pendant la séance.
+La séance part alors en revue chez un évaluateur d'un autre quartier de la commune (membre vérifié
+depuis 30 jours). Les cas litigieux (pas de revue sous 72 h, avis contradictoires, photos en retard)
+se tranchent au back-office : **Séances**, filtre « à modérer », action « Trancher la modération ».
+
+Sans réseau, la présence et les photos attendent sur le téléphone et partent au retour de la
+connexion. L'ouverture de l'application sans réseau passe par le service worker, actif uniquement
+dans la version de production (`npm run build`). La caméra exige HTTPS ou `localhost` : sur un
+téléphone en Wi-Fi local, utilisez la saisie du code. `backend`, `worker` et `beat` doivent tourner.
+
 ## Importer les quartiers réels
 
 Le fichier CSV du porteur du projet (B21) contient, par ligne : région, commune, quartier, latitude
@@ -201,11 +218,13 @@ doit republier les ports.
 - Médias et projets (étape 7) : envoi direct au stockage, traitement des images, refus d'une
   photo déjà utilisée ; projets avec budget, soumission, allocations validées par deux trésoriers,
   clôture et annulation avec retour du reliquat au coffre ; page projet et formulaire.
+- Séances (étape 8) : création, inscription, QR rotatif, présence GPS en ligne et hors ligne,
+  photos, clôture, revue croisée, modération et rappels ; service worker et file hors ligne.
 - Ionic 8 / Angular standalone : premier lancement (P1), Accueil, Carte, Agir, Classement, Moi ;
   thème A11.1 et langue mémorisée.
 - Catalogues Transloco fr/ha/dje. **Haoussa et zarma : textes français de repli**, traduction native à fournir et relire.
 
-Les autres actions (séances, signalements, dépenses, votes) sont annoncées sans être encore actives.
+Les autres actions (signalements, dépenses, votes) sont annoncées sans être encore actives.
 Le back-office exige la double authentification ; `ADMIN_ENABLED=false` le retire.
 Le socle n'est pas un déploiement de production. Voir [les décisions](docs/decisions.md)
 et [la revue de l'étape 5](docs/revue-etape-5.md) pour les limites et résultats de vérification.

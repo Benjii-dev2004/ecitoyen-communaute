@@ -48,7 +48,9 @@ def _decode(token: str, kind: str) -> dict[str, Any]:
             settings.JWT_SECRET,
             algorithms=[_ALGORITHM],
             issuer=_ISSUER,
-            options={"require": ["exp", "iat", "sub", "typ"]},
+            # L'expiration fait foi. Refuser un `iat` « dans le futur » rejetait des jetons tout
+            # neufs dès que l'horloge reculait d'une seconde ou que deux serveurs étaient décalés.
+            options={"require": ["exp", "iat", "sub", "typ"], "verify_iat": False},
         )
     except jwt.PyJWTError as exc:
         raise InvalidToken from exc

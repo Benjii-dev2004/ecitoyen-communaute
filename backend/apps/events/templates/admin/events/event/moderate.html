@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% comment %}SEA-09, SPEC-04 — le modérateur tranche : séance sans revue, revues contradictoires ou photos en retard.{% endcomment %}
+{% block content %}
+<form method="post" class="max-w-2xl">
+    {% csrf_token %}
+    <p class="mb-4">La décision est inscrite comme une revue, avec sa note et son motif, puis annoncée à l'équipe et aux participants.</p>
+    <ul class="mb-4 list-disc ml-6">
+        {% for event in events %}
+            <li>{{ event }} — {{ event.quartier }} — {{ event.get_moderation_reason_display }}{% if event.photo_flagged %} — photo loin du lieu{% endif %}<input type="hidden" name="_selected_action" value="{{ event.pk }}"></li>
+        {% endfor %}
+    </ul>
+    {% include "unfold/helpers/field.html" with field=form.decision %}
+    {% include "unfold/helpers/field.html" with field=form.cleanliness %}
+    {% include "unfold/helpers/field.html" with field=form.comment %}
+    <input type="hidden" name="action" value="{{ action }}">
+    <button type="submit" name="apply" value="1" class="bg-primary-600 text-white font-medium px-3 py-2 rounded-default">Enregistrer la décision</button>
+</form>
+{% endblock %}

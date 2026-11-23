@@ -5,7 +5,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
 import {
   calendarOutline, chevronForward, constructOutline, fingerPrintOutline, heart, lockClosedOutline, mapOutline, megaphoneOutline,
-  peopleCircleOutline, qrCodeOutline, receiptOutline, shieldCheckmarkOutline,
+  peopleCircleOutline, qrCodeOutline, receiptOutline, ribbonOutline, shieldCheckmarkOutline,
 } from 'ionicons/icons';
 import { SessionStore } from '../../core/session';
 import { PageChrome } from '../../shared/page-chrome';
@@ -53,18 +53,35 @@ import { TopBar } from '../../shared/top-bar';
 
         <section class="section">
           <h2 class="now-title">{{ t('nowTitle') }}</h2>
-          @if (animatorOf(); as q) {
-            <a class="card now press" [routerLink]="['/q', q.slug, 'projets', 'nouveau']">
-              <span class="icon-tile sm ink"><ion-icon name="construct-outline" aria-hidden="true" /></span>
-              <span class="now-copy"><strong>{{ t('actions.projectTitle') }}</strong><span>{{ t('actions.projectText') }}</span></span>
+          <div class="now-list">
+            <a class="card now press" routerLink="/pointer">
+              <span class="icon-tile sm"><ion-icon name="qr-code-outline" aria-hidden="true" /></span>
+              <span class="now-copy"><strong>{{ t('actions.checkinTitle') }}</strong><span>{{ t('actions.checkinText') }}</span></span>
               <ion-icon name="chevron-forward" class="go" aria-hidden="true" />
             </a>
-          } @else {
-            <div class="card now">
-              <span class="icon-tile sm ink"><ion-icon name="construct-outline" aria-hidden="true" /></span>
-              <span class="now-copy"><strong>{{ t('actions.projectTitle') }}</strong><span>{{ t('projectAnimators') }}</span></span>
-            </div>
-          }
+            @if (animatorOf(); as q) {
+              <a class="card now press" [routerLink]="['/q', q.slug, 'seances', 'nouvelle']">
+                <span class="icon-tile sm blue"><ion-icon name="calendar-outline" aria-hidden="true" /></span>
+                <span class="now-copy"><strong>{{ t('actions.eventTitle') }}</strong><span>{{ t('actions.eventText') }}</span></span>
+                <ion-icon name="chevron-forward" class="go" aria-hidden="true" />
+              </a>
+              <a class="card now press" [routerLink]="['/q', q.slug, 'projets', 'nouveau']">
+                <span class="icon-tile sm ink"><ion-icon name="construct-outline" aria-hidden="true" /></span>
+                <span class="now-copy"><strong>{{ t('actions.projectTitle') }}</strong><span>{{ t('actions.projectText') }}</span></span>
+                <ion-icon name="chevron-forward" class="go" aria-hidden="true" />
+              </a>
+            } @else {
+              <div class="card now">
+                <span class="icon-tile sm ink"><ion-icon name="construct-outline" aria-hidden="true" /></span>
+                <span class="now-copy"><strong>{{ t('teamActions') }}</strong><span>{{ t('projectAnimators') }}</span></span>
+              </div>
+            }
+            <a class="card now press" routerLink="/revues">
+              <span class="icon-tile sm amber"><ion-icon name="ribbon-outline" aria-hidden="true" /></span>
+              <span class="now-copy"><strong>{{ t('actions.reviewTitle') }}</strong><span>{{ t('actions.reviewText') }}</span></span>
+              <ion-icon name="chevron-forward" class="go" aria-hidden="true" />
+            </a>
+          </div>
         </section>
 
         <section class="section">
@@ -108,14 +125,12 @@ export class ActPage {
   readonly gestures = ['amount', 'operator', 'confirm'];
   readonly actions = [
     { key: 'report', icon: 'megaphone-outline', tone: 'orange', role: '' },
-    { key: 'checkin', icon: 'qr-code-outline', tone: 'green', role: '' },
-    { key: 'event', icon: 'calendar-outline', tone: 'blue', role: 'animator' },
     { key: 'expense', icon: 'receipt-outline', tone: 'amber', role: 'animatorTreasurer' },
   ];
   constructor() {
     addIcons({
       calendarOutline, chevronForward, constructOutline, fingerPrintOutline, heart, lockClosedOutline, mapOutline, megaphoneOutline,
-      peopleCircleOutline, qrCodeOutline, receiptOutline, shieldCheckmarkOutline,
+      peopleCircleOutline, qrCodeOutline, receiptOutline, ribbonOutline, shieldCheckmarkOutline,
     });
   }
 }

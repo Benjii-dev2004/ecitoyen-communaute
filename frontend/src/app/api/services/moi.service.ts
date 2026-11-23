@@ -14,8 +14,11 @@ import { getMe } from '../fn/moi/get-me';
 import { GetMe$Params } from '../fn/moi/get-me';
 import { listMyDonations } from '../fn/moi/list-my-donations';
 import { ListMyDonations$Params } from '../fn/moi/list-my-donations';
+import { listMyEvents } from '../fn/moi/list-my-events';
+import { ListMyEvents$Params } from '../fn/moi/list-my-events';
 import { MeOut } from '../models/me-out';
 import { MyDonationOut } from '../models/my-donation-out';
+import { MyEventOut } from '../models/my-event-out';
 import { updateMe } from '../fn/moi/update-me';
 import { UpdateMe$Params } from '../fn/moi/update-me';
 
@@ -127,6 +130,41 @@ export class MoiService extends BaseService {
     const resp = this.listMyDonations$Response(params, context);
     return resp.pipe(
       map((r: StrictHttpResponse<Array<MyDonationOut>>): Array<MyDonationOut> => r.body)
+    );
+  }
+
+  /** Path part for operation `listMyEvents()` */
+  static readonly ListMyEventsPath = '/api/v1/me/events';
+
+  /**
+   * My Events.
+   *
+   * Mes séances : inscriptions et présences.
+   *
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `listMyEvents()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  listMyEvents$Response(params?: ListMyEvents$Params, context?: HttpContext): Observable<StrictHttpResponse<Array<MyEventOut>>> {
+    const obs = listMyEvents(this.http, this.rootUrl, params, context);
+    return obs;
+  }
+
+  /**
+   * My Events.
+   *
+   * Mes séances : inscriptions et présences.
+   *
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `listMyEvents$Response()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  listMyEvents(params?: ListMyEvents$Params, context?: HttpContext): Observable<Array<MyEventOut>> {
+    const resp = this.listMyEvents$Response(params, context);
+    return resp.pipe(
+      map((r: StrictHttpResponse<Array<MyEventOut>>): Array<MyEventOut> => r.body)
     );
   }
 

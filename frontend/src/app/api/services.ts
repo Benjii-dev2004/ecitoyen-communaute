@@ -10,4 +10,6 @@ export { DonsService } from './services/dons.service';
 export { TransparenceService } from './services/transparence.service';
 export { ProjetsService } from './services/projets.service';
 export { MediasService } from './services/medias.service';
+export { SeancesService } from './services/seances.service';
+export { RevuesService } from './services/revues.service';
 export { DeveloppementService } from './services/developpement.service';

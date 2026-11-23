@@ -448,6 +448,22 @@ def test_rg_prj_06_cancellation_by_animator_then_treasurer(client: Client) -> No
     )
 
 
+def test_a9_donor_sms_keeps_the_link_even_with_a_long_title(client: Client, settings: Any) -> None:
+    settings.APP_URL = "https://app.ecitoyen.test"
+    team = Team()
+    long_title = "Réhabilitation complète de la grande place du marché et de ses abords"
+    project = create(client, team.animator, title=long_title).json()
+    act(client, team.animator, f"/projects/{project['id']}/submit")
+    open_account("PROJECT", "Projet", project_id=project["id"])
+    donate_to(project["id"], 1_000, "+22790000054")
+    cancel = f"/projects/{project['id']}/cancel"
+    act(client, team.animator, cancel, {"reason": "Terrain indisponible"}, str(uuid4()))
+    act(client, team.treasurer, cancel, {}, str(uuid4()))
+    body = SmsMessage.objects.get(template="project_closed").body
+    assert len(body) <= 160 and "annule" in body
+    assert body.endswith("https://app.ecitoyen.test") or project["slug"] in body
+
+
 def test_rg_prj_06_a_draft_is_dropped_directly(client: Client) -> None:
     team = Team()
     draft = create(client, team.animator).json()

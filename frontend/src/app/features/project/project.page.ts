@@ -132,12 +132,12 @@ const LEDGER_PAGE = 20;
                 <h2><ion-icon name="camera-outline" aria-hidden="true" />{{ t('photosTitle') }}</h2>
                 <h3>{{ t('before') }}</h3>
                 @if (p.beforePhotos.length || p.permissions.canUploadPhotos) {
-                  <app-photo-picker purpose="BEFORE" [projectId]="p.id" [photos]="p.beforePhotos"
+                  <app-photo-picker purpose="BEFORE" [targetId]="p.id" [photos]="p.beforePhotos"
                     [canAdd]="p.permissions.canUploadPhotos" (added)="refresh()" />
                 }
                 <h3>{{ t('after', { count: p.minAfterPhotos }) }}</h3>
                 @if (p.afterPhotos.length || p.permissions.canUploadPhotos) {
-                  <app-photo-picker purpose="AFTER" [projectId]="p.id" [photos]="p.afterPhotos"
+                  <app-photo-picker purpose="AFTER" [targetId]="p.id" [photos]="p.afterPhotos"
                     [canAdd]="p.permissions.canUploadPhotos && p.status !== 'DRAFT'" (added)="refresh()" />
                 } @else {
                   <p class="muted">{{ t('afterSoon') }}</p>

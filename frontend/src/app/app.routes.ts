@@ -82,6 +82,42 @@ export const routes: Routes = [
         loadComponent: () => import('./features/project/project-form.page').then((m) => m.ProjectFormPage),
       },
       {
+        path: 'q/:slug/seances/nouvelle',
+        canActivate: [signedInGuard],
+        data: { mode: 'create' },
+        loadComponent: () => import('./features/event/event-form.page').then((m) => m.EventFormPage),
+      },
+      { path: 's/:id', loadComponent: () => import('./features/event/event.page').then((m) => m.EventPage) },
+      {
+        path: 's/:id/modifier',
+        canActivate: [signedInGuard],
+        data: { mode: 'edit' },
+        loadComponent: () => import('./features/event/event-form.page').then((m) => m.EventFormPage),
+      },
+      {
+        path: 's/:id/qr',
+        canActivate: [signedInGuard],
+        loadComponent: () => import('./features/event/event-qr.page').then((m) => m.EventQrPage),
+      },
+      // SEA-05 : le pointage doit s'ouvrir sans réseau, donc sans contrôle de session au routage.
+      { path: 's/:id/pointer', loadComponent: () => import('./features/event/checkin.page').then((m) => m.CheckinPage) },
+      { path: 'pointer', loadComponent: () => import('./features/event/checkin.page').then((m) => m.CheckinPage) },
+      {
+        path: 'me/seances',
+        canActivate: [signedInGuard],
+        loadComponent: () => import('./features/event/my-events.page').then((m) => m.MyEventsPage),
+      },
+      {
+        path: 'revues',
+        canActivate: [signedInGuard],
+        loadComponent: () => import('./features/event/reviews.page').then((m) => m.ReviewsPage),
+      },
+      {
+        path: 'revues/:id',
+        canActivate: [signedInGuard],
+        loadComponent: () => import('./features/event/review.page').then((m) => m.ReviewPage),
+      },
+      {
         path: 'transparence',
         loadComponent: () => import('./features/transparency/transparency.page').then((m) => m.TransparencyPage),
       },

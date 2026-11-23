@@ -65,6 +65,8 @@ class TargetRule:
     model: type[models.Model]
     purposes: tuple[str, ...]
     authorize: Callable[[User, Any, str], None]
+    # Réaction quand une photo devient « prête » (ex. position loin du lieu d'une séance, B8).
+    on_ready: Callable[[Media], None] | None = None
 
 
 TARGETS: dict[str, TargetRule] = {}
@@ -259,7 +261,17 @@ def process(media_id: UUID) -> Media | None:
             media.exif_location = Point(image.location[1], image.location[0], srid=4326)
         media.status = Media.Status.READY
         media.save()
+        _after_ready(media)
     return media
+
+
+def _after_ready(media: Media) -> None:
+    if media.target_type is None:
+        return
+    model = media.target_type.model_class()
+    for rule in TARGETS.values():
+        if rule.model is model and rule.on_ready is not None:
+            rule.on_ready(media)
 
 
 def ready_for(target: models.Model, purpose: str) -> models.QuerySet[Media]:

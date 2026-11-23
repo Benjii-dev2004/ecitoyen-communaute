@@ -1,13 +1,19 @@
 """Mise en file des SMS (B4.13) et notifications dans l'application. L'envoi se fait dans le
 worker, après validation de la transaction (B7, B12)."""
 
+from collections.abc import Iterable
+from datetime import datetime
 from typing import Any
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 from django.db import transaction
+from django.utils import timezone
 
 from apps.notifications.models import Notification, SmsMessage
 from apps.notifications.sms_texts import CODE_MASK, otp_text
+
+NIAMEY = ZoneInfo("Africa/Niamey")
 
 
 def queue_otp_sms(
@@ -50,3 +56,21 @@ def notify(
     return Notification.objects.create(
         user_id=user_id, type=type, title=title[:140], body=body, data=data
     )
+
+
+def notify_many(
+    user_ids: Iterable[UUID], *, type: str, title: str, body: str, data: dict[str, Any]
+) -> int:
+    """Même notification à plusieurs personnes (membres d'un quartier, évaluateurs…)."""
+    rows = [
+        Notification(user_id=user_id, type=type, title=title[:140], body=body, data=data)
+        for user_id in set(user_ids)
+    ]
+    Notification.objects.bulk_create(rows, batch_size=500)
+    return len(rows)
+
+
+def is_quiet_hour(moment: datetime | None = None) -> bool:
+    """A9 — aucun SMS entre 21 h et 7 h (heure de Niamey), sauf les codes de connexion."""
+    hour = (moment or timezone.now()).astimezone(NIAMEY).hour
+    return hour >= 21 or hour < 7

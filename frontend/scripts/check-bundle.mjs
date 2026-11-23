@@ -1,7 +1,9 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 const directory = new URL('../dist/ecitoyen/browser/', import.meta.url);
-const files = (await readdir(directory)).filter(name => name.endsWith('.js'));
+// Les fichiers du service worker tournent à part : ils ne sont pas du JavaScript de l'application.
+const workers = new Set(['ngsw-worker.js', 'safety-worker.js', 'worker-basic.min.js']);
+const files = (await readdir(directory)).filter(name => name.endsWith('.js') && !workers.has(name));
 if (!files.length) throw new Error('Aucun bundle trouvé. Lancez la compilation.');
 let total = 0;
 for (const file of files) total += gzipSync(await readFile(new URL(file, directory))).length;

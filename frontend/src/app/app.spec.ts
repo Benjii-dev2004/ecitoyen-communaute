@@ -6,7 +6,8 @@ describe('A11.3 — navigation citoyenne', () => {
     const tabs = routes.find(route => route.children)?.children?.filter(route => route.loadComponent);
     expect(tabs?.map(route => route.path)).toEqual([
       'home','map','act','ranking','me','me/dons','q/:slug','q/:slug/donner','q/:slug/coffre',
-      'q/:slug/projets/nouveau','p/:slug','p/:slug/modifier','transparence',
+      'q/:slug/projets/nouveau','p/:slug','p/:slug/modifier','q/:slug/seances/nouvelle','s/:id','s/:id/modifier',
+      's/:id/qr','s/:id/pointer','pointer','me/seances','revues','revues/:id','transparence',
     ]);
   });
   it('P1 — premier lancement et connexion chargés à la demande', () => {

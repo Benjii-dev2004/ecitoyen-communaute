@@ -2976,6 +2976,1104 @@
         ]
       }
     },
+    "/api/v1/quartiers/{quartier_id}/events": {
+      "get": {
+        "operationId": "listQuartierEvents",
+        "summary": "List Events",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quartier_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Quartier Id",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "when",
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(upcoming|past)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "When"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPageOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "QRT-06 — séances d'un quartier : à venir, passées, ou toutes.",
+        "tags": [
+          "Séances"
+        ]
+      }
+    },
+    "/api/v1/events/{event_id}": {
+      "get": {
+        "operationId": "getEvent",
+        "summary": "Get Event",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "Page séance : lieu, nombre de présents, photos, ma participation et actions permises.",
+        "tags": [
+          "Séances"
+        ]
+      },
+      "patch": {
+        "operationId": "updateEvent",
+        "summary": "Update Event",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "Modifier une séance prévue ; un changement d'horaire est annoncé aux inscrits.",
+        "tags": [
+          "Séances"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventPatchIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events": {
+      "post": {
+        "operationId": "createEvent",
+        "summary": "Create Event",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "SEA-01 — un animateur crée une séance dans son quartier ; ses membres sont prévenus.",
+        "tags": [
+          "Séances"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/{event_id}/cancel": {
+      "post": {
+        "operationId": "cancelEvent",
+        "summary": "Cancel Event",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "Annuler une séance prévue ; les inscrits sont prévenus.",
+        "tags": [
+          "Séances"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/{event_id}/registration": {
+      "post": {
+        "operationId": "registerToEvent",
+        "summary": "Register",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParticipationOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "SEA-02 — s'inscrire ; s'inscrire deux fois ne change rien.",
+        "tags": [
+          "Séances"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "unregisterFromEvent",
+        "summary": "Unregister",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParticipationOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "SEA-02 — se désinscrire avant le début, tant que la présence n'est pas enregistrée.",
+        "tags": [
+          "Séances"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/{event_id}/checkin-code": {
+      "get": {
+        "operationId": "getEventCheckinCode",
+        "summary": "Checkin Code",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckinCodeOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "RG-SEA-03 — code courant du QR, pour l'animateur ou un modérateur.",
+        "tags": [
+          "Séances"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/{event_id}/checkins": {
+      "post": {
+        "operationId": "checkInToEvent",
+        "summary": "Check In",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParticipationOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "SEA-04, SEA-05 — pointer sa présence (code et position), en ligne ou à la synchronisation.",
+        "tags": [
+          "Séances"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckinIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/{event_id}/close": {
+      "post": {
+        "operationId": "closeEvent",
+        "summary": "Close Event",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "SEA-07, RG-SEA-07 — clôturer : la séance part dans la file des revues.",
+        "tags": [
+          "Séances"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/me/events": {
+      "get": {
+        "operationId": "listMyEvents",
+        "summary": "My Events",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MyEventOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "Mes séances : inscriptions et présences.",
+        "tags": [
+          "Moi"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reviews/queue": {
+      "get": {
+        "operationId": "getReviewQueue",
+        "summary": "Review Queue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewQueueOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "P7, RG-SEA-09 — séances à évaluer dans les autres quartiers de ma commune.",
+        "tags": [
+          "Revues"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reviews/{event_id}/claim": {
+      "post": {
+        "operationId": "claimReview",
+        "summary": "Claim Review",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "RG-SEA-09 — prendre une séance : elle m'est réservée 24 h.",
+        "tags": [
+          "Revues"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reviews/{event_id}": {
+      "post": {
+        "operationId": "submitReview",
+        "summary": "Submit Review",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSummaryOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "RG-SEA-10 — rendre la revue : valide ou invalide, note de propreté, commentaire.",
+        "tags": [
+          "Revues"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/dev/sms-outbox": {
       "get": {
         "operationId": "getDevSmsOutbox",
@@ -6277,8 +7375,11 @@
             "type": "integer"
           },
           "targetKind": {
-            "const": "project",
             "description": "Type d'entité visée.",
+            "enum": [
+              "project",
+              "event"
+            ],
             "title": "Targetkind",
             "type": "string"
           },
@@ -6296,6 +7397,1028 @@
           "targetId"
         ],
         "title": "UploadIn",
+        "type": "object"
+      },
+      "EventPageQuery": {
+        "properties": {
+          "when": {
+            "anyOf": [
+              {
+                "pattern": "^(upcoming|past)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "When"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cursor"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "EventPageQuery",
+        "type": "object"
+      },
+      "EventPageOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/EventSummaryOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "title": "EventPageOut",
+        "type": "object"
+      },
+      "EventSummaryOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "SALUBRITE",
+              "PLANTATION",
+              "REPARATION",
+              "SENSIBILISATION",
+              "AUTRE"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PLANNED",
+              "ONGOING",
+              "DONE",
+              "VALIDATED",
+              "REJECTED",
+              "CANCELLED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "startsAt": {
+            "format": "date-time",
+            "title": "Startsat",
+            "type": "string"
+          },
+          "endsAt": {
+            "format": "date-time",
+            "title": "Endsat",
+            "type": "string"
+          },
+          "address": {
+            "title": "Address",
+            "type": "string"
+          },
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "registeredCount": {
+            "title": "Registeredcount",
+            "type": "integer"
+          },
+          "presentCount": {
+            "title": "Presentcount",
+            "type": "integer"
+          },
+          "maxParticipants": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxparticipants"
+          },
+          "countsForRanking": {
+            "title": "Countsforranking",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "title",
+          "status",
+          "startsAt",
+          "endsAt",
+          "address",
+          "quartier",
+          "registeredCount",
+          "presentCount",
+          "maxParticipants",
+          "countsForRanking"
+        ],
+        "title": "EventSummaryOut",
+        "type": "object"
+      },
+      "EventOut": {
+        "description": "Jamais le secret du QR, ni le nom ou la position d'un participant.",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "SALUBRITE",
+              "PLANTATION",
+              "REPARATION",
+              "SENSIBILISATION",
+              "AUTRE"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PLANNED",
+              "ONGOING",
+              "DONE",
+              "VALIDATED",
+              "REJECTED",
+              "CANCELLED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "startsAt": {
+            "format": "date-time",
+            "title": "Startsat",
+            "type": "string"
+          },
+          "endsAt": {
+            "format": "date-time",
+            "title": "Endsat",
+            "type": "string"
+          },
+          "address": {
+            "title": "Address",
+            "type": "string"
+          },
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "registeredCount": {
+            "title": "Registeredcount",
+            "type": "integer"
+          },
+          "presentCount": {
+            "title": "Presentcount",
+            "type": "integer"
+          },
+          "maxParticipants": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxparticipants"
+          },
+          "countsForRanking": {
+            "title": "Countsforranking",
+            "type": "boolean"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "location": {
+            "$ref": "#/components/schemas/LatLng"
+          },
+          "equipment": {
+            "title": "Equipment",
+            "type": "string"
+          },
+          "createdBy": {
+            "description": "Nom de l'animateur (rôle public, RG-ROL-05).",
+            "title": "Createdby",
+            "type": "string"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "beforePhotos": {
+            "items": {
+              "$ref": "#/components/schemas/EventPhotoOut"
+            },
+            "title": "Beforephotos",
+            "type": "array"
+          },
+          "afterPhotos": {
+            "items": {
+              "$ref": "#/components/schemas/EventPhotoOut"
+            },
+            "title": "Afterphotos",
+            "type": "array"
+          },
+          "closedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closedat"
+          },
+          "validatedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validatedat"
+          },
+          "moderationPending": {
+            "title": "Moderationpending",
+            "type": "boolean"
+          },
+          "cleanlinessScore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Note moyenne des revues, de 1 à 5.",
+            "title": "Cleanlinessscore"
+          },
+          "minAttendance": {
+            "title": "Minattendance",
+            "type": "integer"
+          },
+          "minBeforePhotos": {
+            "title": "Minbeforephotos",
+            "type": "integer"
+          },
+          "minAfterPhotos": {
+            "title": "Minafterphotos",
+            "type": "integer"
+          },
+          "participation": {
+            "$ref": "#/components/schemas/ParticipationOut"
+          },
+          "permissions": {
+            "$ref": "#/components/schemas/EventPermissionsOut"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "title",
+          "status",
+          "startsAt",
+          "endsAt",
+          "address",
+          "quartier",
+          "registeredCount",
+          "presentCount",
+          "maxParticipants",
+          "countsForRanking",
+          "description",
+          "location",
+          "equipment",
+          "createdBy",
+          "project",
+          "beforePhotos",
+          "afterPhotos",
+          "closedAt",
+          "validatedAt",
+          "moderationPending",
+          "cleanlinessScore",
+          "minAttendance",
+          "minBeforePhotos",
+          "minAfterPhotos",
+          "participation",
+          "permissions"
+        ],
+        "title": "EventOut",
+        "type": "object"
+      },
+      "EventPermissionsOut": {
+        "properties": {
+          "canEdit": {
+            "title": "Canedit",
+            "type": "boolean"
+          },
+          "canCancel": {
+            "title": "Cancancel",
+            "type": "boolean"
+          },
+          "canShowCode": {
+            "title": "Canshowcode",
+            "type": "boolean"
+          },
+          "canClose": {
+            "title": "Canclose",
+            "type": "boolean"
+          },
+          "canUploadPhotos": {
+            "title": "Canuploadphotos",
+            "type": "boolean"
+          },
+          "canRegister": {
+            "title": "Canregister",
+            "type": "boolean"
+          },
+          "canUnregister": {
+            "title": "Canunregister",
+            "type": "boolean"
+          },
+          "canCheckIn": {
+            "title": "Cancheckin",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "canEdit",
+          "canCancel",
+          "canShowCode",
+          "canClose",
+          "canUploadPhotos",
+          "canRegister",
+          "canUnregister",
+          "canCheckIn"
+        ],
+        "title": "EventPermissionsOut",
+        "type": "object"
+      },
+      "EventPhotoOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "thumbUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumburl"
+          },
+          "late": {
+            "description": "Reçue après la fenêtre de la séance (RG-SEA-07, SPEC-04).",
+            "title": "Late",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "thumbUrl",
+          "late"
+        ],
+        "title": "EventPhotoOut",
+        "type": "object"
+      },
+      "ParticipationOut": {
+        "description": "Ma participation ; les noms des participants ne sont jamais publics (RG-QRT-06).",
+        "properties": {
+          "registered": {
+            "title": "Registered",
+            "type": "boolean"
+          },
+          "checkedIn": {
+            "title": "Checkedin",
+            "type": "boolean"
+          },
+          "offline": {
+            "title": "Offline",
+            "type": "boolean"
+          },
+          "countsForScore": {
+            "title": "Countsforscore",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "registered",
+          "checkedIn",
+          "offline",
+          "countsForScore"
+        ],
+        "title": "ParticipationOut",
+        "type": "object"
+      },
+      "EventPatchIn": {
+        "description": "Champs absents : inchangés.",
+        "properties": {
+          "type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "SALUBRITE",
+                  "PLANTATION",
+                  "REPARATION",
+                  "SENSIBILISATION",
+                  "AUTRE"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 140,
+                "minLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "maximum": 90,
+                "minimum": -90,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lng": {
+            "anyOf": [
+              {
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lng"
+          },
+          "startsAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startsat"
+          },
+          "endsAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endsat"
+          },
+          "maxParticipants": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 10000,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxparticipants"
+          },
+          "equipment": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Equipment"
+          },
+          "projectId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projectid"
+          }
+        },
+        "title": "EventPatchIn",
+        "type": "object"
+      },
+      "EventIn": {
+        "properties": {
+          "type": {
+            "enum": [
+              "SALUBRITE",
+              "PLANTATION",
+              "REPARATION",
+              "SENSIBILISATION",
+              "AUTRE"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 140,
+            "minLength": 3,
+            "title": "Title",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 4000,
+            "title": "Description",
+            "type": "string"
+          },
+          "address": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Address",
+            "type": "string"
+          },
+          "lat": {
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Lng",
+            "type": "number"
+          },
+          "startsAt": {
+            "format": "date-time",
+            "title": "Startsat",
+            "type": "string"
+          },
+          "endsAt": {
+            "format": "date-time",
+            "title": "Endsat",
+            "type": "string"
+          },
+          "maxParticipants": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 10000,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxparticipants"
+          },
+          "equipment": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Equipment",
+            "type": "string"
+          },
+          "projectId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projectid"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "lat",
+          "lng",
+          "startsAt",
+          "endsAt"
+        ],
+        "title": "EventIn",
+        "type": "object"
+      },
+      "CheckinCodeOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "expiresIn": {
+            "description": "Secondes avant le prochain code.",
+            "title": "Expiresin",
+            "type": "integer"
+          },
+          "period": {
+            "default": 30,
+            "title": "Period",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "expiresIn"
+        ],
+        "title": "CheckinCodeOut",
+        "type": "object"
+      },
+      "CheckinIn": {
+        "properties": {
+          "code": {
+            "description": "Code à 6 chiffres du QR.",
+            "pattern": "^\\d{6}$",
+            "title": "Code",
+            "type": "string"
+          },
+          "lat": {
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Lng",
+            "type": "number"
+          },
+          "offline": {
+            "default": false,
+            "description": "Pointage enregistré hors ligne, envoyé plus tard.",
+            "title": "Offline",
+            "type": "boolean"
+          },
+          "deviceTime": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Heure du scan, si hors ligne.",
+            "title": "Devicetime"
+          }
+        },
+        "required": [
+          "code",
+          "lat",
+          "lng"
+        ],
+        "title": "CheckinIn",
+        "type": "object"
+      },
+      "CloseIn": {
+        "properties": {
+          "acceptLate": {
+            "default": false,
+            "description": "Clôturer avec des photos en retard : un modérateur décidera (SPEC-04).",
+            "title": "Acceptlate",
+            "type": "boolean"
+          }
+        },
+        "title": "CloseIn",
+        "type": "object"
+      },
+      "MyEventOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "SALUBRITE",
+              "PLANTATION",
+              "REPARATION",
+              "SENSIBILISATION",
+              "AUTRE"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PLANNED",
+              "ONGOING",
+              "DONE",
+              "VALIDATED",
+              "REJECTED",
+              "CANCELLED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "startsAt": {
+            "format": "date-time",
+            "title": "Startsat",
+            "type": "string"
+          },
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "checkedIn": {
+            "title": "Checkedin",
+            "type": "boolean"
+          },
+          "offline": {
+            "title": "Offline",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "title",
+          "status",
+          "startsAt",
+          "quartier",
+          "checkedIn",
+          "offline"
+        ],
+        "title": "MyEventOut",
+        "type": "object"
+      },
+      "ClaimOut": {
+        "properties": {
+          "eventId": {
+            "format": "uuid",
+            "title": "Eventid",
+            "type": "string"
+          },
+          "claimedAt": {
+            "format": "date-time",
+            "title": "Claimedat",
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "title": "Expiresat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "eventId",
+          "claimedAt",
+          "expiresAt"
+        ],
+        "title": "ClaimOut",
+        "type": "object"
+      },
+      "ReviewItemOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "SALUBRITE",
+              "PLANTATION",
+              "REPARATION",
+              "SENSIBILISATION",
+              "AUTRE"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "startsAt": {
+            "format": "date-time",
+            "title": "Startsat",
+            "type": "string"
+          },
+          "closedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closedat"
+          },
+          "presentCount": {
+            "title": "Presentcount",
+            "type": "integer"
+          },
+          "secondReview": {
+            "description": "Une première revue a jugé la séance invalide.",
+            "title": "Secondreview",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "title",
+          "quartier",
+          "startsAt",
+          "closedAt",
+          "presentCount",
+          "secondReview"
+        ],
+        "title": "ReviewItemOut",
+        "type": "object"
+      },
+      "ReviewQueueOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "claim": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClaimOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "La revue que j'ai prise, s'il y en a une."
+          }
+        },
+        "required": [
+          "items",
+          "claim"
+        ],
+        "title": "ReviewQueueOut",
+        "type": "object"
+      },
+      "ReviewIn": {
+        "properties": {
+          "isValid": {
+            "title": "Isvalid",
+            "type": "boolean"
+          },
+          "cleanlinessScore": {
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Cleanlinessscore",
+            "type": "integer"
+          },
+          "comment": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Comment",
+            "type": "string"
+          }
+        },
+        "required": [
+          "isValid",
+          "cleanlinessScore"
+        ],
+        "title": "ReviewIn",
         "type": "object"
       },
       "SimulatedSms": {
