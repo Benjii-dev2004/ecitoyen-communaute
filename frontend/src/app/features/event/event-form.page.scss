@@ -17,8 +17,10 @@ textarea {
   background: var(--surface); font: inherit; resize: vertical;
 }
 textarea:focus { outline: 0; border-color: var(--green-700); box-shadow: 0 0 0 4px rgb(11 122 52 / 14%); }
-.types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.type { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 34px 8px 8px; border-radius: 16px; font-weight: 700; font-size: 15px; }
+// Deux colonnes qui ne dépassent jamais l'écran : un mot long passe à la ligne (375 px).
+.types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.type { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 30px 8px 8px; border-radius: 16px; font-weight: 700; font-size: 15px; }
+.type > span:nth-child(2) { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
 .type .tick { top: 50%; margin-top: -12px; right: 8px; }
 .row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
 .hint { color: var(--ink-2); font-size: 14px; margin-top: 6px; }

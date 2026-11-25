@@ -4074,6 +4074,676 @@
         ]
       }
     },
+    "/api/v1/reports": {
+      "get": {
+        "operationId": "listReports",
+        "summary": "List Reports",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(OPEN|CONFIRMED|IN_PROGRESS|RESOLVED)(,(OPEN|CONFIRMED|IN_PROGRESS|RESOLVED))*$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Statuts séparés par des virgules.",
+              "title": "Status"
+            },
+            "required": false,
+            "description": "Statuts séparés par des virgules."
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(DECHETS|CANIVEAU|ECLAIRAGE|EAU|VOIRIE|AUTRE)(,(DECHETS|CANIVEAU|ECLAIRAGE|EAU|VOIRIE|AUTRE))*$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "quartierId",
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Quartierid"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "bbox",
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^-?\\d+(\\.\\d+)?,-?\\d+(\\.\\d+)?,-?\\d+(\\.\\d+)?,-?\\d+(\\.\\d+)?$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Zone visible de la carte : ouest,sud,est,nord (degrés).",
+              "title": "Bbox"
+            },
+            "required": false,
+            "description": "Zone visible de la carte : ouest,sud,est,nord (degrés)."
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportPageOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "SIG-04 — liste et carte : statut, catégorie, quartier et zone visible.",
+        "tags": [
+          "Signalements"
+        ]
+      },
+      "post": {
+        "operationId": "createReport",
+        "summary": "Create Report",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportOut"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "SIG-01 — créer le signalement, puis envoyer sa photo : il devient public quand elle est\nvérifiée. Avec la même clé `Idempotency-Key`, un envoi rejoué rend le même signalement.",
+        "tags": [
+          "Signalements"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/{report_id}": {
+      "get": {
+        "operationId": "getReport",
+        "summary": "Get Report",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "report_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Report Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "Page signalement : photo, statut, confirmations, résolution et actions permises.",
+        "tags": [
+          "Signalements"
+        ]
+      }
+    },
+    "/api/v1/reports/{report_id}/confirmations": {
+      "post": {
+        "operationId": "confirmReport",
+        "summary": "Confirm Report",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "report_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Report Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportOut"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "SIG-02 — « moi aussi », sur place (500 m). Confirmer deux fois ne change rien.",
+        "tags": [
+          "Signalements"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/{report_id}/resolve": {
+      "post": {
+        "operationId": "resolveReport",
+        "summary": "Resolve Report",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "report_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Report Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "SIG-05, CA-SIG-02 — résoudre par une action : une photo « après » prête est exigée.",
+        "tags": [
+          "Signalements"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/me/reports": {
+      "get": {
+        "operationId": "listMyReports",
+        "summary": "My Reports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MyReportOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "Mes signalements, y compris ceux dont la photo n'est pas encore en ligne.",
+        "tags": [
+          "Signalements"
+        ],
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/{event_id}/reports": {
+      "get": {
+        "operationId": "listEventReports",
+        "summary": "Event Reports",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ReportSummaryOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "SEA-10 — signalements traités par une séance.",
+        "tags": [
+          "Signalements"
+        ]
+      },
+      "put": {
+        "operationId": "setEventReports",
+        "summary": "Set Event Reports",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "event_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Event Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ReportSummaryOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "SEA-10 — l'animateur choisit les signalements que la séance va traiter ; ils seront\nrésolus si elle est validée.",
+        "tags": [
+          "Signalements"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventReportsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "AccessTokenAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/dev/sms-outbox": {
       "get": {
         "operationId": "getDevSmsOutbox",
@@ -7378,7 +8048,8 @@
             "description": "Type d'entité visée.",
             "enum": [
               "project",
-              "event"
+              "event",
+              "report"
             ],
             "title": "Targetkind",
             "type": "string"
@@ -7795,6 +8466,11 @@
           "canCheckIn": {
             "title": "Cancheckin",
             "type": "boolean"
+          },
+          "canLinkReports": {
+            "description": "SEA-10 : choisir les signalements traités.",
+            "title": "Canlinkreports",
+            "type": "boolean"
           }
         },
         "required": [
@@ -7805,7 +8481,8 @@
           "canUploadPhotos",
           "canRegister",
           "canUnregister",
-          "canCheckIn"
+          "canCheckIn",
+          "canLinkReports"
         ],
         "title": "EventPermissionsOut",
         "type": "object"
@@ -8419,6 +9096,642 @@
           "cleanlinessScore"
         ],
         "title": "ReviewIn",
+        "type": "object"
+      },
+      "ReportListQuery": {
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "pattern": "^(OPEN|CONFIRMED|IN_PROGRESS|RESOLVED)(,(OPEN|CONFIRMED|IN_PROGRESS|RESOLVED))*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Statuts séparés par des virgules.",
+            "title": "Status"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "pattern": "^(DECHETS|CANIVEAU|ECLAIRAGE|EAU|VOIRIE|AUTRE)(,(DECHETS|CANIVEAU|ECLAIRAGE|EAU|VOIRIE|AUTRE))*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "quartierId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quartierid"
+          },
+          "bbox": {
+            "anyOf": [
+              {
+                "pattern": "^-?\\d+(\\.\\d+)?,-?\\d+(\\.\\d+)?,-?\\d+(\\.\\d+)?,-?\\d+(\\.\\d+)?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Zone visible de la carte : ouest,sud,est,nord (degrés).",
+            "title": "Bbox"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cursor"
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "ReportListQuery",
+        "type": "object"
+      },
+      "ReportPageOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ReportSummaryOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "title": "ReportPageOut",
+        "type": "object"
+      },
+      "ReportSummaryOut": {
+        "description": "Jamais l'auteur (décision du porteur), ni son numéro.",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "DECHETS",
+              "CANIVEAU",
+              "ECLAIRAGE",
+              "EAU",
+              "VOIRIE",
+              "AUTRE"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "CONFIRMED",
+              "IN_PROGRESS",
+              "RESOLVED",
+              "REJECTED",
+              "DUPLICATE"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "location": {
+            "$ref": "#/components/schemas/LatLng"
+          },
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "confirmationsCount": {
+            "title": "Confirmationscount",
+            "type": "integer"
+          },
+          "thumbUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumburl"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "status",
+          "description",
+          "location",
+          "quartier",
+          "createdAt",
+          "confirmationsCount",
+          "thumbUrl"
+        ],
+        "title": "ReportSummaryOut",
+        "type": "object"
+      },
+      "EventRef": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "EventRef",
+        "type": "object"
+      },
+      "ReportOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "DECHETS",
+              "CANIVEAU",
+              "ECLAIRAGE",
+              "EAU",
+              "VOIRIE",
+              "AUTRE"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "CONFIRMED",
+              "IN_PROGRESS",
+              "RESOLVED",
+              "REJECTED",
+              "DUPLICATE"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "location": {
+            "$ref": "#/components/schemas/LatLng"
+          },
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "confirmationsCount": {
+            "title": "Confirmationscount",
+            "type": "integer"
+          },
+          "thumbUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumburl"
+          },
+          "photo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReportPhotoOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "photoStatus": {
+            "description": "Pour l'auteur : où en est la photo envoyée.",
+            "enum": [
+              "MISSING",
+              "PENDING_UPLOAD",
+              "PROCESSING",
+              "READY",
+              "REJECTED"
+            ],
+            "title": "Photostatus",
+            "type": "string"
+          },
+          "photoRejection": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photorejection"
+          },
+          "afterPhotos": {
+            "items": {
+              "$ref": "#/components/schemas/ReportPhotoOut"
+            },
+            "title": "Afterphotos",
+            "type": "array"
+          },
+          "confirmationsRequired": {
+            "title": "Confirmationsrequired",
+            "type": "integer"
+          },
+          "published": {
+            "title": "Published",
+            "type": "boolean"
+          },
+          "resolvedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolvedat"
+          },
+          "resolvedByEvent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EventRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Séance qui traite ou a résolu."
+          },
+          "duplicateOf": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duplicateof"
+          },
+          "rejectionKind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "ABUSE",
+                  "PERSON_VISIBLE",
+                  "NOT_RELEVANT"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Visible de l'auteur seulement.",
+            "title": "Rejectionkind"
+          },
+          "rejectedReason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejectedreason"
+          },
+          "permissions": {
+            "$ref": "#/components/schemas/ReportPermissionsOut"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "status",
+          "description",
+          "location",
+          "quartier",
+          "createdAt",
+          "confirmationsCount",
+          "thumbUrl",
+          "photo",
+          "photoStatus",
+          "photoRejection",
+          "afterPhotos",
+          "confirmationsRequired",
+          "published",
+          "resolvedAt",
+          "resolvedByEvent",
+          "duplicateOf",
+          "rejectionKind",
+          "rejectedReason",
+          "permissions"
+        ],
+        "title": "ReportOut",
+        "type": "object"
+      },
+      "ReportPermissionsOut": {
+        "properties": {
+          "isAuthor": {
+            "title": "Isauthor",
+            "type": "boolean"
+          },
+          "hasConfirmed": {
+            "title": "Hasconfirmed",
+            "type": "boolean"
+          },
+          "canConfirm": {
+            "title": "Canconfirm",
+            "type": "boolean"
+          },
+          "canResolve": {
+            "title": "Canresolve",
+            "type": "boolean"
+          },
+          "canAddPhoto": {
+            "description": "L'auteur peut (re)envoyer la photo du problème.",
+            "title": "Canaddphoto",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "isAuthor",
+          "hasConfirmed",
+          "canConfirm",
+          "canResolve",
+          "canAddPhoto"
+        ],
+        "title": "ReportPermissionsOut",
+        "type": "object"
+      },
+      "ReportPhotoOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "thumbUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumburl"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "thumbUrl"
+        ],
+        "title": "ReportPhotoOut",
+        "type": "object"
+      },
+      "ReportIn": {
+        "properties": {
+          "category": {
+            "enum": [
+              "DECHETS",
+              "CANIVEAU",
+              "ECLAIRAGE",
+              "EAU",
+              "VOIRIE",
+              "AUTRE"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "description": "Facultative (SIG-01).",
+            "maxLength": 280,
+            "title": "Description",
+            "type": "string"
+          },
+          "lat": {
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Lng",
+            "type": "number"
+          }
+        },
+        "required": [
+          "category",
+          "lat",
+          "lng"
+        ],
+        "title": "ReportIn",
+        "type": "object"
+      },
+      "ConfirmIn": {
+        "properties": {
+          "lat": {
+            "description": "Position du téléphone au moment de confirmer.",
+            "maximum": 90,
+            "minimum": -90,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Lng",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "title": "ConfirmIn",
+        "type": "object"
+      },
+      "MyReportOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "DECHETS",
+              "CANIVEAU",
+              "ECLAIRAGE",
+              "EAU",
+              "VOIRIE",
+              "AUTRE"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "CONFIRMED",
+              "IN_PROGRESS",
+              "RESOLVED",
+              "REJECTED",
+              "DUPLICATE"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "location": {
+            "$ref": "#/components/schemas/LatLng"
+          },
+          "quartier": {
+            "$ref": "#/components/schemas/QuartierRef"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "confirmationsCount": {
+            "title": "Confirmationscount",
+            "type": "integer"
+          },
+          "thumbUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumburl"
+          },
+          "published": {
+            "title": "Published",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "status",
+          "description",
+          "location",
+          "quartier",
+          "createdAt",
+          "confirmationsCount",
+          "thumbUrl",
+          "published"
+        ],
+        "title": "MyReportOut",
+        "type": "object"
+      },
+      "EventReportsIn": {
+        "properties": {
+          "reportIds": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Reportids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "reportIds"
+        ],
+        "title": "EventReportsIn",
         "type": "object"
       },
       "SimulatedSms": {

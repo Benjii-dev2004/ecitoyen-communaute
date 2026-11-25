@@ -122,8 +122,6 @@
     "layersLabel": "Bientôt sur la carte",
     "soon": "Bientôt",
     "layers": {
-      "reportsTitle": "Les signalements",
-      "reportsText": "Dépôts d’ordures, caniveaux bouchés, lampadaires éteints.",
       "eventsTitle": "Les séances à venir",
       "eventsText": "Pour rejoindre une action près de chez vous."
     },
@@ -133,7 +131,11 @@
       "TIMEOUT": "La position met trop de temps à arriver. Réessayez dans un instant.",
       "UNSUPPORTED": "Cet appareil ne donne pas sa position. Cherchez votre quartier par son nom."
     },
-    "principle": "Votre position n’est utilisée qu’avec votre accord, pour vous montrer où vous êtes. Elle n’est jamais enregistrée."
+    "principle": "Votre position n’est utilisée qu’avec votre accord, pour vous montrer où vous êtes. Elle n’est jamais enregistrée.",
+    "reportsLabel": "Couches de la carte",
+    "reportsToggle": "Signalements",
+    "resolvedToggle": "Afficher les résolus",
+    "close": "Fermer"
   },
   "act": {
     "label": "Agir pour le quartier",
@@ -264,7 +266,9 @@
     "myDonations": "Mes dons",
     "myDonationsText": "Historique et reçus de vos dons",
     "myEvents": "Mes séances",
-    "myEventsText": "Inscriptions et présences"
+    "myEventsText": "Inscriptions et présences",
+    "myReports": "Mes signalements",
+    "myReportsText": "Suivez vos signalements et leur résolution."
   },
   "welcome": {
     "skip": "Passer",
@@ -884,7 +888,9 @@
   "offline": {
     "checkinSent": "Votre présence hors ligne est bien enregistrée.",
     "photoSent": "Photo en attente envoyée.",
-    "failed": "Un envoi en attente n’a pas pu aboutir."
+    "failed": "Un envoi en attente n’a pas pu aboutir.",
+    "reportSent": "Signalement en attente envoyé.",
+    "confirmSent": "Confirmation en attente envoyée."
   },
   "reviews": {
     "back": "Retour",
@@ -925,5 +931,136 @@
     "emptyTitle": "Aucune séance pour l’instant",
     "emptyText": "Inscrivez-vous à une séance depuis la page d’un quartier.",
     "discover": "Découvrir les quartiers"
+  },
+  "report": {
+    "categories": {
+      "DECHETS": "Dépôt d’ordures",
+      "CANIVEAU": "Caniveau bouché",
+      "ECLAIRAGE": "Éclairage",
+      "EAU": "Eau (fuite, stagnation)",
+      "VOIRIE": "Voirie (nids-de-poule…)",
+      "AUTRE": "Autre"
+    },
+    "status": {
+      "OPEN": "Ouvert",
+      "CONFIRMED": "Confirmé",
+      "IN_PROGRESS": "En cours",
+      "RESOLVED": "Résolu",
+      "REJECTED": "Rejeté",
+      "DUPLICATE": "Doublon"
+    },
+    "rejection": {
+      "ABUSE": "abus",
+      "PERSON_VISIBLE": "personne ou plaque visible",
+      "NOT_RELEVANT": "hors sujet ou inexact"
+    },
+    "notFoundTitle": "Signalement introuvable",
+    "notFoundText": "Il a peut-être été retiré, ou il n’est pas encore en ligne.",
+    "errorTitle": "Chargement impossible",
+    "errorText": "Vérifiez votre connexion, puis réessayez.",
+    "allReports": "Voir les signalements",
+    "openPhoto": "Voir la photo en grand",
+    "photoAlt": "Photo du signalement « {{ category }} »",
+    "rejected": "Retiré par la modération ({{ kind }}) : {{ reason }}",
+    "duplicate": "Ce problème est déjà signalé : voir le signalement d’origine.",
+    "photoTitle": "Votre photo",
+    "photo": {
+      "MISSING": "La photo n’est pas encore arrivée. Envoyez-la pour publier votre signalement.",
+      "PENDING_UPLOAD": "La photo n’est pas encore arrivée. Envoyez-la pour publier votre signalement.",
+      "PROCESSING": "Photo en cours de vérification : votre signalement sera visible dans un instant.",
+      "READY": "Photo vérifiée.",
+      "REJECTED": "La photo a été refusée. Envoyez-en une autre."
+    },
+    "photoQueued": "Pas de réseau : la photo partira toute seule au retour de la connexion.",
+    "stepsLabel": "Avancement du signalement",
+    "confirmations": "Confirmations : {{ count }} sur {{ required }}",
+    "confirm": "Moi aussi, je le vois",
+    "confirmHint": "Confirmez sur place, à moins de 500 m : votre position est vérifiée.",
+    "confirmQueued": "Pas de réseau : votre confirmation partira au retour de la connexion.",
+    "confirmed": "Vous avez confirmé ce signalement.",
+    "confirmedToast": "Merci ! Votre confirmation est enregistrée.",
+    "authorNote": "Partagez-le avec vos voisins : leurs confirmations le font avancer.",
+    "signIn": "Connectez-vous pour confirmer",
+    "resolvedByEvent": "Résolu par la séance",
+    "handledByEvent": "Traité par la séance",
+    "resolvedTitle": "Problème résolu",
+    "resolveTitle": "Résoudre ce signalement",
+    "resolvedAt": "Résolu le {{ date }}",
+    "resolveHint": "Ajoutez une photo « après » qui montre le lieu remis en état, puis marquez le signalement comme résolu.",
+    "resolve": "Marquer comme résolu",
+    "afterRequired": "Une photo « après » est obligatoire.",
+    "resolvedToast": "Signalement résolu. Merci pour le quartier !",
+    "placeTitle": "Lieu",
+    "mapLabel": "Emplacement du signalement"
+  },
+  "reportForm": {
+    "back": "Agir",
+    "title": "Signaler un problème",
+    "intro": "Un lieu ou un équipement abîmé : une photo et votre position suffisent.",
+    "photo": "Photo du problème",
+    "takePhoto": "Prendre ou choisir une photo",
+    "photoHint": "Elle est obligatoire, et allégée avant l’envoi.",
+    "changePhoto": "Changer",
+    "noPeople": "Photographiez un lieu, jamais une personne : visages et plaques d’immatriculation sont refusés.",
+    "category": "Catégorie",
+    "place": "Position",
+    "locate": "Ma position",
+    "mapLabel": "Carte : touchez pour placer le problème",
+    "placeHint": "Touchez la carte ou utilisez « Ma position ».",
+    "placeSet": "Position choisie. Faites glisser le repère pour l’ajuster.",
+    "position": {
+      "DENIED": "Accès à la position refusé. Autorisez-le, ou placez le problème sur la carte.",
+      "UNAVAILABLE": "Position introuvable pour l’instant. Placez le problème sur la carte.",
+      "TIMEOUT": "La position met trop de temps à arriver. Placez le problème sur la carte.",
+      "UNSUPPORTED": "Cet appareil ne donne pas sa position. Placez le problème sur la carte."
+    },
+    "description": "Description (facultative)",
+    "descriptionPlaceholder": "Ce qui ne va pas, en quelques mots",
+    "count": "{{ count }} / {{ max }}",
+    "submit": "Envoyer le signalement",
+    "sending": "Envoi du signalement…",
+    "sendingPhoto": "Envoi de la photo…",
+    "sentToast": "Signalement envoyé. Merci !",
+    "sentCheckToast": "Signalement envoyé : la photo est en cours de vérification.",
+    "queuedToast": "Pas de réseau : votre signalement sera envoyé dès le retour de la connexion.",
+    "photoFailed": "La photo n’a pas pu être envoyée : renvoyez-la depuis la page du signalement."
+  },
+  "reports": {
+    "title": "Signalements",
+    "everywhere": "Tous les quartiers",
+    "new": "Signaler",
+    "onMap": "Voir sur la carte",
+    "scopeLabel": "État",
+    "categoryLabel": "Catégorie",
+    "allCategories": "Toutes",
+    "scopes": {
+      "active": "À traiter",
+      "resolved": "Résolus",
+      "all": "Tous"
+    },
+    "more": "Voir plus",
+    "empty": "Aucun signalement ici. Vous repérez un problème ? Signalez-le.",
+    "failed": "Chargement impossible. Vérifiez votre connexion.",
+    "sectionTitle": "Signalements",
+    "sectionEmpty": "Aucun problème signalé en ce moment.",
+    "sectionAll": "Voir tous les signalements"
+  },
+  "myReports": {
+    "back": "Moi",
+    "title": "Mes signalements",
+    "queued": "Pas de réseau : un signalement attend d’être envoyé.",
+    "waitingPhoto": "En attente de sa photo : ouvrez-le pour l’envoyer.",
+    "emptyTitle": "Aucun signalement",
+    "emptyText": "Un dépôt d’ordures, un caniveau bouché ? Signalez-le en une photo.",
+    "new": "Signaler un problème"
+  },
+  "eventReports": {
+    "title": "Signalements traités",
+    "empty": "Aucun signalement lié à cette séance.",
+    "emptyAnimator": "Choisissez les signalements que la séance va traiter : ils seront résolus si elle est validée.",
+    "choose": "Choisir les signalements",
+    "noCandidates": "Aucun signalement ouvert dans le quartier.",
+    "save": "Enregistrer",
+    "savedToast": "Signalements de la séance enregistrés."
   }
 }

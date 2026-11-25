@@ -54,6 +54,11 @@ import { TopBar } from '../../shared/top-bar';
         <section class="section">
           <h2 class="now-title">{{ t('nowTitle') }}</h2>
           <div class="now-list">
+            <a class="card now press" routerLink="/signaler">
+              <span class="icon-tile sm orange"><ion-icon name="megaphone-outline" aria-hidden="true" /></span>
+              <span class="now-copy"><strong>{{ t('actions.reportTitle') }}</strong><span>{{ t('actions.reportText') }}</span></span>
+              <ion-icon name="chevron-forward" class="go" aria-hidden="true" />
+            </a>
             <a class="card now press" routerLink="/pointer">
               <span class="icon-tile sm"><ion-icon name="qr-code-outline" aria-hidden="true" /></span>
               <span class="now-copy"><strong>{{ t('actions.checkinTitle') }}</strong><span>{{ t('actions.checkinText') }}</span></span>
@@ -124,7 +129,6 @@ export class ActPage {
   });
   readonly gestures = ['amount', 'operator', 'confirm'];
   readonly actions = [
-    { key: 'report', icon: 'megaphone-outline', tone: 'orange', role: '' },
     { key: 'expense', icon: 'receipt-outline', tone: 'amber', role: 'animatorTreasurer' },
   ];
   constructor() {

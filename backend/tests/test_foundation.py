@@ -237,6 +237,14 @@ def test_b10_all_foundation_routes_have_named_operations() -> None:
         "getReviewQueue",
         "claimReview",
         "submitReview",
+        "listReports",
+        "getReport",
+        "createReport",
+        "confirmReport",
+        "resolveReport",
+        "listMyReports",
+        "listEventReports",
+        "setEventReports",
     }
 
 

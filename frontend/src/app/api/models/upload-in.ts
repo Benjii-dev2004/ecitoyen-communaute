@@ -10,5 +10,5 @@ export interface UploadIn {
   /**
    * Type d'entité visée.
    */
-  targetKind: 'project' | 'event';
+  targetKind: 'project' | 'event' | 'report';
 }

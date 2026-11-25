@@ -10,7 +10,7 @@ import { MediaUploader, checkPhoto } from '../core/media-upload';
 import { OfflineQueue } from '../core/offline-queue';
 import { compressPhoto } from '../core/photo-compress';
 
-type Purpose = 'COVER' | 'BEFORE' | 'AFTER';
+type Purpose = 'COVER' | 'BEFORE' | 'AFTER' | 'REPORT';
 interface Pending {
   key: number;
   preview: string;
@@ -19,7 +19,7 @@ interface Pending {
 }
 
 /**
- * B16 — ajout de photos à un projet : aperçu immédiat, envoi direct au stockage, puis l'état
+ * B16 — ajout de photos à un projet, une séance ou un signalement : aperçu immédiat, envoi direct au stockage, puis l'état
  * du traitement (prête, ou refusée avec son motif, par exemple « photo déjà utilisée »).
  */
 @Component({
@@ -101,7 +101,7 @@ export class PhotoPicker {
   private readonly uploader = inject(MediaUploader);
   private readonly queue = inject(OfflineQueue);
   private readonly transloco = inject(TranslocoService);
-  readonly targetKind = input<'project' | 'event'>('project');
+  readonly targetKind = input<'project' | 'event' | 'report'>('project');
   readonly targetId = input.required<string>();
   readonly purpose = input.required<Purpose>();
   readonly photos = input<PhotoOut[]>([]);

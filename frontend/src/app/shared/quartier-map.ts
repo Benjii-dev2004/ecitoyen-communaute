@@ -20,6 +20,18 @@ export function ensureLeafletCss(): void {
   document.head.appendChild(link);
 }
 
+/** Point affiché sur la carte (signalement…) : couleur selon son état, nom au survol. */
+export interface MapMarker {
+  id: string;
+  lat: number;
+  lng: number;
+  color: string;
+  label: string;
+}
+
+/** Zone visible : ouest, sud, est, nord. */
+export type MapBounds = [number, number, number, number];
+
 export function quartierColor(quartier: MapQuartier): string {
   return quartier.scoreLevel ? SCORE_COLORS[quartier.scoreLevel - 1] : UNRANKED_COLOR;
 }
@@ -43,6 +55,10 @@ export class QuartierMap {
   readonly focus = input<string | null>(null);
   readonly label = input('');
   readonly picked = output<MapQuartier>();
+  readonly markers = input<MapMarker[]>([]);
+  readonly markerPicked = output<string>();
+  /** Émise après chaque déplacement : la page charge ce qui est visible (SIG-04). */
+  readonly moved = output<MapBounds>();
   private readonly host = viewChild.required<ElementRef<HTMLDivElement>>('host');
   private readonly ready = signal(false);
   private readonly destroyRef = inject(DestroyRef);
@@ -50,6 +66,8 @@ export class QuartierMap {
   private layer?: L.FeatureGroup;
   private shapes = new Map<string, L.Path>();
   private me?: L.CircleMarker;
+  private pins?: L.LayerGroup;
+  private drawnMarkers = '';
   private active?: string;
 
   constructor() {
@@ -63,6 +81,12 @@ export class QuartierMap {
       });
       map.on('click', () => map.scrollWheelZoom.enable());
       map.on('mouseout', () => map.scrollWheelZoom.disable());
+      map.on('moveend', () => {
+        const bounds = map.getBounds();
+        this.moved.emit([bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()]);
+      });
+      // Les points restent au-dessus des quartiers, quel que soit l'ordre de chargement.
+      map.createPane('pins').style.zIndex = '450';
       map.setView(NIAMEY, 12);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -70,6 +94,7 @@ export class QuartierMap {
       }).addTo(map);
       this.map = map;
       this.layer = L.featureGroup().addTo(map);
+      this.pins = L.layerGroup().addTo(map);
       const resize = new ResizeObserver(() => map.invalidateSize());
       resize.observe(this.host().nativeElement);
       this.destroyRef.onDestroy(() => {
@@ -81,6 +106,9 @@ export class QuartierMap {
     effect(() => {
       if (this.ready()) this.draw(this.quartiers(), this.focus());
     });
+    effect(() => {
+      if (this.ready()) this.drawMarkers(this.markers());
+    });
   }
 
   /** Affiche la position de la personne (jamais envoyée au serveur ici). */
@@ -91,6 +119,23 @@ export class QuartierMap {
       radius: 9, color: '#fff', weight: 3, fillColor: '#1565c0', fillOpacity: 1,
     }).addTo(this.map);
     this.map.flyTo([lat, lng], 15, { duration: 0.8 });
+  }
+
+  private drawMarkers(markers: MapMarker[]): void {
+    if (!this.pins) return;
+    // Mêmes points après un déplacement : rien à redessiner (pas de clignotement, toucher fiable).
+    const drawn = markers.map((marker) => `${marker.id}:${marker.color}`).join('|');
+    if (drawn === this.drawnMarkers) return;
+    this.drawnMarkers = drawn;
+    this.pins.clearLayers();
+    for (const marker of markers) {
+      L.circleMarker([marker.lat, marker.lng], {
+        pane: 'pins', radius: 9, color: '#fff', weight: 3, fillColor: marker.color, fillOpacity: 1,
+      })
+        .bindTooltip(marker.label, { direction: 'top' })
+        .on('click', () => this.markerPicked.emit(marker.id))
+        .addTo(this.pins);
+    }
   }
 
   private draw(quartiers: MapQuartier[], focus: string | null): void {

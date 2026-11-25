@@ -20,6 +20,7 @@ import { NiameyDatePipe } from '../../shared/format';
 import { PageChrome } from '../../shared/page-chrome';
 import { TopBar } from '../../shared/top-bar';
 import { QuartierEvents } from '../event/quartier-events';
+import { QuartierReports } from '../report/quartier-reports';
 import { QuartierProjects } from '../project/quartier-projects';
 
 type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { state: 'ready'; quartier: QuartierDetail };
@@ -29,7 +30,7 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
   selector: 'app-quartier',
   imports: [
     IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, NiameyDatePipe, CountUp,
-    QuartierEvents, QuartierProjects,
+    QuartierEvents, QuartierProjects, QuartierReports,
   ],
   styleUrl: './quartier.page.scss',
   template: `
@@ -135,6 +136,10 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
 
             <section class="card projects reveal" style="--d: 170ms">
               <app-quartier-events [quartierId]="q.id" [quartierSlug]="q.slug" [canCreate]="isAnimatorHere()" />
+            </section>
+
+            <section class="card projects reveal" style="--d: 175ms">
+              <app-quartier-reports [quartierId]="q.id" [quartierName]="q.name" />
             </section>
 
             <section class="card projects reveal" style="--d: 180ms">

@@ -6,6 +6,11 @@ export interface EventPermissionsOut {
   canCheckIn: boolean;
   canClose: boolean;
   canEdit: boolean;
+
+  /**
+   * SEA-10 : choisir les signalements traités.
+   */
+  canLinkReports: boolean;
   canRegister: boolean;
   canShowCode: boolean;
   canUnregister: boolean;

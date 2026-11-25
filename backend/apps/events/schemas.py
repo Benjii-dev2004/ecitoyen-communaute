@@ -101,6 +101,7 @@ class EventPermissionsOut(ApiSchema):
     can_register: bool
     can_unregister: bool
     can_check_in: bool
+    can_link_reports: bool = Field(description="SEA-10 : choisir les signalements traités.")
 
 
 class ParticipationOut(ApiSchema):

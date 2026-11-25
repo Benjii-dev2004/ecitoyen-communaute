@@ -5,7 +5,7 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
 import {
   arrowForward, calendarOutline, createOutline, heartOutline, homeOutline, informationCircleOutline, languageOutline, lockClosedOutline,
-  logOutOutline, person, ribbonOutline, shieldCheckmarkOutline, sparklesOutline, warningOutline,
+  logOutOutline, megaphoneOutline, person, ribbonOutline, shieldCheckmarkOutline, sparklesOutline, warningOutline,
 } from 'ionicons/icons';
 import { SessionStore } from '../../core/session';
 import { Toaster } from '../../core/toaster';
@@ -68,6 +68,11 @@ import { Residence } from './residence';
             <a class="row action" routerLink="/me/seances">
               <span class="icon-tile sm"><ion-icon name="calendar-outline" aria-hidden="true" /></span>
               <div class="row-text"><strong>{{ t('myEvents') }}</strong><span>{{ t('myEventsText') }}</span></div>
+              <ion-icon name="arrow-forward" class="go" aria-hidden="true" />
+            </a>
+            <a class="row action" routerLink="/me/signalements">
+              <span class="icon-tile sm amber"><ion-icon name="megaphone-outline" aria-hidden="true" /></span>
+              <div class="row-text"><strong>{{ t('myReports') }}</strong><span>{{ t('myReportsText') }}</span></div>
               <ion-icon name="arrow-forward" class="go" aria-hidden="true" />
             </a>
             <a class="row action" routerLink="/auth/name">
@@ -145,7 +150,7 @@ export class MePage {
   constructor() {
     addIcons({
       arrowForward, calendarOutline, createOutline, heartOutline, homeOutline, informationCircleOutline, languageOutline, lockClosedOutline,
-      logOutOutline, person, ribbonOutline, shieldCheckmarkOutline, sparklesOutline, warningOutline,
+      logOutOutline, megaphoneOutline, person, ribbonOutline, shieldCheckmarkOutline, sparklesOutline, warningOutline,
     });
   }
 

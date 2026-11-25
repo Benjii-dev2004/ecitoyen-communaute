@@ -118,6 +118,21 @@ export const routes: Routes = [
         loadComponent: () => import('./features/event/review.page').then((m) => m.ReviewPage),
       },
       {
+        path: 'signaler',
+        canActivate: [signedInGuard],
+        loadComponent: () => import('./features/report/report-form.page').then((m) => m.ReportFormPage),
+      },
+      { path: 'r/:id', loadComponent: () => import('./features/report/report.page').then((m) => m.ReportPage) },
+      {
+        path: 'signalements',
+        loadComponent: () => import('./features/report/reports.page').then((m) => m.ReportsPage),
+      },
+      {
+        path: 'me/signalements',
+        canActivate: [signedInGuard],
+        loadComponent: () => import('./features/report/my-reports.page').then((m) => m.MyReportsPage),
+      },
+      {
         path: 'transparence',
         loadComponent: () => import('./features/transparency/transparency.page').then((m) => m.TransparencyPage),
       },

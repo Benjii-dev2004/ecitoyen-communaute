@@ -25,6 +25,13 @@ class Report(UUIDModel):
         REJECTED = "REJECTED", "Rejeté"
         DUPLICATE = "DUPLICATE", "Doublon"
 
+    class RejectionKind(models.TextChoices):
+        """RG-SIG-02 et RG-SIG-06 — seul le rejet pour abus compte pour le blocage."""
+
+        ABUSE = "ABUSE", "Abus"
+        PERSON_VISIBLE = "PERSON_VISIBLE", "Personne ou plaque visible"
+        NOT_RELEVANT = "NOT_RELEVANT", "Hors sujet ou inexact"
+
     quartier = models.ForeignKey(
         "geo.Quartier", verbose_name="quartier", on_delete=models.PROTECT, related_name="reports"
     )
@@ -65,12 +72,42 @@ class Report(UUIDModel):
     )
     resolved_at = models.DateTimeField("résolu le", null=True, blank=True)
     rejected_reason = models.TextField("motif du rejet", blank=True)
+    rejection_kind = models.CharField(
+        "type de rejet", max_length=16, choices=RejectionKind.choices, blank=True
+    )
+    rejected_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name="rejeté par",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+    rejected_at = models.DateTimeField("rejeté le", null=True, blank=True)
+    # Visible du public seulement quand sa photo est vérifiée et prête (SIG-01, B16).
+    published_at = models.DateTimeField("publié le", null=True, blank=True)
+    photo_flagged = models.BooleanField("photo loin du lieu", default=False)
+    # Clé choisie par le téléphone : un envoi rejoué hors ligne ne crée pas de doublon (B14).
+    client_key = models.UUIDField("clé d'envoi", null=True, blank=True, editable=False)
     created_at = models.DateTimeField("créé le", default=timezone.now, editable=False)
     updated_at = models.DateTimeField("modifié le", auto_now=True)
 
     class Meta:
         verbose_name = "signalement"
         verbose_name_plural = "signalements"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["author", "client_key"],
+                condition=models.Q(client_key__isnull=False),
+                name="report_client_key_once",
+            )
+        ]
+        indexes = [
+            models.Index(fields=["quartier", "status"], name="report_quartier_status"),
+            models.Index(fields=["author", "created_at"], name="report_author_created"),
+            models.Index(fields=["author", "rejection_kind"], name="report_author_rejection"),
+            models.Index(fields=["published_at"], name="report_published"),
+        ]
 
     def __str__(self) -> str:
         return f"{self.get_category_display()} — {self.quartier}"

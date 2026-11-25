@@ -12,4 +12,5 @@ export { ProjetsService } from './services/projets.service';
 export { MediasService } from './services/medias.service';
 export { SeancesService } from './services/seances.service';
 export { RevuesService } from './services/revues.service';
+export { SignalementsService } from './services/signalements.service';
 export { DeveloppementService } from './services/developpement.service';

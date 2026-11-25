@@ -18,6 +18,7 @@ from apps.geo.api import router as geo_router
 from apps.notifications.api import router as dev_router
 from apps.payments.api import router as payments_router
 from apps.projects.api import router as projects_router
+from apps.reports.api import router as reports_router
 from apps.transparency.api import router as transparency_router
 from apps.uploads.api import router as media_router
 from apps.users.api import me_router
@@ -91,4 +92,5 @@ api.add_router("", projects_router)
 api.add_router("", media_router)
 api.add_router("", events_router)
 api.add_router("", reviews_router)
+api.add_router("", reports_router)
 api.add_router("", dev_router)

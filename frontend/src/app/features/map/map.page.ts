@@ -1,27 +1,46 @@
-import { Component, inject, signal, viewChild } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { IonContent, IonHeader, IonIcon } from '@ionic/angular/standalone';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
 import {
-  alertCircle, arrowForward, calendarOutline, layersOutline, locate, locationOutline, megaphoneOutline,
+  alertCircle, arrowForward, calendarOutline, close, layersOutline, locate, locationOutline, megaphoneOutline,
   peopleOutline,
 } from 'ionicons/icons';
-import { catchError, map, of } from 'rxjs';
+import { catchError, debounceTime, filter, map, of, switchMap } from 'rxjs';
 import { MapQuartier } from '../../api/models/map-quartier';
+import { ReportSummaryOut } from '../../api/models/report-summary-out';
 import { QuartiersService } from '../../api/services/quartiers.service';
+import { SignalementsService } from '../../api/services/signalements.service';
 import { PositionError, currentPosition } from '../../core/geolocation';
 import { CountPipe } from '../../shared/format';
 import { PageChrome } from '../../shared/page-chrome';
-import { QuartierMap, SCORE_COLORS, UNRANKED_COLOR, quartierColor } from '../../shared/quartier-map';
+import { MapBounds, MapMarker, QuartierMap, SCORE_COLORS, UNRANKED_COLOR, quartierColor } from '../../shared/quartier-map';
 import { TopBar } from '../../shared/top-bar';
+import { REPORT_STEPS, STATUS_COLORS, bboxParam } from '../report/report-meta';
+import { ReportRow } from '../report/report-row';
 
 /** Carte (QRT-07) : quartiers colorés selon leur score ; fiche rapide au toucher (A11.3). */
 @Component({
   selector: 'app-map',
-  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, QuartierMap, CountPipe],
+  imports: [IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, QuartierMap, CountPipe, ReportRow],
   styleUrl: './map.page.scss',
+  styles: `
+    .toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .toggle-chip {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px;
+      border: 1.5px solid var(--line-strong); background: var(--surface); font: inherit; font-weight: 700; font-size: 14px;
+      color: var(--ink-2); cursor: pointer;
+    }
+    .toggle-chip.on { border-color: var(--orange-500); background: var(--orange-50); color: var(--orange-700); }
+    .report-sheet { margin-top: 12px; display: grid; gap: 8px; animation: rise 0.35s ease-out both; }
+    .report-sheet .close {
+      justify-self: end; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; border: 0;
+      background: none; color: var(--ink-2); font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line-strong); }
+  `,
   template: `
     <ion-header class="ion-no-border"><app-top-bar /></ion-header>
     <ion-content [fullscreen]="true">
@@ -33,7 +52,8 @@ import { TopBar } from '../../shared/top-bar';
         </header>
 
         <section class="map-card reveal" style="--d: 160ms">
-          <app-quartier-map [quartiers]="quartiers() ?? []" [focus]="focus" [label]="t('mapLabel')" (picked)="selected.set($event)" />
+          <app-quartier-map [quartiers]="quartiers() ?? []" [focus]="focus" [label]="t('mapLabel')" [markers]="markers()"
+            (picked)="pickQuartier($event)" (markerPicked)="pickReport($event)" (moved)="bounds.set($event)" />
           <button type="button" class="locate-me" [disabled]="locating()" (click)="locateMe()">
             <ion-icon name="locate" aria-hidden="true" />{{ t('locateMe') }}
           </button>
@@ -44,8 +64,23 @@ import { TopBar } from '../../shared/top-bar';
             </div>
           }
         </section>
+        <div class="toggles" role="group" [attr.aria-label]="t('reportsLabel')">
+          <button type="button" class="toggle-chip" [class.on]="showReports()" [attr.aria-pressed]="showReports()" (click)="showReports.set(!showReports())">
+            <ion-icon name="megaphone-outline" aria-hidden="true" />{{ t('reportsToggle') }}
+          </button>
+          @if (showReports()) {
+            <button type="button" class="toggle-chip" [class.on]="showResolved()" [attr.aria-pressed]="showResolved()" (click)="showResolved.set(!showResolved())">{{ t('resolvedToggle') }}</button>
+          }
+        </div>
         @if (positionError(); as reason) {
           <p class="alert" role="alert"><ion-icon name="alert-circle" aria-hidden="true" />{{ t('position.' + reason) }}</p>
+        }
+
+        @if (selectedReport(); as report) {
+          <section class="report-sheet" aria-live="polite">
+            <button type="button" class="close" (click)="selectedReport.set(null)"><ion-icon name="close" aria-hidden="true" />{{ t('close') }}</button>
+            <app-report-row [report]="report" />
+          </section>
         }
 
         @if (selected(); as q) {
@@ -76,6 +111,13 @@ import { TopBar } from '../../shared/top-bar';
             <li><span class="key" [style.background]="unranked"></span>{{ t('unranked') }}</li>
             <li><span class="key dashed"></span>{{ t('constitution') }}</li>
           </ul>
+          @if (showReports()) {
+            <ul class="keys" *transloco="let rt; read: 'report'">
+              @for (status of reportSteps; track status) {
+                <li><span class="dot" [style.background]="statusColors[status]"></span>{{ rt('status.' + status) }}</li>
+              }
+            </ul>
+          }
         </section>
 
         <section class="section lazy-section">
@@ -112,16 +154,62 @@ export class MapPage {
   readonly positionError = signal<string | null>(null);
   readonly scoreColors = SCORE_COLORS;
   readonly unranked = UNRANKED_COLOR;
-  readonly layers = [
-    { key: 'reports', icon: 'megaphone-outline', tone: 'orange' },
-    { key: 'events', icon: 'calendar-outline', tone: 'blue' },
-  ];
+  readonly layers = [{ key: 'events', icon: 'calendar-outline', tone: 'blue' }];
+  readonly reportSteps = REPORT_STEPS;
+  readonly statusColors = STATUS_COLORS;
+  private readonly transloco = inject(TranslocoService);
+  private readonly signalements = inject(SignalementsService);
+  /** QRT-07, SIG-04 — couche des signalements, chargée pour la zone visible. */
+  readonly showReports = signal(true);
+  readonly showResolved = signal(false);
+  readonly bounds = signal<MapBounds | null>(null);
+  readonly selectedReport = signal<ReportSummaryOut | null>(null);
+  readonly reports = toSignal(
+    toObservable(computed(() => ({ bounds: this.bounds(), on: this.showReports(), resolved: this.showResolved() }))).pipe(
+      filter(({ bounds }) => !!bounds),
+      debounceTime(350),
+      switchMap(({ bounds, on, resolved }) => {
+        if (!on || !bounds) return of<ReportSummaryOut[]>([]);
+        const [west, south, east, north] = bounds;
+        return this.signalements
+          .listReports({
+            bbox: bboxParam(west, south, east, north),
+            status: resolved ? 'OPEN,CONFIRMED,IN_PROGRESS,RESOLVED' : 'OPEN,CONFIRMED,IN_PROGRESS',
+            limit: 200,
+          })
+          .pipe(
+            map((page) => page.items),
+            catchError(() => of<ReportSummaryOut[]>([])),
+          );
+      }),
+    ),
+    { initialValue: [] as ReportSummaryOut[] },
+  );
+  readonly markers = computed<MapMarker[]>(() =>
+    this.reports().map((report) => ({
+      id: report.id,
+      lat: report.location.lat,
+      lng: report.location.lng,
+      color: STATUS_COLORS[report.status],
+      label: this.transloco.translate(`report.categories.${report.category}`),
+    })),
+  );
 
   constructor() {
     addIcons({
-      alertCircle, arrowForward, calendarOutline, layersOutline, locate, locationOutline, megaphoneOutline,
+      alertCircle, arrowForward, calendarOutline, close, layersOutline, locate, locationOutline, megaphoneOutline,
       peopleOutline,
     });
+  }
+
+  pickQuartier(quartier: MapQuartier): void {
+    this.selectedReport.set(null);
+    this.selected.set(quartier);
+  }
+
+  pickReport(id: string): void {
+    this.selected.set(null);
+    this.selectedReport.set(this.reports().find((report) => report.id === id) ?? null);
   }
 
   color(quartier: MapQuartier): string {

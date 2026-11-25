@@ -21,6 +21,7 @@ import { LocationPicker } from '../../shared/location-picker';
 import { PageChrome } from '../../shared/page-chrome';
 import { PhotoPicker } from '../../shared/photo-picker';
 import { TopBar } from '../../shared/top-bar';
+import { EventReports } from '../report/event-reports';
 import { EventTeam } from './event-team';
 import { eventIcon } from './event-meta';
 
@@ -31,7 +32,7 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
   selector: 'app-event',
   imports: [
     IonHeader, IonContent, IonIcon, RouterLink, TranslocoDirective, TopBar, PageChrome, NiameyDateTimePipe,
-    LocationPicker, PhotoPicker, EventTeam,
+    LocationPicker, PhotoPicker, EventTeam, EventReports,
   ],
   styleUrl: './event.page.scss',
   template: `
@@ -122,6 +123,10 @@ type Load = { state: 'loading' } | { state: 'error'; notFound: boolean } | { sta
                 }
               </section>
             }
+
+            <section class="card block reveal" style="--d: 165ms">
+              <app-event-reports [eventId]="e.id" [quartierId]="e.quartier.id" [canLink]="e.permissions.canLinkReports" />
+            </section>
 
             <section class="card block reveal" style="--d: 180ms">
               <h2>{{ t('aboutTitle') }}</h2>

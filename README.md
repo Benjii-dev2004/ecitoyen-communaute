@@ -141,6 +141,20 @@ connexion. L'ouverture de l'application sans réseau passe par le service worker
 dans la version de production (`npm run build`). La caméra exige HTTPS ou `localhost` : sur un
 téléphone en Wi-Fi local, utilisez la saisie du code. `backend`, `worker` et `beat` doivent tourner.
 
+## Signaler un problème
+
+Agir, « Signaler un problème » : une photo (obligatoire), la catégorie, la position (proposée
+automatiquement, ajustable sur la carte) et, si on veut, quelques mots. Le signalement devient
+public quand le worker a vérifié sa photo. Les voisins le confirment sur place (« Moi aussi », à
+moins de 500 m) : à 3 confirmations, il est « confirmé ». Un animateur du quartier le résout avec
+une photo « après », ou le confie à une séance : il sera résolu si la séance est validée.
+
+La carte et la page `/signalements` les montrent par état et par catégorie. Au back-office,
+**Signalements** : actions « Rejeter le signalement » (abus, personne visible, hors sujet) et
+« Marquer comme doublon ». Trois rejets pour abus bloquent l'auteur 30 jours. Sans réseau, le
+signalement, sa photo et les confirmations attendent sur le téléphone. `backend` et `worker`
+doivent tourner.
+
 ## Importer les quartiers réels
 
 Le fichier CSV du porteur du projet (B21) contient, par ligne : région, commune, quartier, latitude

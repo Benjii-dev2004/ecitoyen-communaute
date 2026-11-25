@@ -18,7 +18,7 @@ class UploadIn(ApiSchema):
     purpose: MediaPurpose
     mime_type: MediaMimeType
     size_bytes: int = Field(gt=0, le=100 * 1024 * 1024)
-    target_kind: Literal["project", "event"] = Field(description="Type d'entité visée.")
+    target_kind: Literal["project", "event", "report"] = Field(description="Type d'entité visée.")
     target_id: UUID
 
 

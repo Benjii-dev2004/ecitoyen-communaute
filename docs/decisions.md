@@ -261,3 +261,37 @@ Points ouverts de l'étape 8 :
 | ID | Sujet | Choix et raison |
 | --- | --- | --- |
 | DEC-111 | Page d'accueil du premier lancement (**demandée par le porteur**) | Elle précède les trois écrans de présentation, sur le modèle d'une capture fournie : photo en noir et blanc d'une main tenant l'application en couleurs, titre, texte court, gros bouton. Elle reprend le choix de la langue (A11.2, principe 9), qui n'est donc plus un écran du carrousel. La photo, fournie par le porteur, est servie en WebP de 23 Kio ou 47 Kio selon l'écran (A12) et n'est téléchargée qu'au premier lancement. |
+
+## Chat de quartier — décision du 23 novembre 2026
+
+| ID | Sujet | Choix et raison |
+| --- | --- | --- |
+| DEC-112 | Chat public par quartier (**tranché par le porteur**) | Ajouté **après le MVP** ; rien n'est développé avant la fin de l'étape 15. La demande va à l'encontre de la parade « pas de messagerie libre » (A18) et touche à l'exclusion des contenus partisans (A5) : ces deux sections seront à ajuster quand la fonctionnalité sera cadrée. |
+
+Points ouverts du chat de quartier, à trancher avant son développement :
+- Forme proposée, non validée : mur de discussion sans temps réel, écriture réservée aux membres à résidence vérifiée, lecture publique, limite de messages par jour, signalement, masquage automatique et décision d'un modérateur.
+- Règles de publication et responsabilité sur les propos hébergés, à faire valider par le juriste.
+- Équipe de modération disponible au quotidien.
+
+## Signalements — décisions du 25 novembre 2026 (étape 9)
+
+| ID | Sujet | Choix et raison |
+| --- | --- | --- |
+| DEC-113 | Blocage après abus (**RG-SIG-06, tranché par le porteur**) | 3 rejets pour abus bloquent 30 jours la création de signalements ; le compte repart ensuite de zéro, et 3 nouveaux rejets rebloquent. Seul le rejet « abus » compte : « personne ou plaque visible » (RG-SIG-02) et « hors sujet ou inexact » retirent le signalement sans pénaliser l'auteur. Le blocage se déduit des rejets inscrits, sans donnée à part. |
+| DEC-114 | Résolution par une séance (**SEA-10, tranché par le porteur**) | L'animateur choisit les signalements de son quartier que la séance va traiter, tant qu'elle est prévue ou en cours ; ils passent « en cours ». Séance validée : ils sont résolus, ses photos « après », déjà vérifiées par la revue, font preuve (CA-SIG-02), et le résolveur inscrit est l'animateur de la séance. Séance rejetée ou annulée : ils redeviennent « confirmés » ou « ouverts ». Le champ `resolved_by_event` désigne la séance qui traite, puis qui a résolu. |
+| DEC-115 | Auteur (**tranché par le porteur**) | Jamais affiché publiquement : seuls l'auteur lui-même et les modérateurs (back-office) le voient. Moins de risques de représailles entre voisins. |
+| DEC-116 | Confirmation (**tranché par le porteur**) | « Moi aussi » exige d'être à moins de 500 m du lieu (position du téléphone vérifiée par le serveur) : on confirme ce qu'on voit, et 3 confirmations entre amis à distance ne rapportent ni points ni classement. Hors ligne, la position du moment de la confirmation est gardée et envoyée plus tard. |
+| DEC-117 | Publication (SIG-01, B16) | Un signalement devient public quand sa photo obligatoire est vérifiée (même contrôle « photo déjà utilisée » qu'à l'étape 7). Avant, seuls l'auteur et les modérateurs le voient, et l'auteur peut renvoyer sa photo. Une photo prise à plus de 500 m du lieu est signalée au modérateur, sans rejet (B8). Les signalements déjà en base (démonstration, reprise de l'ancienne version) sont publiés par la migration. |
+| DEC-118 | Quartier du signalement (RG-SIG-01) | Le polygone qui contient le lieu ; sans polygone, le quartier dont le centre est à moins de 1,5 km (même règle que RG-QRT-03) ; sinon refus « hors des quartiers référencés ». |
+| DEC-119 | Limite quotidienne (RG-SIG-04) | Comptée en base sur la journée de Niamey, sous verrou de l'auteur : exacte, contrairement à une fenêtre Redis qui compterait aussi les envois refusés. Écart technique assumé avec B13. |
+| DEC-120 | Envoi rejoué (B14) | L'en-tête `Idempotency-Key` est facultatif à la création (pas d'argent en jeu) ; l'application l'envoie toujours, pour qu'un envoi rejoué hors ligne rende le même signalement. |
+| DEC-121 | Modération | Actions du back-office « Rejeter le signalement » (type et motif) et « Marquer comme doublon » (signalement d'origine), réservées aux modérateurs et administrateurs. Un rejet retire les versions publiques des photos ; les originaux restent privés pour la modération, et leur empreinte empêche de les réutiliser. La détection automatique des doublons proches reste en V2 (SIG-06). |
+| DEC-122 | Notifications (A9) | « Signalement confirmé » et « signalement résolu » dans l'application, pour l'auteur et les confirmateurs. Aucun message au rejet, qui n'est pas dans la matrice A9 : l'auteur voit le motif sur la page du signalement. |
+| DEC-123 | Description | Facultative : SIG-01 n'exige que la photo et la position, et une partie des habitants lit peu (A12). |
+| DEC-124 | Carte (QRT-07, SIG-04) | Couche des signalements affichée par défaut, chargée pour la zone visible (200 au plus), sans les résolus sauf demande ; couleurs de la charte par statut ; toucher un point ouvre sa fiche. Liste filtrable par état, catégorie et quartier sur `/signalements`. |
+| DEC-125 | Choix en deux colonnes (A11.2) | Sur un écran de 375 px, les cartes de catégorie et de type de séance débordaient à droite : deux colonnes qui ne dépassent jamais, et un mot long passe à la ligne. |
+
+Points ouverts de l'étape 9 :
+- Points gagnés (+10, +15, +2) et indicateur « Résolution » du classement : étape 10.
+- Détection automatique des doublons proches (SIG-06) et export pour les mairies (SIG-07) : V2.
+- Signalements de l'ancienne version : reprise à l'étape 14.

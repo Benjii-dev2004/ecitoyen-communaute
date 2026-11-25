@@ -284,6 +284,29 @@ def ready_for(target: models.Model, purpose: str) -> models.QuerySet[Media]:
     ).order_by("received_at", "created_at")
 
 
+def attached_to(target: models.Model) -> models.QuerySet[Media]:
+    """Tous les médias joints à une entité, quel que soit leur état."""
+    return Media.objects.filter(
+        target_type=ContentType.objects.get_for_model(type(target)), target_id=target.pk
+    )
+
+
+def unpublish(media: Media) -> None:
+    """Retire les versions publiques (contenu rejeté par la modération). L'original reste privé
+    pour la modération, et l'empreinte reste connue : la même photo ne peut pas resservir (B8)."""
+    storage = get_storage()
+    for key in (media.public_key, media.thumb_key):
+        if key:
+            try:
+                storage.delete_public(key)
+            except Exception:  # noqa: BLE001 - déjà absent : rien à faire
+                logger.info("media.unpublish_missing")
+    if media.public_key or media.thumb_key:
+        media.public_key = ""
+        media.thumb_key = ""
+        media.save(update_fields=["public_key", "thumb_key"])
+
+
 def cleanup(now: datetime | None = None) -> dict[str, int]:
     """B11 et B16 — médias jamais confirmés (24 h) et médias refusés (30 jours) : fichiers et
     fiches supprimés. Aucun n'a jamais été « prêt », donc aucun n'est lié à de l'argent."""

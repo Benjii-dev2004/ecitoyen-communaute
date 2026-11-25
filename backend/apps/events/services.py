@@ -85,6 +85,7 @@ class Permissions:
     can_register: bool = False
     can_unregister: bool = False
     can_check_in: bool = False
+    can_link_reports: bool = False
 
 
 @dataclass(frozen=True)
@@ -325,6 +326,9 @@ def cancel(user: User, event_id: UUID) -> Event:
         before = _snapshot(event)
         event.status = Event.Status.CANCELLED
         event.save(update_fields=["status", "updated_at"])
+        from apps.reports import services as reports
+
+        reports.settle_for_event(event.pk, timezone.now())  # SEA-10 : signalements libérés
         audit.record(
             "event.cancel", "events.Event", str(event.pk), actor_id=user.pk, before=before,
             after=_snapshot(event),
@@ -749,12 +753,16 @@ def claim(user: User, event_id: UUID) -> EventReview:
 
 
 def _decide(event: Event, status: str, now: datetime) -> None:
+    from apps.reports import services as reports
+
     event.status = status
     event.moderation_reason = ""
     event.moderation_requested_at = None
     if status == Event.Status.VALIDATED:
         event.validated_at = now
     event.save()
+    # SEA-10, B12 — validée : ses signalements sont résolus ; rejetée : ils sont libérés.
+    reports.settle_for_event(event.pk, now)
     _after_commit("after_event_decided", event.pk)
 
 
@@ -1070,6 +1078,7 @@ def permissions(viewer: User | None, event: Event) -> Permissions:
         and mine is not None
         and mine.checked_in_at is None,
         can_check_in=is_open and window and (mine is None or mine.checked_in_at is None),
+        can_link_reports=animator and is_open,
     )
 
 
